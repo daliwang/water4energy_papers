@@ -102,13 +102,14 @@ EOF
 ### Option E — Local 4-Stage Co-Scientist Multi-Agent Loop (`local-multiagent`)
 Runs DeepMind's 4-stage *Generation -> Reflection -> Elo Tournament -> Meta-Review* architecture using standard Gemini / Vertex AI (`GEMINI_API_KEY` or `GOOGLE_CLOUD_PROJECT`).
 
-### Lux-Specific Record (Fill In & Sync Sanitized Details)
-Record your non-secret Lux parameters here once confirmed so every new Mac/Linux machine can replicate them identically:
-- **Backend name:** `<http-rest | vertex-reasoning-engine | genai-interactions | gemini-enterprise>`
-- **Base URL / Resource / Agent ID:** `<sanitized endpoint or resource name>`
-- **Auth mode:** `<gcloud ADC | service account | bearer env var name>`
-- **Lux module / proxy requirements (if any):** `<e.g., module load ..., HTTPS_PROXY=...>`
-- **Verified date & latency:** `<YYYY-MM-DD, ~Xs>`
+### Verified Tenant Parameters & Pending Admin Upgrade
+- **Verified Gemini Enterprise API (works today on Mac & Lux via `gcloud` ADC):**
+  - `GEMINI_ENTERPRISE_PROJECT=503261255890`
+  - `GEMINI_ENTERPRISE_LOCATION=us`
+  - `GEMINI_ENTERPRISE_ENGINE_ID=wtr4ener-0246-gemini_1796240677635`
+  - Calls `default_assistant` (`root_agent` + `file_and_coding_agent`, with native PDF upload via `:addContextFile`).
+- **Genuine DeepMind Co-Scientist (today):** Accessed via the `science.cloud.google` Web Workbench (`dry-run` -> paste `pass1_research_goal_for_web_ui.txt` + PDF -> `ingest`).
+- **If an institutional/GCP admin later enables a direct programmatic Co-Scientist endpoint or `agentId`:** Add `GEMINI_ENTERPRISE_AGENT_ID`, `COSCIENTIST_ENDPOINT`, `VERTEX_REASONING_ENGINE`, or `COSCIENTIST_AGENT_ID` to `~/.env` (zero code changes needed).
 
 ---
 
