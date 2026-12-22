@@ -1,0 +1,322 @@
+%% Elsevier *Climate Services* submission template (Option A: Seasonal-to-Annual 3-12 Month Study)
+%% Strictly disjoint from HEADWATER-FM (Days 1-90, Nature Computational Science):
+%%   - Horizon: 1-4 seasons ahead (3-12 months; Year-1 via 24-month E3SM S2S2D)
+%%   - Models: Transparent statistical baselines (L2 logistic, probabilistic persistence),
+%%             operational probabilistic CFSv2/NMME, and 10-member initialized E3SMv3 S2S2D
+%%   - Zero deep learning / zero weekly-monthly Days 1-90 rungs / zero internal project codes.
+%%
+%% AUTHORSHIP NOTE: Section text below provides clean structural scaffolding, equations,
+%% and table/figure shells. Please write and edit the narrative paragraphs directly in the
+%% authors' own scientific voice before submission.
+
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{lineno}
+\usepackage{multirow}
+\usepackage[margin=1in]{geometry}
+
+\journal{Climate Services}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Seasonal-to-Annual Probabilistic Outlooks for Regional Water--Energy Planning: Teleconnection Baselines, Operational Dynamical Benchmarks, Coupled Hindcasts, and Non-Stationarity in the Tennessee Valley}
+
+\author[ornl]{Dali Wang\corref{cor1}}
+\ead{wangd@ornl.gov}
+\author[ornl]{Daniel M. Ricciuto}
+\author[ornl]{Xiaoying Shi}
+\author[ornl]{Xiao Wang}
+\author[ornl]{Deeksha Rastogi}
+
+\cortext[cor1]{Corresponding author.}
+\affiliation[ornl]{organization={Oak Ridge National Laboratory},
+            city={Oak Ridge},
+            state={TN},
+            country={USA}}
+
+%% Mandatory for Elsevier Climate Services (3-5 bullets, max 85 characters each)
+\begin{highlights}
+\item Rigorous 1--4 season probabilistic verification for regional water--energy planning.
+\item Dual ERA5 and 1-km Daymet verification separates real skill from reanalysis bias.
+\item Secular wetting and warming strongly shift frozen operational terciles in 2009--2023.
+\item Calibrated probabilistic CFSv2, 10-member E3SM S2S2D, and index baselines compared.
+\item Cost--loss economic value curves map forecast skill to reservoir and cooling risk.
+\end{highlights}
+
+\begin{abstract}
+%% [AUTHOR DRAFT — ~220-250 words once OLCF E3SM S2S2D & CFSv2/NMME runs are locked]
+Hydropower scheduling, multi-season reservoir guide curves, and thermoelectric cooling-water planning depend on whether upcoming seasons (3--12~months ahead) will be unusually wet, dry, hot, or cool. Yet regional decision-makers lack transparent, statistically rigorous evidence on which seasons, variables, and lead times deliver calibrated probabilistic skill and measurable economic value beyond climatology. Using the Tennessee Valley as a regional water--energy testbed across 1983--2024, we evaluate 1-to-4-season tercile probability forecasts of near-surface air temperature, precipitation, and total/subsurface runoff against both ERA5 reanalysis and 1-km gauge-interpolated Daymet observations. Under a leak-free, 1-year-purged blocked cross-validation protocol with moving-block bootstrap uncertainty intervals, we compare strictly causal teleconnection baselines (ENSO, NAO/AO, and antecedent seasonal soil moisture) against probabilistic persistence, calibrated operational dynamical forecasts (NOAA CFSv2/NMME), and 10-member initialized 24-month coupled hindcasts from the Energy Exascale Earth System Model (E3SMv3 S2S2D). We evaluate ordered Ranked Probability Skill Score (RPSS), outer-tercile Brier Skill Scores, Murphy reliability--resolution decomposition, and Richardson cost--loss Relative Economic Value (REV), alongside an explicit non-stationarity sensitivity analysis comparing frozen, fold-detrended, and trailing 30-year climatological baselines. [Insert 2--3 sentences summarizing locked quantitative findings on winter precipitation skill, non-stationarity impact on temperature/NAO and wet-tercile frequencies, CFSv2/E3SM S2S2D performance, and actionable cost--loss decision windows.]
+\end{abstract}
+
+\begin{keyword}
+Seasonal-to-annual forecasting \sep
+Probabilistic verification \sep
+Water--energy nexus \sep
+Relative economic value \sep
+Non-stationarity \sep
+Tennessee Valley
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+%% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+%% [AUTHOR DRAFT — Paragraph 1: Operational Water-Energy Decision Context]
+%% - Hydropower and thermoelectric generation constraints (van Vliet et al., 2016):
+%%   multi-season reservoir storage/flood-pool curves, quarterly hydropower budgeting,
+%%   fuel hedging, and summer compound heatwave + low-flow cooling-water derating.
+%% - Why regional operators act on outer-tercile probability shifts (dry/wet, cool/hot)
+%%   at 1-4 season leads (3-12 months), rather than deterministic seasonal mean maps.
+
+%% [AUTHOR DRAFT — Paragraph 2: Physical Drivers & Operational Verification Gaps]
+%% - Large-scale teleconnections (ENSO: Ropelewski & Halpert, 1986; Hong et al., 2025;
+%%   NAO/AO: Hurrell, 1995; Thompson & Wallace, 1998) and land-surface storage memory
+%%   (Koster et al., 2010).
+%% - Operational dynamical baselines (CFSv2, Saha et al., 2014; NMME, Kirtman et al., 2014;
+%%   Becker et al., 2014; SEAS5, Johnson et al., 2019) and initialized coupled multi-year
+%%   hindcasts (SMYLE, Yeager et al., 2022; E3SMv3 S2S2D, Golaz et al., 2022).
+%% - Three practical gaps for regional climate services:
+%%   (1) Lack of ordered probabilistic verification (RPSS, outer-tercile BSS, Murphy
+%%       reliability/resolution) and formal uncertainty intervals at basin scale;
+%%   (2) Secular regional wetting and warming trends distorting frozen historical terciles;
+%%   (3) Disconnect between statistical skill scores and user cost--loss economic value
+%%       (Richardson, 2000).
+
+%% [AUTHOR DRAFT — Paragraph 3: Three Research Questions & Paper Structure]
+%% State clearly:
+%%   Q1: Across all four seasons and 1--4 season leads (3--12 months), which combinations
+%%       of variable, season, and lead deliver statistically supported probabilistic skill
+%%       (RPSS, outer-tercile BSS) and positive economic value over climatology and
+%%       probabilistic persistence?
+%%   Q2: How do transparent causal teleconnection baselines compare against fairly calibrated
+%%       operational dynamical ensembles (CFSv2/NMME) and 10-member initialized E3SMv3 S2S2D
+%%       hindcasts—and are conclusions robust when verified against both ERA5 and 1-km Daymet?
+%%   Q3: How strongly do secular regional warming and wetting trends alter apparent skill,
+%%       calibration, and operator value under frozen vs. detrended vs. trailing-30-year
+%%       climatological baselines?
+
+%% ============================================================================
+\section{Study Region, Data, and Forecast Systems}
+\label{sec:data}
+
+\subsection{Tennessee Valley Testbed and Dual Observational Targets}
+\label{sec:domain}
+%% Describe Tennessee Valley box (34.0-37.8 N, 90.5-81.0 W) and its hydropower +
+%% thermoelectric water-energy infrastructure.
+%% Highlight dual-truth verification:
+%%   - ERA5 (1 deg, 1980-2024/2025; Hersbach et al., 2020): T2m, Precip, plus
+%%     separated surface runoff (sro), subsurface drainage (ssro), total runoff (ro_tot),
+%%     and root-zone soil moisture (swvl1-4).
+%%   - Daymet V4 (1 km gauge-interpolated observations, 1980-2024): T2m and Precip
+%%     (confirming ERA5 DJF r=0.964 precip, r=0.993 temp; rules out reanalysis artifacts).
+
+\begin{table}[!t]
+\centering
+\caption{Summary of observational targets, causal predictors, and dynamical forecast archives evaluated across 1--4 season leads (3--12~months).}
+\label{tab:data_inventory}
+\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Stream} & \textbf{Source / Version} & \textbf{Period} & \textbf{Variables (TVA Regional Mean)} & \textbf{Role} \\
+\midrule
+Reanalysis truth & ERA5 ($1^\circ$) & 1980--2024 & $T_{2m}$, $P$, $R_{\mathrm{tot}}$ (\texttt{sro}+\texttt{ssro}), \texttt{swvl} & Primary target \\
+Gauge-based truth & Daymet V4 (1~km) & 1980--2024 & $T_{2m}$, $P$ & Dual-truth check \\
+Climate indices & NOAA CPC / PSL & 1980--2024 & Causal ONI / Ni\~{n}o-3.4, NAO, AO & Statistical predictors \\
+Operational NWP & NOAA CFSv2 (NMME) & 1982--2024 & \texttt{prate}, \texttt{tmp2m} (calibrated EMOS) & Operational benchmark \\
+Coupled hindcasts & E3SMv3 S2S2D (10 mem) & 1980--2018 & \texttt{TSA}, \texttt{RAIN+SNOW}, \texttt{QRUNOFF}/\texttt{QOVER}/\texttt{QDRAI} & Coupled S2D benchmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Strictly Causal Climate Indices}
+\label{sec:indices}
+%% Document exact causal alignment rule:
+%% - For a target season (e.g., DJF of year Y), lead-1 predictors end strictly on Nov 30 (Y-1):
+%%   exact CPC SON ONI (Sep-Oct-Nov; explicitly avoiding center-month OND which includes Dec!)
+%%   and SON mean NAO/AO from NOAA PSL/CPC monthly tables.
+%% - Longer leads (2, 3, 4 seasons) step back sequentially (JJA, MAM, prior DJF) with zero overlap.
+
+\subsection{Operational Dynamical Benchmark (CFSv2 / NMME) and Initialized E3SMv3 S2S2D Hindcasts}
+\label{sec:dynamical}
+%% - CFSv2 (Saha et al., 2014; Kirtman et al., 2014): October-init (and seasonal inits)
+%%   converted to calibrated probabilistic tercile forecasts via fold-internal ridge-shrunk
+%%   Gaussian EMOS (eliminating deterministic ensemble-mean variance-shrinkage bias).
+%% - E3SMv3 S2S2D (Golaz et al., 2022): 76 complete 24-month coupled hindcasts initialized
+%%   on 1 May and 1 November (1980--2018; excluding incomplete 2005-11 and 2013-11 cases),
+%%   10 ensemble members (EN00--EN09), regular 0.5 deg ELM monthly land stream (elm.h0)
+%%   providing TSA, RAIN+SNOW, QRUNOFF, QOVER, QDRAI, SOILWATER_10CM, and TWS.
+
+%% ============================================================================
+\section{Probabilistic Verification and Decision-Utility Framework}
+\label{sec:methods}
+
+\subsection{Leak-Free Blocked Cross-Validation and Non-Stationary Baseline Regimes}
+\label{sec:cv_nonstat}
+%% - Primary evaluation: 5-fold contiguous blocked CV across 1983--2024 (N=42) with 1-year
+%%   purging between adjacent folds to prevent interannual ENSO/soil-memory leakage.
+%% - Secondary traceability split: 1983--2007 train / 2009--2023 test (n=15) for transparency.
+%% - Three explicit climatological reference regimes (all computed strictly inside training folds):
+%%   (1) Frozen training baseline (mean & 33rd/67th percentiles from training years);
+%%   (2) Fold-internal linearly detrended anomalies (separates interannual teleconnection skill
+%%       from secular warming/wetting drift);
+%%   (3) Trailing 30-year rolling normal (operational WMO/NOAA climate-services standard).
+
+\subsection{Statistical Baselines and Dynamical Probabilistic Calibration}
+\label{sec:models}
+%% - Climatological reference: training-fold class frequencies p_ref = (o_bar_0, o_bar_1, o_bar_2).
+%% - Probabilistic persistence null: L2-regularized multinomial logistic regression on lagged
+%%   target season value (replaces invalid deterministic 0/1 persistence).
+%% - Teleconnection logistic models: L2-regularized multinomial logistic regression with
+%%   inner leave-one-out CV selection of penalty C minimizing training RPS.
+%% - CFSv2 Gaussian EMOS: fold-internal ridge-calibrated Normal(a + b f_z, sigma^2) integrated
+%%   over training tercile edges (q1, q2).
+%% - E3SMv3 S2S2D 10-member probabilities: Laplace-smoothed member counts relative to
+%%   E3SM's own fold-internal lead-dependent member climatology terciles (WMO SVS-LRF standard).
+
+\subsection{Verification Metrics, Uncertainty Quantification, and Economic Value}
+\label{sec:metrics}
+For $K=3$ ordered tercile categories ($c \in \{0,1,2\}$ representing dry/cool, near-normal, and wet/hot), let $p_{i,c}$ denote the issued forecast probability on occasion $i \in \{1,\dots,N\}$ and $o_{i,c} \in \{0,1\}$ the observed indicator. The per-occasion Ranked Probability Score and Ranked Probability Skill Score~\citep{weigel2007rpss,wilks2011} are
+\begin{equation}
+\mathrm{RPS}_i = \sum_{m=1}^{K-1}\left(\sum_{c=0}^{m-1} p_{i,c} - \sum_{c=0}^{m-1} o_{i,c}\right)^2,
+\qquad
+\mathrm{RPSS} = 1 - \frac{\overline{\mathrm{RPS}}}{\overline{\mathrm{RPS}}_{\mathrm{ref}}}.
+\label{eq:rpss}
+\end{equation}
+To resolve asymmetric drought/flood and heat/cold risks, we also evaluate binary outer-tercile Brier Skill Scores ($\mathrm{BSS}_{\mathrm{low}}$ for $c=0$, $\mathrm{BSS}_{\mathrm{high}}$ for $c=2$) and apply the \citet{murphy1973} decomposition,
+\begin{equation}
+\mathrm{BS} = \underbrace{\frac{1}{N}\sum_{b=1}^{B} n_b(\bar{p}_b - \bar{o}_b)^2}_{\mathrm{Reliability}\ (\downarrow)}
+            - \underbrace{\frac{1}{N}\sum_{b=1}^{B} n_b(\bar{o}_b - \bar{o})^2}_{\mathrm{Resolution}\ (\uparrow)}
+            + \underbrace{\bar{o}(1-\bar{o})}_{\mathrm{Uncertainty}},
+\label{eq:murphy}
+\end{equation}
+alongside reliability diagrams and the Heidke skill score~\citep{heidke1926}.
+
+To connect probabilistic verification to reservoir and power-plant decisions, we compute the \citet{richardson2000rev} Relative Economic Value (REV) across user cost--loss ratios $\alpha = C/L \in (0,1)$. Under the optimal decision rule (take protective action whenever $p_i \ge \alpha$),
+\begin{equation}
+\mathrm{REV}(\alpha) = \frac{E_{\mathrm{clim}}(\alpha) - E_{\mathrm{fcst}}(\alpha)}{E_{\mathrm{clim}}(\alpha) - E_{\mathrm{perf}}(\alpha)},
+\label{eq:rev}
+\end{equation}
+where $E_{\mathrm{clim}}(\alpha) = \min(\alpha, \bar{o})$, $E_{\mathrm{perf}}(\alpha) = \alpha \bar{o}$, and $E_{\mathrm{fcst}}(\alpha) = N^{-1}\sum_{i=1}^{N}[\alpha\,\mathbb{I}(p_i \ge \alpha) + (1-\mathbb{I}(p_i \ge \alpha))o_i]$.
+
+All skill scores report 95\% confidence intervals from 5,000 circular moving-block bootstrap resamples (block length $L = 2$~years to preserve multi-year ENSO persistence), with paired block-bootstrap two-sided $p$-values for inter-model comparisons.
+
+%% ============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Secular Trends and Non-Stationary Tercile Shifts in the Tennessee Valley (1983--2024)}
+\label{sec:res_nonstat}
+%% Populate from verify_seasonal_suite.py Section 1 & 2:
+%% - Quantify 1983-2007 -> 2009-2023 wetting (winter precip shift, 8/15 wet winters)
+%%   and warming across seasons in both ERA5 and Daymet.
+%% - Present the resolved contemporaneous DJF NAO -> DJF T2m diagnostic:
+%%   strong linear correlation (r ~ +0.44 in both ERA5 and Daymet) vs. how frozen
+%%   terciles & warming drift distort categorical hit/BSS on 2009-2023!
+
+\subsection{Multi-Season and Multi-Lead Teleconnection Predictability (Leads 1--4 Seasons)}
+\label{sec:res_seasons}
+%% Populate Table 2 + Figure 2 from verify_seasonal_suite.py Section 3:
+%% - Full 4-season x 1-4 lead matrix (RPSS [95% CI], BSS_low, BSS_high, HSS)
+%%   under frozen vs. fold-detrended baselines, verified on BOTH ERA5 and Daymet.
+%% - Show comparison against probabilistic persistence null.
+%% - Add seasonal runoff (ro_tot, ssro) + antecedent soil moisture rows once
+%%   era5_tva_monthly_hydro_1980_2025.csv is synced from OLCF.
+
+\begin{table}[!t]
+\centering
+\caption{Five-fold purged blocked cross-validation (1983--2024, $N=42$) probabilistic skill for strictly causal teleconnection baselines (ONI for precipitation; NAO for temperature) verified against ERA5 ($1^\circ$) and Daymet V4 (1~km). Brackets denote 95\% circular moving-block bootstrap confidence intervals ($5{,}000$ draws, $L=2$~yr).}
+\label{tab:main_cv}
+\footnotesize
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+\textbf{Season / Var.} & \textbf{Lead} & \textbf{Regime} & \textbf{ERA5 RPSS [95\% CI]} & \textbf{Daymet RPSS [95\% CI]} & \textbf{ERA5 BSS$_{\mathrm{lo}}$ / BSS$_{\mathrm{hi}}$} & \textbf{REV$_{\max}$ (lo / hi)} \\
+\midrule
+DJF Precip & 1 seas & Frozen    & $+0.013\ [-0.096, +0.103]$ & $+0.038\ [-0.037, +0.105]$ & $+0.014\ /\ +0.012$ & $+0.30\ /\ +0.19$ \\
+DJF Precip & 1 seas & Detrended & $+0.019\ [-0.094, +0.134]$ & $+0.079\ [-0.021, +0.174]$ & $+0.072\ /\ -0.027$ & $+0.30\ /\ +0.20$ \\
+DJF Precip & 2 seas & Detrended & $+0.034\ [-0.156, +0.182]$ & $+0.066\ [-0.099, +0.190]$ & $+0.114\ /\ -0.036$ & $+0.57\ /\ +0.18$ \\
+DJF Precip & 3 seas & Detrended & $+0.045\ [-0.026, +0.116]$ & $+0.007\ [-0.033, +0.044]$ & $+0.067\ /\ +0.026$ & $+0.32\ /\ +0.14$ \\
+DJF Precip & 4 seas & Detrended & $+0.005\ [-0.020, +0.028]$ & $-0.002\ [-0.019, +0.012]$ & $+0.010\ /\ +0.001$ & $+0.37\ /\ +0.00$ \\
+\midrule
+DJF Temp   & 1 seas & Frozen    & $-0.011\ [-0.033, +0.008]$ & $-0.006\ [-0.025, +0.011]$ & $-0.014\ /\ -0.008$ & $+0.07\ /\ +0.00$ \\
+DJF Temp   & 1 seas & Detrended & $-0.007\ [-0.019, +0.006]$ & $-0.012\ [-0.024, +0.001]$ & $-0.016\ /\ -0.000$ & $+0.00\ /\ +0.08$ \\
+MAM Precip & 1 seas & Detrended & $-0.013\ [-0.041, +0.014]$ & $-0.018\ [-0.041, +0.001]$ & $+0.005\ /\ -0.030$ & $+0.16\ /\ +0.00$ \\
+JJA Precip & 1 seas & Detrended & $-0.034\ [-0.056, -0.014]$ & $-0.046\ [-0.113, +0.009]$ & $-0.038\ /\ -0.030$ & $+0.00\ /\ +0.00$ \\
+JJA Temp   & 1 seas & Detrended & $-0.002\ [-0.012, +0.007]$ & $-0.001\ [-0.014, +0.011]$ & $+0.003\ /\ -0.008$ & $+0.18\ /\ +0.00$ \\
+SON Precip & 1 seas & Detrended & $-0.150\ [-0.343, -0.017]$ & $-0.115\ [-0.290, +0.002]$ & $-0.198\ /\ -0.098$ & $+0.04\ /\ +0.01$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Operational Dynamical Benchmark: Probabilistic CFSv2 / NMME vs. Statistical Baselines}
+\label{sec:res_cfsv2}
+%% Populate from verify_seasonal_suite.py Section 4:
+%% - Fair probabilistic CFSv2 (fold-internal Gaussian EMOS) vs. causal SON-ONI logistic
+%%   across both 42-year blocked CV and 2009-2023 holdout, on ERA5 and Daymet.
+%% - Reliability diagrams, Murphy Reliability vs. Resolution, and Cost-Loss REV curves (Fig. 3).
+
+\subsection{Initialized Coupled Hindcasts: 10-Member E3SMv3 S2S2D (1--4+ Seasons / Year 1)}
+\label{sec:res_e3sm}
+%% Populate once e3sm_s2s2d_tva_monthly_10mem.csv is extracted on OLCF DTN:
+%% - (a) Direct bias-corrected 10-member E3SMv3 S2S2D probabilistic skill (RPSS, BSS_low/high)
+%%       vs. ERA5 across 1-5 season leads (1 May & 1 Nov starts, 1980-2018, 76 cases),
+%%       including separated QOVER (surface) vs. QDRAI (subsurface) runoff!
+%% - (b) Internal teleconnection fidelity (does E3SM reproduce observed ENSO/NAO -> TVA odds?).
+
+%% ============================================================================
+\section{Implications for Water--Energy Climate Services}
+\label{sec:discussion}
+
+%% [AUTHOR DRAFT — 3 focused subsections for Climate Services readers:]
+%% 5.1 Actionable Windows vs. Honest Skill Limits for Reservoir & Power Operations
+%%     (Map verified RPSS/REV windows directly to TVA winter flood-pool management,
+%%      quarterly hydropower budgeting, and summer cooling-water thermal margins.)
+%% 5.2 Managing Non-Stationarity in Operational Tercile Outlooks
+%%     (Why frozen historical terciles create false wet/hot calibration drift and how
+%%      dual reporting of stationary + detrended/rolling baselines serves operators.)
+%% 5.3 Bridging Seasonal-to-Annual Skill Gaps
+%%     (Where operational CFSv2 and initialized E3SMv3 S2S2D lose basin-scale skill,
+%%      motivating future multi-year coupled post-processing and hybrid S2D systems.)
+
+%% ============================================================================
+\section{Limitations and Conclusions}
+\label{sec:conclusions}
+
+%% [AUTHOR DRAFT — 2 cohesive paragraphs on limitations (box mean vs. gauged reservoir
+%%  inflows/river temperature, 42-year finite ENSO sample, equal terciles vs. operator-
+%%  specific thresholds) + 1 crisp concluding paragraph grounded strictly in CI-supported
+%%  findings.]
+
+%% ============================================================================
+\section*{CRediT authorship contribution statement}
+\textbf{Dali Wang:} Conceptualization, Methodology, Investigation, Writing -- original draft, Funding acquisition.
+\textbf{Daniel M. Ricciuto:} Conceptualization, Methodology, Writing -- review \& editing.
+\textbf{Xiaoying Shi:} Data curation (E3SM S2S2D), Resources, Writing -- review \& editing.
+\textbf{Xiao Wang:} Methodology, Statistical review, Writing -- review \& editing.
+\textbf{Deeksha Rastogi:} Data curation, Hydrometeorological analysis, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+All scientific conception, experimental design, data processing, statistical modeling, verification, and interpretation were performed and verified by the authors. During the preparation of this manuscript, the authors used [specify tool and version] solely to assist with grammar, copy-editing, and LaTeX formatting. After using this tool, the authors thoroughly reviewed, edited, and verified all text, equations, figures, tables, and references, and take full responsibility for the content of the publication.
+
+\section*{Data and code availability}
+ERA5 reanalysis is publicly available from the Copernicus Climate Data Store, Daymet V4 from the ORNL DAAC, climate teleconnection indices from NOAA CPC and PSL, and CFSv2/NMME seasonal forecasts from NOAA CPC. The monthly derived Tennessee Valley observational series, E3SMv3 S2S2D regional-mean extracts, and complete verification scripts will be archived publicly on GitHub and Zenodo upon publication (ORNL Constellation archive DOI: \url{https://doi.org/10.13139/ORNLNCCS/3409936}).
+
+\section*{Acknowledgments}
+This research was supported by the U.S. Department of Energy Genesis Mission / Water4Energy project under award DE-SCL0000253 (DE-FOA-0003612) and used resources of the Oak Ridge Leadership Computing Facility (OLCF), a DOE Office of Science User Facility. We thank the E3SM S2S2D campaign team for producing and sharing the coupled hindcast archive. This manuscript has been authored by UT-Battelle, LLC, under contract DE-AC05-00OR22725 with the U.S. Department of Energy.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}
