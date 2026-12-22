@@ -170,6 +170,8 @@ Some text...
             self.assertTrue((runs[0] / "research_goal.txt").is_file())
             self.assertTrue((runs[0] / "report.md").is_file())
             self.assertTrue((Path(tmp) / "local_preflight_audit.json").is_file())
+            self.assertTrue((Path(tmp) / "pass1_research_goal.txt").is_file())
+            self.assertTrue((Path(tmp) / "REVIEW_HISTORY.md").is_file())
 
 
 if __name__ == "__main__":

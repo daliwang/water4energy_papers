@@ -277,3 +277,32 @@ def write_triage_files(
     )
     readme_path.write_text(readme_text, encoding="utf-8")
     return triage_json_path, readme_path
+
+
+def append_review_history(
+    output_dir: Path,
+    event: str,
+    details: str,
+    files_written: list[str],
+    timestamp_utc: str | None = None,
+) -> Path:
+    """Append a structured audit-trail entry to co_scientist_review/REVIEW_HISTORY.md."""
+    from datetime import datetime, timezone
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    ts = timestamp_utc or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    hist_path = output_dir / "REVIEW_HISTORY.md"
+    if not hist_path.is_file():
+        hist_path.write_text(
+            "# Co-Scientist Review History Log\n\n"
+            "Automatically updated on every `audit`, `run`, `ingest`, or Antigravity workflow pass.\n\n"
+            "| Timestamp (UTC) | Event | Details | Saved Files |\n"
+            "|---|---|---|---|\n",
+            encoding="utf-8",
+        )
+    files_cell = ", ".join(f"`{f}`" for f in files_written)
+    clean_details = details.replace("|", "/").replace("\n", " ").strip()
+    line = f"| `{ts}` | `{event}` | {clean_details} | {files_cell} |\n"
+    with hist_path.open("a", encoding="utf-8") as fh:
+        fh.write(line)
+    return hist_path

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "C2",
+    "title": "Opposite-Sign ERA5 vs. USGS Secular Runoff Drift, Non-Causal Fold-Detrending, and Omitted Real-Time Local-Gauge Baselines Undermine Operational Winter Streamflow Claims",
+    "severity": "Fatal",
+    "classification": "Hydrological Non-Stationarity, Predictor Attribution, & Baseline Completeness",
+    "location": "Sec. 4.2 & 4.5, Tables 3 & 6, Abstract (.tex L46, L71, L156-168, L249-290, L361, L421)",
+    "summary": "ERA5 autumn soil moisture and DJF subsurface drainage drifted drier over 1983-2024 while observed unimpaired USGS winter discharge shifted strongly wetter, causing prospective 2009-2023 ONI+Soil skill to collapse to negative RPSS on Clinch (-0.233/-0.582) and French Broad (-0.149/-0.156). Table 3 relies on non-causal two-sided fold-detrending (0/4 USGS targets are significant under frozen blocked CV), omits the zero-reanalysis ONI + lagged USGS Q baseline (which matches or beats ONI + ERA5 soil), masks ONI degradation on Clinch (p = 0.0064), and omits negative USGS MAM/SON seasons.",
+    "recommended_action": "Add USGS gauges to the Sec. 4.5/Fig. 5 non-stationarity audit and revise the ERA5-only drying interpretation; report frozen, symmetrically (X, y)-detrended, and causal rolling/expanding CV across all 4 seasons in Table 3; add ONI + lagged Q, ONI + Q + ERA5 soil, sw23-only, and sw4-only ablations with paired tests and recalibrate Table 6 tiers.",
+    "triage": "Fix",
+    "notes": "Audit ERA5 vs USGS winter drift, add ONI+lagged Q baseline, show frozen/detrended/causal rolling CV across all 4 seasons.",
+    "status": "triaged"
+  },
+  {
+    "id": "C7",
+    "title": "Asymmetric Issue-Date Timing, Mixed Periods in Fig. 3b, Omitted Matched Hydrological Head-to-Head Tests, and Undiagnosed CFSv2 Pathologies Compromise Benchmark Fairness",
+    "severity": "Major",
+    "classification": "Dynamical Benchmark Fairness, Issue-Date Alignment, & CFSv2 Diagnostics",
+    "location": "Sec. 4.3-4.4, Fig. 3b, Tables 4 & 6 (.tex L90, L140-147, L300-305, L313-345, L421-422)",
+    "summary": "Evaluating Oct-1 CFSv2 and Nov-1 E3SMv3 solely against Dec-1 SON statistical baselines grants a 1-2 month information handicap (switching to JAS/ASO cuts DJF runoff RPSS sharply). Fig. 3b mixes 1981-2019, 1983-2019, and 1983-2023 periods under a 'Matched-period RPSS' caption, omits a common-period May-L3 USGS head-to-head where E3SM actually beats May-causal baselines (p = 0.036), leaves CFSv2's wrong-sign ENSO teleconnection (r = -0.280) and 2011/2012 regime shift undiagnosed, and uses non-causal centered 30-yr CPC ONI normals.",
+    "recommended_action": "Add strictly issue-date-matched statistical baselines (JAS for Oct-1 CFSv2; ASO for Nov-1 E3SM; FMA/MAM for May-1 E3SM L3) alongside Dec-1 updates; add a common-period matched L1/L3 hydrological head-to-head table and corrected Fig. 3b; report the CFSv2 ENSO-sign and 1983-2011 vs. 2012-2023 shift diagnostic; verify ONI robustness with trailing-window Nino-3.4 anomalies.",
+    "triage": "Diagnostic",
+    "notes": "Add JAS/ASO/FMA issue-date-matched baselines, fix Fig. 3b periods, report matched May-L3 E3SM USGS win, diagnose CFSv2.",
+    "status": "triaged"
+  },
+  {
+    "id": "C1",
+    "title": "\"Winter NAO Paradox\" and Causal 25-Year Rolling Normal Claims Are Confounded by Multinomial Non-Monotonicity, Simultaneous Retraining, 13-Year Lag Bias, and Unqualified Lead-0 Framing",
+    "severity": "Fatal",
+    "classification": "Non-Stationarity, Model Specification, & Reference-Normal Confounding",
+    "location": "Highlights #5, Abstract, Sec. 4.5, Table 5, Fig. 5d (.tex L42, L46, L74, L158-163, L361-397, L433-437)",
+    "summary": "The frozen winter NAO collapse is driven primarily by unconstrained multinomial logistic regression fitting inverted slopes on n_tr = 25 (0/15 hot predictions), which disappears under frozen ordinal Normal-Quantile EMOS (+0.157 ERA5, +0.123 Daymet). Regime 3 confounds normal updating with unpurged model retraining (FrozenNorm+RollingModel beats RollingNorm+RollingModel on every ERA5 metric; Daymet REL_hi worsens +63%), leaves a 13-yr lag bias (51.7% hot ERA5 seasons) while hurting DJF ONI->P (+0.061 to +0.008), omits Lead-0 qualification in Highlights/Abstract, and misprints Table 5 HSS.",
+    "recommended_action": "Replace unconstrained multinomial softmax with an ordinal specification (proportional-odds logistic or Normal-Quantile EMOS), run the 2x2 factorial ablation (Frozen vs. Rolling normal x model) with consistent 1-yr purge [t-26, t-2], benchmark W in {10, 15, 20, 25, 30} vs. causal annually updated expanding linear-trend normals, explicitly label Lead-0 NAO in Highlights/Abstract, and fix Table 5 HSS.",
+    "triage": "Fix",
+    "notes": "Use ordinal model (EMOS/prop-odds), run 2x2 factorial with 1-yr purge, test W=10..30 vs expanding linear normal, label Lead-0 NAO, fix Table 5 HSS.",
+    "status": "triaged"
+  },
+  {
+    "id": "C3",
+    "title": "7-Day Midpoint-Bucketed ERA5 Archive Violates Strict Zero-Overlap Causality, Transfers Boundary Storms Across Seasons, and Flips 14% of Winter/Autumn Terciles",
+    "severity": "Major",
+    "classification": "Temporal Aggregation & Causal Boundary Leakage",
+    "location": "Sec. 2.1-2.2, Table 1, Tables 3 & 4 (.tex L110, L140, L249-290, L329-336)",
+    "summary": "Bucketing contiguous 7-day ERA5 accumulations by midpoint leaks 1-3 days across SON/DJF and MAM/JJA boundaries (directly violating Sec. 2.2's zero-overlap causality guarantee), spills storms into 5-week Dec/Jun months (r = +0.363/+0.492 vs. -0.025/-0.068 in 4-week months), creates 35-day Februaries, flips 14.3% (6/42) of DJF/SON precipitation terciles vs. exact calendar-month ERA5, concentrates ERA5 skill in boundary months (JJA ssro drops +0.496 to +0.210 without May), and carries an undocumented +0.39 to +2.18 C T_2m offset.",
+    "recommended_action": "Replace the 7-day midpoint-bucketed archive with exact calendar-month ERA5 monthly-averaged land/runoff fields (ro, sro, ssro, swvl2-4 from Copernicus CDS on the identical spatial/temporal convention as exact ERA5), recompute Tables 3-4, and report a boundary-free seasonal sensitivity check (Sep-Oct / Mar-Apr soil predictors vs. exact SON/MAM).",
+    "triage": "Fix",
+    "notes": "Replace 7-day midpoint-bucketed ERA5 hydro with exact calendar-month ERA5 (or boundary-free check) and resolve T_2m offset.",
+    "status": "triaged"
+  },
+  {
+    "id": "C4",
+    "title": "Oversized Bounding Box (3.4x Watershed), <10% 3-Gauge Coverage, Non-HCDN Mislabeling, Equal-Weighting Bias, and Unnecessary DJF 1997 Deletion Distort Regional Verification",
+    "severity": "Major",
+    "classification": "Spatial Scale Mismatch, Gauge Representativeness, & Composite Aggregation",
+    "location": "Sec. 2.1 & 4.2, Fig. 1a, Tables 1, 3, 4, 6 (.tex L101, L112-113, L271-290, L338-340, L421, L424, L447)",
+    "summary": "The rectangular box covers 3.41x the actual TVA watershed (70.7% outside TVA) while 3 gauges cover 9.2% of TVA (2.7% of the box), leaving central/southern provinces unrepresented and weak east-west coupling (r = 0.36-0.38). Table 3 omits null JJA rows for Clinch (-0.029) and Buffalo (+0.032), mislabels French Broad (49.2% area, hcdn=False) as 'zero dam regulation', overweights Buffalo 2.8x via equal weighting (area-weighting flips DJF ONI+Soil and E3SM L3 to significant while halving JJA soil RPSS), and needlessly deletes observed DJF 1997 (swinging DJF ONI+Soil +0.185 to +0.260).",
+    "recommended_action": "Mask predictors to the HUC-06 Tennessee River watershed split into Upper/Eastern vs. Middle/Lower sub-basins; expand public USGS NWIS validation with additional HCDN-2009 gauges (e.g., Emory 03540500, Sequatchie 03571000, Powell 03531500, Little River 03497300); report all gauges across all seasons with both area-weighted and equal-weight composites plus N=40/42 sensitivity; qualify French Broad's non-HCDN status.",
+    "triage": "Diagnostic",
+    "notes": "Report area-weighted + equal-weight composites, retain DJF 1997 (N=40/42), show all JJA gauges, qualify French Broad, evaluate HUC-06 / extra HCDN gauges.",
+    "status": "triaged"
+  },
+  {
+    "id": "C5",
+    "title": "Statistical Inference & Pipeline Flaws: Zero Multiple-Testing Control (BH-FDR), Broken EMOS b = 0 Invariance, Unpurged Inner CV, and Gap-Wrapping Circular Block Bootstrap",
+    "severity": "Major",
+    "classification": "Statistical Inference, Multiple Testing, & Verification Pipeline Rigor",
+    "location": "Sec. 3.1-3.3, Eq. 1, Tables 2-4 & 6 (.tex L156-197, L205-290, L313-348, L410-431)",
+    "summary": "Zero BH-FDR control is applied across large evaluated matrices (0/53 E3SM correlations, 0/50 E3SM EMOS RPSS, 0/48 ERA5 p_vs_Pers, ERA5 DJF ssro L2, and 0/12 USGS Soil-only/Persistence/two-sided ONI+Soil survive BH-FDR q < 0.05). Scoring EMOS against imbalanced empirical p_ref breaks b = 0 invariance (anti-correlated E3SM May->JJA_Y2 Precip r = -0.275 earns significant RPSS = +0.0093). Inner LOO-CV lacks a 1-yr purge despite sw4 ACF_1 up to 0.394, and fixed L = 2 circular OOF blocking wraps 2024 onto 1983, bridges multi-year missing gaps, flips borderline significance across L = 1..4 and K = 4..7, and mis-resamples pooled E3SM members.",
+    "recommended_action": "Publish full verification matrices (in Supplementary Information) with per-family BH-FDR q-values and recalibrate Table 6 tiers; align EMOS and p_ref to exact (1/3, 1/3, 1/3) so b = 0 gives RPSS = 0 identically; add 1-yr purging and fold-internal scaling to inner CV; replace circular OOF blocking with gap-respecting moving/stationary block bootstrap (with L = 1..5, K = 4..7, and year-clustered E3SM checks).",
+    "triage": "Fix",
+    "notes": "Add per-family BH-FDR q-values, fix EMOS b=0 (1/3,1/3,1/3) reference, purge inner CV, use gap-respecting block bootstrap.",
+    "status": "triaged"
+  },
+  {
+    "id": "C8",
+    "title": "Confounded E3SMv3 Internal Teleconnection Diagnostic: Apparent Nov-L1 Runoff Coupling Is an Initialized Soil-Memory Artifact, and Ensemble-Mean Correlations Inflate May-L3 Fidelity",
+    "severity": "Major",
+    "classification": "Dynamical Process Attribution & Teleconnection Diagnostics",
+    "location": "Sec. 4.4, Fig. 4c, Fig. 1a, Sec. 2.3 & 5.3, Highlights #4, Abstract (.tex L41, L46, L106, L147, L352, L356, L441, L449)",
+    "summary": "Conditioning on E3SM's own staged November (lead_month=1) ELM soil water collapses Nov-L1 internal r(Nino-3.4, QRUNOFF) from +0.341 to +0.040, proving apparent Nov-L1 runoff coupling is an initialization-inherited land-memory confound rather than dynamical ENSO forcing (whereas May-L3 partial r remains +0.678). Comparing ensemble-mean May-L3 coupling (+0.601/+0.646) against single-realization ERA5 inflates fidelity via 1/M noise averaging (single-member r and physical slopes trail ERA5 by 23-28%), while already-staged Gulf SST (gulf_C) explains the Nov-L1 vs. May-L3 coupling gap.",
+    "recommended_action": "Update Fig. 4c and Sec. 4.4 to report partial correlations r(Nino-3.4_DJF, QRUNOFF_DJF | Land_init), equal-year-weighted single-member correlations, physical slopes (mm d^-1 C^-1), unbiased ANOVA RPC/SNR, era-stratified (1981-1996 vs. 1998-2018) coupling, and the staged Gulf SST (gulf_C) and external-coupling pathway diagnostics.",
+    "triage": "Diagnostic",
+    "notes": "Add partial r(N34, QRUNOFF | Land_init), single-member r/slopes/RPC, era stratification, and staged Gulf SST (gulf_C) analysis.",
+    "status": "triaged"
+  },
+  {
+    "id": "C9",
+    "title": "Binary Dry-Tercile REV Misrepresents Flood-Control and Thermal-Derating Operations, Masks Wet-Tail Failure, Reports Unbootstrapped Peak-REV Inflation, and Conflicts with Table 2 JSON Outputs",
+    "severity": "Major",
+    "classification": "Decision-Utility Translation, Metric Validity, & Practitioner Claim Calibration",
+    "location": "Practical Implications #1-2, Sec. 3.3, 4.1-4.3, 5.1, Fig. 3, Tables 2, 3, 6 (.tex L46, L71-72, L191-196, L216-229, L272-277, L295-306, L406-424, L449)",
+    "summary": "Dry-tercile REV (+0.60-+0.68) is misapplied to winter flood control while wet-tercile flood skill (BSS_hi) spans zero on every USGS gauge and composite wet REV_hi is negative across low C/L (0.10-0.35). Static binary tercile REV misrepresents coupled flood/refill storage trade-offs and compound JJA (low-Q, high-T) thermal compliance; unbootstrapped peak REV inflates null models (DJF Precip L4 REV_max = +0.37) and overstates useful C/L (USGS dry REV > 0 only at 0.30-0.40, not 0.15-0.55); Table 2 REV_max conflicts with both ERA5 and Daymet JSON outputs; USGS dry REL is 21x ERA5 with non-monotonic bins; numeric ranges conflict across sections.",
+    "recommended_action": "Add 5,000-draw block-bootstrap 95% CIs to all REV curves, plot both dry (c = 0) and wet (c = 2) REV in Fig. 3c with integrated positive REV, add a 3-category asymmetric flood/refill utility matrix plus Q15/Q20, Q80/Q85, and compound JJA (low-Q, high-T) checks, reconcile Table 2 REV_max against ERA5/Daymet JSONs, decouple flood-control claims from dry REV, and harmonize numeric ranges.",
+    "triage": "Fix",
+    "notes": "Reconcile Table 2 REV_max with JSON, bootstrap dry+wet REV CIs, decouple flood-control from dry REV, harmonize ranges.",
+    "status": "triaged"
+  },
+  {
+    "id": "C6",
+    "title": "Ensemble-Size Heterogeneity (3 vs. 6-10 Members) Breaks Homoscedastic EMOS, Biases Empirical Terciles, and Omits Weigel/Ferro Finite-Ensemble RPSS Debiasing",
+    "severity": "Major",
+    "classification": "Dynamical Calibration & Ensemble-Size Heterogeneity",
+    "location": "Sec. 2.3, 3.2-3.3, 4.4, Table 4 & fn. ddagger, Fig. 4b (.tex L147, L170, L175, L313-348)",
+    "summary": "Homoscedastic spread-blind EMOS (hardcoded lambda = 3, ignoring M_i and S_i^2) pools 3-member (1981-1996) and 6-10 member (1998-2018) E3SMv3 means into one standardization, issuing 2.3x-4.5x sharper overconfident probabilities in noisy M = 3 years (RPSS -0.123 to -0.159 vs. +0.050 to +0.174 in M >= 6). Unweighted empirical member pooling gives post-1997 years ~75% weight; empirical counts omit Weigel et al. (2007) RPSS_D / Ferro (2014) fair RPSS; ERA5 Table 4 rows inconsistently detrend X (triggering Fold-0 -0.843); and M_i exceptions/missing years behind N = 33-38 go undocumented.",
+    "recommended_action": "Upgrade EMOS to an M_i- and spread-aware form with inner-CV lambda and a uniform forecast-detrending policy across ERA5, USGS, and CFSv2; compute equal-year-weighted empirical member quantiles alongside Weigel RPSS_D / Ferro fair RPSS; report era-stratified skill with fixed-3-member subsampling on 1998-2018; document all M_i exceptions and missing years.",
+    "triage": "Diagnostic",
+    "notes": "Add M_i/spread-aware EMOS, uniform detrending, equal-year-weighted empirical terciles, Weigel RPSS_D / Ferro fair RPSS, 3-mem subsampling.",
+    "status": "triaged"
+  },
+  {
+    "id": "C10",
+    "title": "Thin Seasonal-Hydrology, Non-Stationary-Normals, and Climate Services Literature Positioning Overstates Novelty and Leaves 14 Uncited Bibliography Entries",
+    "severity": "Moderate",
+    "classification": "Literature Positioning, Overstated Novelty, & Bibliography Integrity",
+    "location": "Sec. 1, 2.1, 3.2-3.3, 4.2, 4.4, 5.1-5.3, references.bib (.tex L81-87, L112, L170-189, L289, L311, L356, L406-441; .bib L1-210)",
+    "summary": "Only 27 unique sources are cited while 14 entries remain unused in references.bib (13 leftover AI/ML/S2S keys plus uncited brier1950), with zero Climate Services citations and minimal grounding in ESP/seasonal hydrology, ERA5-vs.-gauge evaluations, WMO/CPC dual and Optimal Climate Normals, NQT/RPS foundations, or quantitative comparison with CESM2 SMYLE (yeager2022smyle); HTESSEL, HCDN-2009, and the NOAA PSL NAO index are invoked without citations.",
+    "recommended_action": "Purge the 13 uncited AI/ML entries from references.bib, cite brier1950 and independently verified foundational references across seasonal hydrology, ERA5-vs.-gauge validation, non-stationary normals, probabilistic verification, and Climate Services decision-value literature, benchmark E3SMv3 against CESM2 SMYLE, and sharpen novelty claims around ERA5-vs.-gauge probabilistic inflation/drift and watershed-scale E3SMv3 diagnostics.",
+    "triage": "Reframe",
+    "notes": "Purge 13 unused AI/ML bib entries, cite brier1950 + DOI-verified seasonal hydrology, HTESSEL/HCDN-2009, WMO/OCN, and Climate Services papers.",
+    "status": "triaged"
+  }
+]

@@ -67,5 +67,6 @@ Review `local_preflight_audit.json` for broken `\ref{}`, missing BibTeX keys, Hi
 
 ## Guardrails
 - Never commit `.env` or print secret values into terminal output or chat.
+- Always persist every audit, review pass, triage update, and history log entry to files inside `<paper>/co_scientist_review/` (`pass1_critique.md`, `pass2_revision_plan.md`, `pass3_rereview.md`, `triage.json`, `README.md`, `REVIEW_HISTORY.md`).
 - Never invent quantitative results; every proposed sensitivity test must be executed on real local data before entering `.tex`.
 - Preserve natural scientific prose and enforce all `hard_constraints` in `review_config.json`.

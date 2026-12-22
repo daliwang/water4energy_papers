@@ -17,6 +17,7 @@ Args:
 
 import json
 import math
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -30,6 +31,64 @@ def _update_elo(ra: float, rb: float, score_a: float, k: float = 32.0) -> tuple[
 def _resolve(raw: str, base: Path) -> Path:
     p = Path(raw)
     return p if p.is_absolute() else (base / p).resolve()
+
+
+def _extract_triage_json(md_text: str) -> list:
+    blocks = re.findall(r"```json\s*(.*?)\s*```", md_text, flags=re.DOTALL | re.IGNORECASE)
+    for blk in reversed(blocks):
+        try:
+            parsed = json.loads(blk)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, list) and parsed and isinstance(parsed[0], dict):
+            return parsed
+    return []
+
+
+def _write_triage_readme(out_dir: Path, items: list) -> None:
+    rows = [
+        "| ID | Severity | Co-Scientist Critique Summary | Section / Fig / Table | "
+        "Triage (`Fix` / `Diagnostic` / `Reframe` / `Drop`) | Action / Notes | Status |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for it in items:
+        summary = str(it.get("title") or it.get("summary", "")).replace("|", "/")[:110]
+        loc = str(it.get("location", "")).replace("|", "/")[:45]
+        action = str(it.get("notes") or it.get("recommended_action", "")).replace("|", "/")[:90]
+        rows.append(
+            f"| {it.get('id', '?')} | {it.get('severity', 'Major')} | {summary} | {loc} | "
+            f"`{it.get('triage', 'pending')}` | {action} | `{it.get('status', 'pending')}` |"
+        )
+    readme_text = (
+        "# AI Co-Scientist Review Archive & Triage Log\n\n"
+        "Review outputs automatically persisted by the Co-Scientist Paper Review Agent:\n\n"
+        "- `pass1_critique.md` — Pass 1 Adversarial Peer Review & Vulnerability Tournament\n"
+        "- `triage.json` — Structured Pass 1 critiques\n"
+        "- `pass2_revision_plan.md` — Pass 2 Scientist-in-the-Loop Revision & Sensitivity-Test Plan\n"
+        "- `pass3_rereview.md` — Pass 3 Pre-Submission Re-Review\n"
+        "- `REVIEW_HISTORY.md` — Append-only audit log of every review run\n\n"
+        "---\n\n"
+        "## Pass 1 Critique Triage Sheet\n\n"
+        + "\n".join(rows)
+        + "\n"
+    )
+    (out_dir / "README.md").write_text(readme_text, encoding="utf-8")
+
+
+def _append_history(out_dir: Path, ts: str, event: str, details: str, files: list) -> None:
+    hist = out_dir / "REVIEW_HISTORY.md"
+    if not hist.is_file():
+        hist.write_text(
+            "# Co-Scientist Review History Log\n\n"
+            "Automatically updated on every `audit`, `run`, `ingest`, or Antigravity workflow pass.\n\n"
+            "| Timestamp (UTC) | Event | Details | Saved Files |\n"
+            "|---|---|---|---|\n",
+            encoding="utf-8",
+        )
+    fcell = ", ".join(f"`{f}`" for f in files)
+    dcell = details.replace("|", "/").replace("\n", " ").strip()
+    with hist.open("a", encoding="utf-8") as fh:
+        fh.write(f"| `{ts}` | `{event}` | {dcell} | {fcell} |\n")
 
 
 repo_root = Path(WORKSPACES[0]) if WORKSPACES else Path.cwd()
@@ -238,22 +297,42 @@ if pass_num == 1:
         type_name="research",
     )
 
-    triage_norm = [
-        {
-            "id": x["id"],
-            "title": x["title"],
-            "severity": x["severity"],
-            "classification": x["classification"],
-            "location": x["location"],
-            "summary": x["critique"][:240],
-            "recommended_action": x["decisive_evidence"],
-            "elo": x["elo"],
-            "triage": "pending",
-            "notes": "",
-            "status": "pending",
-        }
-        for x in ranked
-    ]
+    elo_by_id = {x["id"]: x["elo"] for x in ranked}
+    parsed_triage = _extract_triage_json(meta_md)
+    if parsed_triage:
+        triage_norm = [
+            {
+                "id": x.get("id", f"C{i}"),
+                "title": x.get("title", ""),
+                "severity": x.get("severity", "Major"),
+                "classification": x.get("classification", ""),
+                "location": x.get("location", ""),
+                "summary": x.get("summary", x.get("title", "")),
+                "recommended_action": x.get("recommended_action", ""),
+                "elo": elo_by_id.get(x.get("id", ""), 1500.0),
+                "triage": "pending",
+                "notes": "",
+                "status": "pending",
+            }
+            for i, x in enumerate(parsed_triage, start=1)
+        ]
+    else:
+        triage_norm = [
+            {
+                "id": x["id"],
+                "title": x["title"],
+                "severity": x["severity"],
+                "classification": x["classification"],
+                "location": x["location"],
+                "summary": x["critique"][:240],
+                "recommended_action": x["decisive_evidence"],
+                "elo": x["elo"],
+                "triage": "pending",
+                "notes": "",
+                "status": "pending",
+            }
+            for x in ranked
+        ]
 
     (run_dir / "report.md").write_text(meta_md + "\n", encoding="utf-8")
     (run_dir / "traces.json").write_text(
@@ -264,7 +343,15 @@ if pass_num == 1:
     (out_dir / "triage.json").write_text(
         json.dumps(triage_norm, indent=2) + "\n", encoding="utf-8"
     )
-    log(f"Saved Pass 1 report -> {out_dir / 'pass1_critique.md'} and triage -> {out_dir / 'triage.json'}")
+    _write_triage_readme(out_dir, triage_norm)
+    _append_history(
+        out_dir,
+        stamp,
+        "workflow-pass1",
+        f"antigravity_workflow: {len(candidates)} generated -> {len(ranked)} ranked",
+        ["pass1_critique.md", "triage.json", "README.md", f"runs/{run_dir.name}/traces.json"],
+    )
+    log(f"Saved Pass 1 report -> {out_dir / 'pass1_critique.md'}, triage -> {out_dir / 'triage.json'}, README.md, and REVIEW_HISTORY.md")
     print(f"PASS1_COMPLETE: {len(ranked)} critiques ranked. Output: {out_dir / 'pass1_critique.md'}")
 
 elif pass_num == 2:
@@ -301,7 +388,14 @@ elif pass_num == 2:
     )
     (run_dir / "report.md").write_text(plan_md + "\n", encoding="utf-8")
     (out_dir / "pass2_revision_plan.md").write_text(plan_md + "\n", encoding="utf-8")
-    log(f"Saved Pass 2 revision plan -> {out_dir / 'pass2_revision_plan.md'}")
+    _append_history(
+        out_dir,
+        stamp,
+        "workflow-pass2",
+        f"antigravity_workflow: revision blueprint for {len(triage)} triaged critiques",
+        ["pass2_revision_plan.md", f"runs/{run_dir.name}/report.md"],
+    )
+    log(f"Saved Pass 2 revision plan -> {out_dir / 'pass2_revision_plan.md'} and updated REVIEW_HISTORY.md")
     print(f"PASS2_COMPLETE: {out_dir / 'pass2_revision_plan.md'}")
 
 elif pass_num == 3:
@@ -334,7 +428,14 @@ elif pass_num == 3:
     )
     (run_dir / "report.md").write_text(rereview_md + "\n", encoding="utf-8")
     (out_dir / "pass3_rereview.md").write_text(rereview_md + "\n", encoding="utf-8")
-    log(f"Saved Pass 3 re-review -> {out_dir / 'pass3_rereview.md'}")
+    _append_history(
+        out_dir,
+        stamp,
+        "workflow-pass3",
+        "antigravity_workflow: post-revision pre-submission re-review",
+        ["pass3_rereview.md", f"runs/{run_dir.name}/report.md"],
+    )
+    log(f"Saved Pass 3 re-review -> {out_dir / 'pass3_rereview.md'} and updated REVIEW_HISTORY.md")
     print(f"PASS3_COMPLETE: {out_dir / 'pass3_rereview.md'}")
 else:
     raise ValueError(f"Unsupported pass_num={pass_num}; expected 1, 2, or 3.")

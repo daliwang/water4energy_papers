@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .auditor import (
+    append_review_history,
     extract_triage_json_from_markdown,
     run_local_audit,
     write_triage_files,
@@ -186,6 +187,12 @@ def cmd_ingest(args: argparse.Namespace) -> int:
                 "[ingest] No fenced ```json triage block found in report; "
                 "you can still ask Antigravity to parse pass1_critique.md into triage.json."
             )
+    append_review_history(
+        out_dir,
+        event=f"ingest-pass{args.pass_num}",
+        details=f"Imported from {src.name}",
+        files_written=[canonical.name] + (["triage.json", "README.md"] if args.pass_num == 1 else []),
+    )
     return 0
 
 
@@ -223,6 +230,12 @@ def cmd_audit(args: argparse.Namespace) -> int:
     for issue in report.issues:
         loc = f" [{issue.location}]" if issue.location else ""
         print(f"  [{issue.severity.upper():7s}] ({issue.category}){loc}: {issue.message}")
+    append_review_history(
+        out_dir,
+        event="audit",
+        details=f"{bundle.pdf_pages} pp, counts={data['issue_counts']}, sha256={bundle.pdf_sha256[:12]}",
+        files_written=[audit_path.name],
+    )
     print(f"Saved audit JSON -> {audit_path}")
     return 0
 
@@ -327,18 +340,33 @@ def cmd_run(args: argparse.Namespace) -> int:
             json.dumps(result.traces, indent=2, default=str) + "\n", encoding="utf-8"
         )
 
+    # Always persist latest Research Goal prompt for this pass at top level too
+    prompt_copy = out_dir / f"pass{pass_num}_research_goal.txt"
+    prompt_copy.write_text(research_goal, encoding="utf-8")
+
+    saved_files = [prompt_copy.name, "local_preflight_audit.json", f"runs/{run_dir.name}/report.md"]
+
     # Only overwrite canonical passN_*.md when not in dry-run (so dry-runs don't clobber real reviews)
     if result.backend_name != "dry-run":
         canonical_path = out_dir / canonical_filename
         canonical_path.write_text(result.markdown_report + "\n", encoding="utf-8")
+        saved_files.insert(0, canonical_path.name)
         print(f"[agent] Updated canonical output -> {canonical_path}")
 
         if pass_num == 1:
             triage_items = extract_triage_json_from_markdown(result.markdown_report)
             if triage_items:
                 tj, readme = write_triage_files(out_dir, triage_items)
+                saved_files.extend([tj.name, readme.name])
                 print(f"[agent] Extracted {len(triage_items)} critiques -> {tj} & {readme}")
 
+    append_review_history(
+        out_dir,
+        event=f"run-pass{pass_num}",
+        details=f"backend={result.backend_name}, sha256={bundle.pdf_sha256[:12]}",
+        files_written=saved_files,
+        timestamp_utc=stamp,
+    )
     print(f"[agent] Saved full run archive -> {run_dir}")
     return 0
 
