@@ -3,3 +3,10 @@ slurm-*.err
 __pycache__/
 *.pyc
 .DS_Store
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.spl
+manuscript/*.toc
