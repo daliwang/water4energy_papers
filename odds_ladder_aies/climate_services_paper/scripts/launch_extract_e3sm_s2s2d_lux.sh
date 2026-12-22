@@ -63,18 +63,26 @@ if [[ -z "${ERA5_CUBE}" ]]; then
   done
 fi
 
-EXTRA_ARGS=()
-if [[ -n "${ERA5_CUBE}" && -f "${ERA5_CUBE}" ]]; then
+SHARD_IDX="${SHARD_IDX:-0}"
+NUM_SHARDS="${NUM_SHARDS:-1}"
+if (( NUM_SHARDS > 1 )); then
+  OUT_S2D_CSV="${OUT_DIR}/_shard_${SHARD_IDX}_of_${NUM_SHARDS}_e3sm_s2s2d_tva_monthly_10mem.csv"
+else
+  OUT_S2D_CSV="${OUT_DIR}/e3sm_s2s2d_tva_monthly_10mem.csv"
+fi
+
+EXTRA_ARGS=(--shard-idx "${SHARD_IDX}" --num-shards "${NUM_SHARDS}")
+if (( SHARD_IDX == 0 )) && [[ -n "${ERA5_CUBE}" && -f "${ERA5_CUBE}" ]]; then
   echo "Using ERA5 cube: ${ERA5_CUBE}"
   EXTRA_ARGS+=(--era5-cube "${ERA5_CUBE}" --out-era5-csv "${OUT_DIR}/era5_tva_monthly_hydro_1980_2025.csv")
-else
+elif (( SHARD_IDX == 0 )); then
   echo "NOTE: era5_fm_v2_1980_2025_cube.npz not found; extracting E3SM S2S2D only."
 fi
 
-echo "Running ${SCRIPT_PATH} -> ${OUT_DIR}"
+echo "Running ${SCRIPT_PATH} (shard ${SHARD_IDX}/${NUM_SHARDS}) -> ${OUT_S2D_CSV}"
 "${PYTHON_BIN}" -u "${SCRIPT_PATH}" \
   --s2d-root /lustre/orion/lrn105/proj-shared/shix/S2S2D \
-  --out-csv "${OUT_DIR}/e3sm_s2s2d_tva_monthly_10mem.csv" \
+  --out-csv "${OUT_S2D_CSV}" \
   "${EXTRA_ARGS[@]}"
 
 ls -lh "${OUT_DIR}"/*.csv
