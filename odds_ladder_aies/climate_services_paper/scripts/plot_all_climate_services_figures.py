@@ -23,6 +23,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 JSON_PATH = ROOT / "results" / "option_a_verification_summary.json"
+USGS_JSON_PATH = ROOT / "results" / "usgs_independent_validation.json"
 STAGED_DIR = ROOT / "data_staged"
 FIG_DIR = ROOT / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
@@ -279,62 +280,72 @@ def make_fig2(data: dict) -> None:
     ax.set_axisbelow(True)
     ax.legend(loc="lower left", frameon=True, framealpha=0.95, fontsize=6.9)
 
-    # Panel (b): Hydrological Runoff Targets (ro_tot, ssro, sro) — Land-Memory Breakthrough!
+    # Panel (b): Hydrological Runoff Targets (ERA5 + Independent Unimpaired USGS Gauges)
+    usgs_d = json.loads(USGS_JSON_PATH.read_text(encoding="utf-8"))["seasonal_cv"]
     hyd_cases = [
-        ("DJF Total Runoff (ro_tot) L1", "DJF_ro_tot_L1_detrended"),
-        ("DJF Subsurface (ssro)    L1", "DJF_ssro_L1_detrended"),
-        ("DJF Subsurface (ssro)    L2", "DJF_ssro_L2_detrended"),
-        ("DJF Surface (sro)          L1", "DJF_sro_L1_detrended"),
-        ("MAM Total Runoff (ro_tot) L1", "MAM_ro_tot_L1_detrended"),
-        ("MAM Subsurface (ssro)   L1", "MAM_ssro_L1_detrended"),
-        ("JJA Total Runoff (ro_tot) L1", "JJA_ro_tot_L1_detrended"),
-        ("JJA Subsurface (ssro)    L1", "JJA_ssro_L1_detrended"),
-        ("JJA Surface (sro)          L1", "JJA_sro_L1_detrended"),
-        ("SON Total Runoff (ro_tot) L1", "SON_ro_tot_L1_detrended"),
-        ("SON Subsurface (ssro)   L1", "SON_ssro_L1_detrended"),
+        ("ERA5 DJF ro_tot L1", "era5", "DJF_ro_tot_L1_detrended"),
+        ("ERA5 DJF ssro   L1", "era5", "DJF_ssro_L1_detrended"),
+        ("ERA5 DJF ssro   L2", "era5", "DJF_ssro_L2_detrended"),
+        ("ERA5 DJF sro    L1", "era5", "DJF_sro_L1_detrended"),
+        ("ERA5 JJA ro_tot L1", "era5", "JJA_ro_tot_L1_detrended"),
+        ("ERA5 JJA ssro   L1", "era5", "JJA_ssro_L1_detrended"),
+        ("ERA5 JJA sro    L1", "era5", "JJA_sro_L1_detrended"),
+        ("USGS French Broad DJF L1", "usgs", ("FrenchBroad_03455000", "DJF_detrended")),
+        ("USGS Clinch River DJF L1", "usgs", ("Clinch_03528000", "DJF_detrended")),
+        ("USGS Buffalo River DJF L1", "usgs", ("Buffalo_03604000", "DJF_detrended")),
+        ("USGS 3-Gauge Comp. DJF L1", "usgs", ("Composite_3Gauge", "DJF_detrended")),
+        ("USGS 3-Gauge Comp. JJA L1", "usgs", ("Composite_3Gauge", "JJA_detrended")),
     ]
     ax = axes[1]
     y2 = np.arange(len(hyd_cases))
     ax.axvline(0.0, color="0.25", ls="--", lw=1.0, zorder=1)
-    for i, (_lbl, k) in enumerate(hyd_cases):
-        blk = data["blocked_cv_runoff_and_soil"][k]
-        r_oni = blk["oni_only"]["rpss"]
-        r_soil = blk["soil_only"]["rpss"]
-        r_both = blk["oni_plus_soil"]["rpss"]
-        r_pers = blk["prob_persistence"]["rpss"]
+    for i, (_lbl, src, k) in enumerate(hyd_cases):
+        if src == "era5":
+            blk = data["blocked_cv_runoff_and_soil"][k]
+            r_oni = blk["oni_only"]["rpss"]
+            r_soil = blk["soil_only"]["rpss"]
+            r_both = blk["oni_plus_soil"]["rpss"]
+            r_pers = blk["prob_persistence"]["rpss"]
+        else:
+            blk = usgs_d[k[0]][k[1]]
+            r_oni = blk["oni_only"]["rpss"]
+            r_soil = blk["era5_soil_only"]["rpss"]
+            r_both = blk["oni_plus_soil"]["rpss"]
+            r_pers = blk["usgs_persistence"]["rpss"]
 
         ax.errorbar(
             r_oni["point"], i - 0.22,
             xerr=[[r_oni["point"] - r_oni["ci_lo"]], [r_oni["ci_hi"] - r_oni["point"]]],
-            fmt="d", color="#d97706", elinewidth=1.0, capsize=2.0, ms=4.2,
+            fmt="d", color="#d97706", elinewidth=1.0, capsize=2.0, ms=4.0,
             label="ONI-only Logistic" if i == 0 else None, zorder=3
         )
         ax.errorbar(
             r_soil["point"], i,
             xerr=[[r_soil["point"] - r_soil["ci_lo"]], [r_soil["ci_hi"] - r_soil["point"]]],
-            fmt="s", color="#0f766e", elinewidth=1.2, capsize=2.2, ms=4.6,
-            label="Antecedent Soil Moisture" if i == 0 else None, zorder=4
+            fmt="s", color="#0f766e", elinewidth=1.2, capsize=2.2, ms=4.5,
+            label="ERA5 Antecedent Soil" if i == 0 else None, zorder=4
         )
         ax.errorbar(
             r_both["point"], i + 0.22,
             xerr=[[r_both["point"] - r_both["ci_lo"]], [r_both["ci_hi"] - r_both["point"]]],
-            fmt="o", color="#b91c1c", elinewidth=1.25, capsize=2.2, ms=4.8,
-            label="ONI + Soil Moisture" if i == 0 else None, zorder=5
+            fmt="o", color="#b91c1c", elinewidth=1.25, capsize=2.2, ms=4.7,
+            label="ONI + ERA5 Soil" if i == 0 else None, zorder=5
         )
-        ax.plot(r_pers["point"], i + 0.22, "^", color="#64748b", mfc="white", ms=4.3,
+        ax.plot(r_pers["point"], i + 0.22, "^", color="#64748b", mfc="white", ms=4.2,
                 label="Prob. Persistence" if i == 0 else None, zorder=6)
 
-    for sep in (3.5, 5.5, 8.5):
-        ax.axhline(sep, color="0.86", lw=0.8)
+    ax.axhline(3.5, color="0.86", lw=0.8)
+    ax.axhline(6.5, color="#334155", ls=":", lw=1.0)
+    ax.text(0.66, 6.72, "Independent USGS gauges ↓", ha="right", va="top", fontsize=6.7, color="#334155", style="italic")
     ax.set_yticks(y2)
-    ax.set_yticklabels([c[0] for c in hyd_cases], fontsize=7.5)
+    ax.set_yticklabels([c[0] for c in hyd_cases], fontsize=7.3)
     ax.invert_yaxis()
     ax.set_xlim(-0.36, 0.68)
     ax.set_xlabel("Ranked Probability Skill Score (RPSS, 95% Block-Bootstrap CI)")
-    ax.set_title("(b) Hydrological Runoff Targets (ERA5 42-Yr Blocked CV)\nLand-Memory Drives Statistically Significant Baseflow Skill", loc="left", fontweight="bold")
+    ax.set_title("(b) Hydrological Runoff: ERA5 vs. Independent USGS Gauges\nWinter Land Memory Confirmed; Reanalysis Inflates JJA Skill", loc="left", fontweight="bold")
     ax.xaxis.grid(True, ls=":", lw=0.6, color="0.85")
     ax.set_axisbelow(True)
-    ax.legend(loc="lower right", frameon=True, framealpha=0.95, fontsize=6.9)
+    ax.legend(loc="lower right", frameon=True, framealpha=0.95, fontsize=6.7)
 
     fig.subplots_adjust(left=0.145, right=0.985, top=0.89, bottom=0.12)
     out = FIG_DIR / "fig2_seasonal_skill_matrix.png"
@@ -358,11 +369,12 @@ def make_fig3(data: dict) -> None:
     ax.axhline(1.0 / 3.0, color="0.75", ls=":", lw=0.9)
     ax.axvline(1.0 / 3.0, color="0.75", ls=":", lw=0.9)
 
+    usgs_all = json.loads(USGS_JSON_PATH.read_text(encoding="utf-8"))
     rel_series = [
-        ("DJF ro_tot (ONI+Soil)", data["blocked_cv_runoff_and_soil"]["DJF_ro_tot_L1_detrended"]["oni_plus_soil"]["murphy_low"], "#b91c1c", "o"),
-        ("JJA ssro (Soil mem.)", data["blocked_cv_runoff_and_soil"]["JJA_ssro_L1_detrended"]["soil_only"]["murphy_low"], "#0f766e", "s"),
-        ("DJF Precip (SON-ONI)", data["blocked_cv_all_seasons_leads"]["Daymet"]["DJF_precip_L1_detrended"]["logistic_main"]["murphy_low"], "#1d4ed8", "^"),
-        ("DJF Precip (CFSv2 EMOS)", data["cfsv2_probabilistic"]["DJF_L1"]["ERA5"]["detrended"]["cv_cfsv2_emos"]["murphy_low"], "#d97706", "d"),
+        ("ERA5 DJF ro_tot (ONI+Soil)", data["blocked_cv_runoff_and_soil"]["DJF_ro_tot_L1_detrended"]["oni_plus_soil"]["murphy_low"], "#b91c1c", "o"),
+        ("USGS 3-Gauge DJF (ONI+Soil)", usgs_all["seasonal_cv"]["Composite_3Gauge"]["DJF_detrended"]["oni_plus_soil"]["murphy_low"], "#0f766e", "s"),
+        ("Daymet DJF Precip (SON-ONI)", data["blocked_cv_all_seasons_leads"]["Daymet"]["DJF_precip_L1_detrended"]["logistic_main"]["murphy_low"], "#1d4ed8", "^"),
+        ("ERA5 DJF Precip (CFSv2 EMOS)", data["cfsv2_probabilistic"]["DJF_L1"]["ERA5"]["detrended"]["cv_cfsv2_emos"]["murphy_low"], "#d97706", "d"),
     ]
     for lbl, m_obj, col, mk in rel_series:
         bins = [b for b in m_obj["bins"] if b["n"] >= 2]
@@ -381,15 +393,17 @@ def make_fig3(data: dict) -> None:
     ax.set_ylabel("Observed Relative Frequency")
     ax.set_title("(a) Reliability & Murphy Decomposition\n(Dry / Low-Flow Outer Tercile)", loc="left", fontweight="bold")
     ax.grid(True, ls=":", lw=0.55, color="0.86")
-    ax.legend(loc="upper left", frameon=True, framealpha=0.94, fontsize=6.1)
+    ax.legend(loc="lower right", frameon=True, framealpha=0.95, fontsize=5.9)
 
-    # Panel (b): Matched-Years Dynamical vs Statistical Benchmarks
+    # Panel (b): Matched-Years Dynamical vs Statistical Benchmarks (incl. USGS 3-Gauge!)
     ax = ax1
+    usgs_all = json.loads(USGS_JSON_PATH.read_text(encoding="utf-8"))
     h2h_f = data["e3sm_s2s2d"]["head_to_head_djf_precip_1983_2019"]["frozen"]
     h2h_d = data["e3sm_s2s2d"]["head_to_head_djf_precip_1983_2019"]["detrended"]
     cfs_mam = data["cfsv2_probabilistic"]["MAM_L2"]["ERA5"]["detrended"]
-    e3_ro = data["e3sm_s2s2d"]["direct_dynamical"]["init11_DJF_L1_ro_tot_detrended"]
-    e3_ssro = data["e3sm_s2s2d"]["direct_dynamical"]["init05_JJA_L1_ssro_detrended"]
+    e3_ro_frz = data["e3sm_s2s2d"]["direct_dynamical"]["init11_DJF_L1_ro_tot_frozen"]
+    e3_usgs_nov = usgs_all["e3sm_vs_usgs_3gauge"]["Nov_DJF_L1"]["detrended_emos"]
+    e3_usgs_may = usgs_all["e3sm_vs_usgs_3gauge"]["May_DJF_L3"]["detrended_emos"]
     e3_may_djf = data["e3sm_s2s2d"]["direct_dynamical"]["init05_DJF_L3_precip_detrended"]
 
     bench = [
@@ -399,8 +413,9 @@ def make_fig3(data: dict) -> None:
         ("DJF Precip: E3SM Nov-L1", h2h_d["e3sm_emos"]["rpss"], "#1d4ed8"),
         ("DJF Precip: E3SM May-L3", e3_may_djf["ensmean_emos"]["rpss"], "#3b82f6"),
         ("MAM Precip: CFSv2 L2", cfs_mam["cv_cfsv2_emos"]["rpss"], "#b45309"),
-        ("DJF ro_tot: E3SM Nov-L1", e3_ro["ensmean_emos"]["rpss"], "#7c3aed"),
-        ("JJA ssro: E3SM May-L1", e3_ssro["ensmean_emos"]["rpss"], "#b91c1c"),
+        ("DJF ERA5 ro_tot: E3SM (Frz)", e3_ro_frz["ensmean_emos"]["rpss"], "#7c3aed"),
+        ("DJF USGS Q: E3SM Nov-L1", e3_usgs_nov["rpss"], "#9333ea"),
+        ("DJF USGS Q: E3SM May-L3", e3_usgs_may["rpss"], "#b91c1c"),
     ]
     yb = np.arange(len(bench))
     ax.axvline(0.0, color="0.25", ls="--", lw=1.0)
@@ -408,30 +423,30 @@ def make_fig3(data: dict) -> None:
         ax.errorbar(
             r_obj["point"], i,
             xerr=[[r_obj["point"] - r_obj["ci_lo"]], [r_obj["ci_hi"] - r_obj["point"]]],
-            fmt="o", color=col, elinewidth=1.35, capsize=2.6, ms=5.0, zorder=4
+            fmt="o", color=col, elinewidth=1.35, capsize=2.6, ms=4.8, zorder=4
         )
         star = "*" if r_obj["sig_pos_95"] else ""
-        ax.text(r_obj["ci_hi"] + 0.015, i, f"{r_obj['point']:+.3f}{star}", va="center", ha="left", fontsize=6.9, fontweight="bold", color=col)
+        ax.text(r_obj["ci_hi"] + 0.012, i, f"{r_obj['point']:+.3f}{star}", va="center", ha="left", fontsize=6.8, fontweight="bold", color=col)
     ax.set_yticks(yb)
-    ax.set_yticklabels([b[0] for b in bench], fontsize=7.2)
+    ax.set_yticklabels([b[0] for b in bench], fontsize=7.0)
     ax.invert_yaxis()
-    ax.set_xlim(-0.42, 0.38)
+    ax.set_xlim(-0.22, 0.39)
     ax.set_xlabel("RPSS [95% Block-Bootstrap CI]")
     ax.set_title("(b) Statistical vs. Calibrated Dynamical\n(Normal-Quantile EMOS, b ≥ 0)", loc="left", fontweight="bold")
     ax.xaxis.grid(True, ls=":", lw=0.6, color="0.85")
     ax.set_axisbelow(True)
 
-    # Panel (c): Richardson (2000) Cost-Loss Relative Economic Value (REV)
+    # Panel (c): Richardson (2000) Cost-Loss Relative Economic Value (REV) incl. USGS!
     ax = ax2
     ax.axhline(0.0, color="0.25", ls="--", lw=1.0)
     ax.axvline(1.0 / 3.0, color="0.5", ls=":", lw=0.9)
     rev_curves = [
-        ("DJF ro_tot Dry (ONI+Soil)", data["blocked_cv_runoff_and_soil"]["DJF_ro_tot_L1_detrended"]["oni_plus_soil"]["rev_low"], "#b91c1c", "-"),
-        ("JJA ssro Low-Flow (Soil)", data["blocked_cv_runoff_and_soil"]["JJA_ssro_L1_detrended"]["soil_only"]["rev_low"], "#0f766e", "-"),
-        ("DJF ro_tot Wet (ONI+Soil)", data["blocked_cv_runoff_and_soil"]["DJF_ro_tot_L1_detrended"]["oni_plus_soil"]["rev_high"], "#dc2626", "--"),
-        ("DJF Precip Dry (Daymet ONI)", data["blocked_cv_all_seasons_leads"]["Daymet"]["DJF_precip_L1_detrended"]["logistic_main"]["rev_low"], "#1d4ed8", "-"),
-        ("DJF Precip Dry (CFSv2 EMOS)", data["cfsv2_probabilistic"]["DJF_L1"]["Daymet"]["detrended"]["cv_cfsv2_emos"]["rev_low"], "#d97706", "-."),
-        ("JJA ssro Low-Flow (E3SM L1)", data["e3sm_s2s2d"]["direct_dynamical"]["init05_JJA_L1_ssro_detrended"]["ensmean_emos"]["rev_low"], "#7c3aed", ":"),
+        ("ERA5 DJF ro_tot Dry (ONI+Soil)", data["blocked_cv_runoff_and_soil"]["DJF_ro_tot_L1_detrended"]["oni_plus_soil"]["rev_low"], "#b91c1c", "-"),
+        ("USGS 3-Gauge DJF Dry (ONI+Soil)", usgs_all["seasonal_cv"]["Composite_3Gauge"]["DJF_detrended"]["oni_plus_soil"]["rev_low"], "#0f766e", "-"),
+        ("USGS French Broad DJF Dry", usgs_all["seasonal_cv"]["FrenchBroad_03455000"]["DJF_detrended"]["oni_plus_soil"]["rev_low"], "#14b8a6", "--"),
+        ("USGS French Broad JJA Dry (Pers.)", usgs_all["seasonal_cv"]["FrenchBroad_03455000"]["JJA_detrended"]["usgs_persistence"]["rev_low"], "#7c3aed", ":"),
+        ("Daymet DJF Precip Dry (ONI)", data["blocked_cv_all_seasons_leads"]["Daymet"]["DJF_precip_L1_detrended"]["logistic_main"]["rev_low"], "#1d4ed8", "-"),
+        ("ERA5 DJF Precip Dry (CFSv2)", data["cfsv2_probabilistic"]["DJF_L1"]["ERA5"]["detrended"]["cv_cfsv2_emos"]["rev_low"], "#d97706", "-."),
     ]
     for lbl, r_obj, col, ls in rev_curves:
         cl = np.asarray(r_obj["cl_grid"], dtype=float)
@@ -444,9 +459,9 @@ def make_fig3(data: dict) -> None:
     ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8])
     ax.set_xlabel("Operator Cost–Loss Ratio (C / L)")
     ax.set_ylabel("Relative Economic Value (REV)")
-    ax.set_title("(c) Cost–Loss Decision Value (REV)\nReservoir Inflow & Cooling-Water Risk", loc="left", fontweight="bold")
+    ax.set_title("(c) Cost–Loss Decision Value (REV)\nERA5 vs. Independent USGS Streamflow", loc="left", fontweight="bold")
     ax.grid(True, ls=":", lw=0.6, color="0.85")
-    ax.legend(loc="upper center", ncol=1, frameon=True, framealpha=0.95, fontsize=6.0, bbox_to_anchor=(0.56, 0.995))
+    ax.legend(loc="upper center", ncol=1, frameon=True, framealpha=0.95, fontsize=5.9, bbox_to_anchor=(0.56, 0.995))
 
     out = FIG_DIR / "fig3_calibration_and_rev.png"
     fig.savefig(out, dpi=300, facecolor="white")
@@ -573,7 +588,7 @@ def make_fig4(data: dict, era5_ex: dict) -> None:
     ax.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=6.3)
 
     fig.subplots_adjust(left=0.065, right=0.985, top=0.93, bottom=0.09)
-    out = FIG_DIR / "fig4_nonstationarity_three_regimes.png"
+    out = FIG_DIR / "fig5_nonstationarity_three_regimes.png"
     fig.savefig(out, dpi=300, facecolor="white")
     plt.close(fig)
     print(f"Wrote {out}")
@@ -707,7 +722,7 @@ def make_fig5(data: dict) -> None:
     ax.set_axisbelow(True)
     ax.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=6.2)
 
-    out = FIG_DIR / "fig5_e3sm_s2s2d_dual_assessment.png"
+    out = FIG_DIR / "fig4_e3sm_s2s2d_dual_assessment.png"
     fig.savefig(out, dpi=300, facecolor="white")
     plt.close(fig)
     print(f"Wrote {out}")
