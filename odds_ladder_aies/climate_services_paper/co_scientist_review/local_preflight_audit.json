@@ -1,0 +1,46 @@
+{
+  "paper_id": "climate_services_tva_2026",
+  "tex_checked": true,
+  "bib_checked": true,
+  "issue_counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 1
+  },
+  "metrics": {
+    "highlight_char_lengths": [
+      79,
+      82,
+      82,
+      82,
+      84
+    ],
+    "cited_key_count": 27,
+    "bib_entry_count": 41,
+    "unused_bib_keys": [
+      "bi2023pangu",
+      "brier1950",
+      "chen2024fuxis2s",
+      "kochkov2024neuralgcm",
+      "lam2023graphcast",
+      "nathaniel2024chaosbench",
+      "nguyen2023climax",
+      "price2025gencast",
+      "rasp2024wb2",
+      "vaswani2017attention",
+      "vitart2017s2s",
+      "vitart2022s2sai",
+      "wang2024orbit",
+      "wang2025orbit2"
+    ],
+    "defensive_negation_count": 0
+  },
+  "issues": [
+    {
+      "severity": "info",
+      "category": "citations",
+      "message": "14 unused BibTeX entry/entries: bi2023pangu, brier1950, chen2024fuxis2s, kochkov2024neuralgcm, lam2023graphcast, nathaniel2024chaosbench, nguyen2023climax, price2025gencast, rasp2024wb2, vaswani2017attention",
+      "location": "references.bib"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+Research Goal (Pass 1 — Adversarial Peer Review & Vulnerability Tournament):
+Conduct a rigorous, adversarial pre-submission peer review of the manuscript below
+targeting *Climate Services (Elsevier)*.
+
+Manuscript metadata:
+- Title: Seasonal-to-Annual Probabilistic Outlooks for Regional Water--Energy Planning: Teleconnection Baselines, Land-Memory Hydrology, Dynamical Benchmarks, and Non-Stationarity in the Tennessee Valley
+- Pages: 20 | PDF SHA256: f43c0b390aa5
+- Figures: fig:domain, fig:skill_matrix, fig:cal_rev, fig:e3sm, fig:nonstat
+- Tables: tab:data_inventory, tab:main_cv, tab:runoff_cv, tab:dynamical, tab:nonstat, tab:decision_guide
+- Structure:
+  - section: Practical Implications
+  - section: Introduction
+  - section: Study Region, Data, and Forecast Systems
+  - subsection: Tennessee Valley Testbed and Multi-Source Observational Targets
+  - subsection: Strictly Causal Climate Predictors
+  - subsection: Illustrative Operational Benchmark (CFSv2) and E3SMv3 S2S2D Coupled Hindcasts
+  - section: Probabilistic Verification and Decision-Utility Framework
+  - subsection: Leak-Free Blocked Cross-Validation and Three Climatological Reference Regimes
+  - subsection: Statistical Baselines and Fair Dynamical Calibration
+  - subsection: Verification Metrics, Block-Bootstrap Inference, and Relative Economic Value
+  - section: Results
+  - subsection: Atmospheric Teleconnection Skill Across Seasons and Leads (Dual ERA5/Daymet Truth)
+  - subsection: Hydrological Runoff Predictability: ERA5 Land Memory vs.\ Independent USGS Gauges
+  - subsection: Calibration, Illustrative Operational Benchmark (CFSv2), and Cost--Loss Value
+  - subsection: Initialized E3SMv3 S2S2D Hindcasts: Year-1+ ENSO Skill vs.\ Regional Teleconnection Filtering
+  - subsection: Secular Non-Stationarity, Three Operational Regimes, and the Resolved NAO Paradox
+  - section: Implications for Water--Energy Climate Services
+  - subsection: Operational Decision Calendar and Practitioner Guidance
+  - subsection: Operationalizing Non-Stationarity via Dual-Reference Reporting
+  - subsection: Closing the Coupled Dynamical Skill Gap
+  - section: Limitations and Conclusions
+  - section: CRediT authorship contribution statement
+  - section: Declaration of competing interest
+  - section: Declaration of generative AI and AI-assisted technologies in the writing process
+  - section: Data and code availability
+
+Automated local pre-flight check summary (1 flagged item(s)):
+[
+  {
+    "severity": "info",
+    "category": "citations",
+    "message": "14 unused BibTeX entry/entries: bi2023pangu, brier1950, chen2024fuxis2s, kochkov2024neuralgcm, lam2023graphcast, nathaniel2024chaosbench, nguyen2023climax, price2025gencast, rasp2024wb2, vaswani2017attention",
+    "location": "references.bib"
+  }
+]
+
+Objective:
+Use multi-agent Generation, adversarial Reflection, and pairwise Tournament Ranking
+to discover, debate, and rank the most consequential scientific, statistical,
+methodological, and decision-utility weaknesses that could cause rejection or
+major revision at *Climate Services (Elsevier)*.
+
+Priority technical areas to probe deeply:
+1. Hydrological land-memory & USGS gauge validation: ERA5 soil moisture (sw23/sw4) + ONI predicts ERA5 runoff (winter RPSS +0.377, summer baseflow +0.496) vs 3 unimpaired USGS gauges (Clinch 03528000, French Broad 03455000 with 522/540 months, Buffalo 03604000; winter RPSS +0.107 to +0.225, summer +0.099 to +0.213). Probe equal-weight vs area-weighted 3-gauge composite bias, representativeness of 3 headwater/tributary gauges (~3,779 mi^2) for the full ~40,900 mi^2 TVA basin, 7-day midpoint-bucketed ERA5 boundary effects, and lagged-streamflow vs soil-moisture predictor attribution.
+2. Experimental design & statistical inference: 5-fold 1-year-purged blocked CV (1983-2024), strictly causal lag alignment of ONI/NAO/soil-moisture predictors, 5,000-draw circular block-bootstrap CIs (block length & serial correlation), and multiple testing / FDR across the season x lead x variable matrix.
+3. Fairness & completeness of dynamical benchmarks: non-negative Normal-Quantile EMOS on illustrative single-model NOAA CFSv2 (October-initialized precipitation only) and E3SMv3 S2S2D (77 May/Nov cases, 1980-2018; 3 members in 1981-1997 vs 6-10 members in 1998-2018), period mismatches (1980-2018 vs 1983-2024), ensemble size heterogeneity, and internal vs external teleconnection diagnostics.
+4. Non-stationarity & three climatological reference regimes: frozen historical normals vs fold-detrended anomalies vs causal 25-year rolling normals, winter NAO paradox resolution, and potential sampling variance or lag bias introduced by rolling normals.
+5. Decision-utility translation for Climate Services: Richardson Relative Economic Value (REV) binary static C/L assumptions vs multipurpose reservoir and thermal-derating operations, Practical Implications framing, bounding-box smoothing of Appalachian headwaters vs Lower Tennessee, and calibration of operational claims.
+6. Literature positioning & novelty: missing foundational or recent references in seasonal hydrological forecasting, reanalysis-vs-gauge verification gaps, probabilistic verification, non-stationary normals, or water-energy climate services, and any overstated novelty claims.
+
+Evaluation criteria for ranking critiques:
+Rank objections by:
+  (a) Severity to the manuscript's core scientific conclusions,
+  (b) Likelihood that a senior *Climate Services (Elsevier)* reviewer raises the point, and
+  (c) Concrete verifiability against specific sections, figures, or tables.
+Exclude purely stylistic copyedits.
+
+Hard constraints (DO NOT propose any of the following):
+- Do NOT propose adding deep learning or machine-learning foundation models (this manuscript intentionally evaluates transparent statistical baselines and dynamical ensembles only).
+- Do NOT propose adding subseasonal Days 1-90 or weekly/monthly spatial rungs (strict non-overlap with HEADWATER-FM; scope is strictly seasonal-to-annual 1-4+ seasons / 3-15 months).
+- Do NOT propose running new coupled Earth-system model simulations or GPU jobs; all proposed diagnostics must run on local CPU using existing staged observational, reanalysis, hindcast, or public gauge archives.
+
+Required output format (Markdown):
+## 1. Ranked Top 10 Substantive Critiques
+For each critique (C1 .. C10, highest severity first), provide:
+- **ID & Title** (e.g., `C1 — ...`)
+- **Severity**: `Fatal` | `Major` | `Moderate`
+- **Classification**: `Potential Error/Leakage` | `Missing Diagnostic/Validation` | `Benchmark Asymmetry` | `Claim/Framing Overreach`
+- **Exact Location**: Section / Figure / Table / Page
+- **Technical Critique**: Precise reasoning and why a senior reviewer will care
+- **Minimum Decisive Evidence to Resolve**: Exact test, check, or claim calibration
+
+## 2. Vulnerable Claims in Abstract & Highlights
+Quote exact claims in the Abstract or Highlights most vulnerable to reviewer pushback
+and give calibrated replacement guidance.
+
+## 3. Literature Gaps to Verify
+List missing foundational or recent references worth checking (topic relevance only;
+authors will independently verify all DOIs and citations).
+
+## 4. Machine-Readable Triage JSON Block
+End with a fenced ```json block containing a list of objects with keys:
+`id`, `title`, `severity`, `classification`, `location`, `summary`, `recommended_action`.
