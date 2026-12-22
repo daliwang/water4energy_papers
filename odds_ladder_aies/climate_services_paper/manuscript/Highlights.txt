@@ -1,0 +1,5 @@
+- Evaluates 1-4 season probabilistic outlooks for regional water-energy planning.
+- Soil moisture and ENSO deliver significant winter streamflow skill on USGS gauges.
+- Reanalysis soil-to-runoff checks inflate summer baseflow skill relative to gauges.
+- E3SMv3 predicts ENSO to 15 months, yet weak winter coupling caps basin rain skill.
+- Causal 25-year rolling normals restore winter temperature calibration under warming.
