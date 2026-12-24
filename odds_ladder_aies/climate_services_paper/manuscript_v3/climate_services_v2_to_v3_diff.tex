@@ -1,7 +1,7 @@
 %DIF 1-2c1-2
 %DIF LATEXDIFF DIFFERENCE FILE
 %DIF DEL ../manuscript_v2/climate_services_main_v2.tex   Wed Dec 23 22:03:39 2026
-%DIF ADD climate_services_main_v3.tex                    Wed Dec 23 23:52:45 2026
+%DIF ADD climate_services_main_v3.tex                    Thu Dec 24 00:47:17 2026
 %DIF < %% Elsevier Climate Services Revised Manuscript
 %DIF < %% Seasonal-to-Annual (1-4+ Seasons / 3-15 Months) Water-Energy Probabilistic Verification
 %DIF -------
@@ -14,7 +14,12 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{hyperref}
+%DIF 9c9-10
+%DIF < \usepackage{hyperref}
+%DIF -------
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref} %DIF > 
+\usepackage{orcidlink} %DIF > 
+%DIF -------
 \usepackage{lineno}
 \usepackage{microtype}
 \usepackage{multirow}
@@ -117,17 +122,39 @@
 
 \title{Seasonal-to-Annual Probabilistic Outlooks for Regional Water--Energy Planning: \DIFdelbegin \DIFdel{Teleconnection Baselines}\DIFdelend \DIFaddbegin \DIFadd{Multi-Model Dynamical Benchmarks}\DIFaddend , \DIFaddbegin \DIFadd{Multi-LSM }\DIFaddend Land-Memory Hydrology, \DIFdelbegin \DIFdel{Dynamical Benchmarks, }\DIFdelend and Non-Stationarity in the Tennessee Valley}
 
-\author[ornl]{Dali Wang\corref{cor1}}
+\DIFdelbegin %DIFDELCMD < \author[ornl]{%%%
+\DIFdelend \DIFaddbegin \author[ornl-esd]{\DIFaddend Dali Wang\DIFaddbegin \DIFadd{~}\orcidlink{0000-0001-6806-5108}\DIFaddend \corref{cor1}}
 \ead{wangd@ornl.gov}
-\author[ornl]{Daniel M. Ricciuto}
-\author[ornl]{Xiaoying Shi}
-\author[ornl]{Deeksha Rastogi}
+\DIFdelbegin %DIFDELCMD < \author[ornl]{%%%
+\DIFdelend \DIFaddbegin \author[ornl-esd]{\DIFaddend Daniel M. Ricciuto\DIFaddbegin \DIFadd{~}\orcidlink{0000-0002-3668-3021}\DIFaddend }
+\DIFdelbegin %DIFDELCMD < \author[ornl]{%%%
+\DIFdelend \DIFaddbegin \ead{ricciutodm@ornl.gov}
+\author[ornl-esd]{\DIFaddend Xiaoying Shi\DIFaddbegin \DIFadd{~}\orcidlink{0000-0001-8994-5032}\DIFaddend }
+\DIFdelbegin %DIFDELCMD < \author[ornl]{%%%
+\DIFdelend \DIFaddbegin \ead{shix@ornl.gov}
+\author[ornl-csed]{\DIFaddend Deeksha Rastogi\DIFaddbegin \DIFadd{~}\orcidlink{0000-0002-0462-4027}\DIFaddend }
+\DIFaddbegin \ead{rastogid@ornl.gov}
+\DIFaddend 
 
 \cortext[cor1]{Corresponding author.}
-\affiliation[ornl]{organization={Oak Ridge National Laboratory},
+\DIFdelbegin %DIFDELCMD < \affiliation[ornl]{organization={Oak Ridge National Laboratory},
+%DIFDELCMD <             city={Oak Ridge},
+%DIFDELCMD <             state={TN},
+%DIFDELCMD <             country={USA}}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \affiliation[ornl-esd]{organization={Environmental Sciences Division, Oak Ridge National Laboratory},
+            addressline={P.O. Box 2008},
             city={Oak Ridge},
             state={TN},
+            postcode={37831},
             country={USA}}
+\affiliation[ornl-csed]{organization={Computational Sciences and Engineering Division, Oak Ridge National Laboratory},
+            addressline={P.O. Box 2008},
+            city={Oak Ridge},
+            state={TN},
+            postcode={37831},
+            country={USA}}
+\DIFaddend 
 
 %DIF < % Mandatory for Elsevier Climate Services (3-5 bullets, max 85 characters each; also upload separately as Highlights_v2.txt)
 %DIF > % Mandatory for Elsevier Climate Services (3-5 bullets, max 85 characters each; also upload separately as Highlights_v3.txt)
@@ -208,7 +235,7 @@ against independent gauge-forced land reanalyses---such as NOAA CPC's Global Mon
 \citep{huang1996leaky}}\hskip0pt%DIFAUXCMD
 ---and }\DIFaddend unimpaired river gauges~\citep{lins2012hcdn} \DIFdelbegin \DIFdel{and real-time gauge-only persistence baselines}\DIFdelend \DIFaddbegin \DIFadd{to separate genuine watershed memory from single-LSM secular drift and self-verification inflation}\DIFaddend . Third, while the WMO formally codified dual-normal reporting~\citep{arguez2011normals,wmo2017normals} and NOAA CPC has operated variable-specific Optimal Climate Normals for decades~\citep{huang1996ocn,olenic2008cpc}, practitioners rarely separate model-specification artifacts, model retraining effects, and trailing-window lag bias~\citep{livezey2007normals,wilks2013normals,risbey2021skill} when adapting seasonal probabilities to secular warming and \DIFdelbegin \DIFdel{opposite-sign }\DIFdelend \DIFaddbegin \DIFadd{divergent }\DIFaddend hydrological trends.
 
-We address these three gaps over the Tennessee Valley (1983--2024), an integrated water--energy basin hosting multipurpose hydropower reservoirs and river-cooled nuclear and fossil plants governed by winter storage schedules and summer thermal compliance limits. Our \DIFdelbegin \DIFdel{contribution focuses tightly on quantifying probabilistic skill inflation, secular reanalysis-versus-gauge drift divergence, and watershed-scale initialized E3SMv3~S2S2D dynamical diagnostics across strictly transparent statistical and coupled-model benchmarks}\DIFdelend \DIFaddbegin \DIFadd{evaluation relies exclusively on publicly available, publicly available operational datasets, combining exact calendar-month and HUC-06-masked ERA5, 1-km Daymet~V4, gauge-forced NOAA CPC land hydrology, eight USGS tributary gauges, and the 7-model operational NOAA NMME archive}\DIFaddend . Three research questions guide the analysis:
+We address these three gaps over the Tennessee Valley (1983--2024), an integrated water--energy basin hosting multipurpose hydropower reservoirs and river-cooled nuclear and fossil plants governed by winter storage schedules and summer thermal compliance limits. Our \DIFdelbegin \DIFdel{contribution focuses tightly on quantifying probabilistic skill inflation, secular reanalysis-versus-gauge drift divergence, and watershed-scale initialized E3SMv3~S2S2D dynamical diagnostics across strictly transparent statistical and coupled-model benchmarks}\DIFdelend \DIFaddbegin \DIFadd{evaluation relies exclusively on publicly available operational datasets, combining exact calendar-month and HUC-06-masked ERA5, 1-km Daymet~V4, gauge-forced NOAA CPC land hydrology, eight USGS tributary gauges, and the 7-model operational NOAA NMME archive}\DIFaddend . Three research questions guide the analysis:
 \begin{enumerate}
 \item Across all four seasons and 1-to-4-season leads (3--12~months), which combinations of variable (temperature, precipitation, \DIFdelbegin \DIFdel{partitioned }\DIFdelend \DIFaddbegin \DIFadd{exact box/HUC-06 }\DIFaddend ERA5 runoff, \DIFaddbegin \DIFadd{NOAA CPC runoff, }\DIFaddend and eight independent USGS tributary gauges) \DIFdelbegin \DIFdel{, season, }\DIFdelend and predictor family deliver statistically supported ordinal probabilistic skill (with BH-FDR context) and bootstrapped \citet{richardson2000rev} dry/wet Relative Economic Value (REV) beyond climatology and \DIFdelbegin \DIFdel{real-time }\DIFdelend local-gauge \DIFdelbegin \DIFdel{baselines}\DIFdelend \DIFaddbegin \DIFadd{persistence}\DIFaddend ?
 \item \DIFaddbegin \DIFadd{How does a three-way multi-LSM comparison (ERA5 HTESSEL vs.\ gauge-forced NOAA CPC vs.\ USGS gauges) resolve winter secular drift divergence, summer reanalysis skill inflation, and box-versus-exact-HUC-06 spatial masking across the basin's east--west physiographic gradient?
@@ -870,10 +897,10 @@ In conclusion, a \DIFdelbegin \DIFdel{rigorously controlled }\DIFdelend \DIFaddb
 
 %% ============================================================================
 \section*{CRediT authorship contribution statement}
-\textbf{Dali Wang:} Conceptualization, Methodology, Investigation, Writing -- original draft, Funding acquisition.
+\textbf{Dali Wang:} Conceptualization, Methodology, \DIFdelbegin \DIFdel{Investigation, }\DIFdelend \DIFaddbegin \DIFadd{Software, Validation, Formal analysis, Investigation, Visualization, }\DIFaddend Writing -- original draft, Funding acquisition.
 \textbf{Daniel M. Ricciuto:} Conceptualization, Methodology, Writing -- review \& editing.
-\textbf{Xiaoying Shi:} Data curation\DIFdelbegin \DIFdel{(E3SM S2S2D), }\DIFdelend \DIFaddbegin \DIFadd{, Hydrometeorological analysis, }\DIFaddend Resources, Writing -- review \& editing.
-\textbf{Deeksha Rastogi:} Data curation, Hydrometeorological analysis, Writing -- review \& editing.
+\textbf{Xiaoying Shi:} Data curation\DIFdelbegin \DIFdel{(E3SM S2S2D), }\DIFdelend \DIFaddbegin \DIFadd{, Formal analysis, }\DIFaddend Resources, Writing -- review \& editing.
+\textbf{Deeksha Rastogi:} Data curation, \DIFdelbegin \DIFdel{Hydrometeorological }\DIFdelend \DIFaddbegin \DIFadd{Formal }\DIFaddend analysis, Writing -- review \& editing.
 
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
@@ -882,13 +909,16 @@ The authors declare that they have no known competing financial interests or per
 All scientific conception, experimental design, data processing, statistical modeling, verification, and interpretation were performed and verified by the authors. During the preparation of this manuscript, the authors used Google Antigravity (Gemini) solely to assist with code debugging, adversarial pre-submission auditing, copy-editing, language clarity, and LaTeX formatting. After using this tool, the authors thoroughly reviewed, edited, and verified all text, equations, figures, tables, and references, and take full responsibility for the content of the publication.
 
 \section*{Data and code availability}
-\DIFaddbegin \DIFadd{All datasets analyzed in this study are publicly available: }\DIFaddend ERA5 \DIFdelbegin \DIFdel{reanalysis is publicly available}\DIFdelend \DIFaddbegin \DIFadd{reanalysis }\DIFaddend from the Copernicus Climate Data Store, Daymet~V4 from the ORNL DAAC, \DIFaddbegin \DIFadd{gauge-forced soil moisture and Climate Division water-balance records from the NOAA Climate Prediction Center, }\DIFaddend unregulated and minimally regulated streamflow records from the U.S.\ Geological Survey National Water Information System (sites 03528000, 03455000, 03497300, 03531500, 03540500, 03571000, 03574500, and 03604000), climate teleconnection indices from NOAA CPC and PSL, and \DIFdelbegin \DIFdel{CFSv2/NMME seasonal forecasts from }\DIFdelend \DIFaddbegin \DIFadd{the 7-model operational NOAA NMME archive from the IRI Data Library / }\DIFaddend NOAA CPC. The staged Tennessee Valley monthly observational tables, \DIFdelbegin \DIFdel{expanded USGS extracts, E3SMv3~S2S2D regional-mean }\DIFdelend \DIFaddbegin \DIFadd{exact HUC-06 ERA5 extracts, NOAA CPC and NMME }\DIFaddend extracts, and complete verification and plotting scripts are maintained in the project repository and will be archived with a persistent DOI upon publication (ORNL Constellation archive DOI: \url{https://doi.org/10.13139/ORNLNCCS/3409936}).
+\DIFaddbegin \DIFadd{All datasets analyzed in this study are publicly available: }\DIFaddend ERA5 \DIFdelbegin \DIFdel{reanalysis is publicly available}\DIFdelend \DIFaddbegin \DIFadd{reanalysis }\DIFaddend from the Copernicus Climate Data Store, Daymet~V4 from the ORNL DAAC, \DIFaddbegin \DIFadd{gauge-forced soil moisture and Climate Division water-balance records from the NOAA Climate Prediction Center, }\DIFaddend unregulated and minimally regulated streamflow records from the U.S.\ Geological Survey National Water Information System (sites 03528000, 03455000, 03497300, 03531500, 03540500, 03571000, 03574500, and 03604000), climate teleconnection indices from NOAA CPC and PSL, and \DIFdelbegin \DIFdel{CFSv2/NMME seasonal forecasts from }\DIFdelend \DIFaddbegin \DIFadd{the 7-model operational NOAA NMME archive from the IRI Data Library / }\DIFaddend NOAA CPC. The \DIFdelbegin \DIFdel{staged Tennessee Valley }\DIFdelend \DIFaddbegin \DIFadd{companion foundational Water4Energy Tier-1 Tennessee Valley observation collection is archived at the ORNL Constellation repository (}\url{https://doi.org/10.13139/ORNLNCCS/3398576}\DIFadd{). The complete standalone reproducibility archive for this study---containing all staged }\DIFaddend monthly observational tables, \DIFdelbegin \DIFdel{expanded USGS extracts, E3SMv3~S2S2D regional-mean extracts, and complete verification and plotting scripts are maintained in the project repository and will be archived with a persistent DOI upon publication (ORNL Constellation archive DOI: }%DIFDELCMD < \url{https://doi.org/10.13139/ORNLNCCS/3409936}%%%
+\DIFdelend \DIFaddbegin \DIFadd{exact HUC-06 ERA5 extracts, NOAA CPC and 7-model NMME extracts, Python verification engines, and figure-generation scripts---is publicly archived on Zenodo (}\url{https://doi.org/10.5281/zenodo.25589822}\DIFaddend ).
 
 \section*{Acknowledgments}
-This research was supported by the U.S. Department of Energy Genesis Mission / Water4Energy project under award DE-SCL0000253 (DE-FOA-0003612) and used resources of the Oak Ridge Leadership Computing Facility (OLCF), a DOE Office of Science User Facility. We \DIFdelbegin \DIFdel{thank the E3SM S2S2D campaign team for producing and sharing the coupled hindcast archive.}\DIFdelend \DIFaddbegin \DIFadd{acknowledge the NOAA Climate Prediction Center, the North American Multi-Model Ensemble (NMME) project and IRI Data Library, the Copernicus Climate Change Service (ERA5), the ORNL DAAC (Daymet~V4), and the U.S.\ Geological Survey (NWIS) for maintaining open operational archives. }\DIFaddend This manuscript has been authored by UT-Battelle, LLC, under contract DE-AC05-00OR22725 with the U.S. Department of Energy.
+This research was supported by the U.S. Department of Energy Genesis Mission / Water4Energy project under award DE-SCL0000253 (DE-FOA-0003612) and used resources of the Oak Ridge Leadership Computing Facility (OLCF), a DOE Office of Science User Facility. We \DIFdelbegin \DIFdel{thank the E3SM S2S2D campaign team for producing and sharing the coupled hindcast archive.}\DIFdelend \DIFaddbegin \DIFadd{acknowledge the NOAA Climate Prediction Center, the North American Multi-Model Ensemble (NMME) project and IRI Data Library, the Copernicus Climate Change Service (ERA5), the ORNL DAAC (Daymet~V4), and the U.S.\ Geological Survey (NWIS) for maintaining open operational archives. }\DIFaddend This manuscript has been authored by UT-Battelle, LLC, under contract DE-AC05-00OR22725 with the U.S. Department of Energy \DIFdelbegin \DIFdel{.
+}\DIFdelend \DIFaddbegin \DIFadd{(DOE). The U.S. government retains and the publisher, by accepting the article for publication, acknowledges that the U.S. government retains a nonexclusive, paid-up, irrevocable, worldwide license to publish or reproduce the published form of this manuscript, or allow others to do so, for U.S. government purposes. DOE will provide public access to these results of federally sponsored research in accordance with the DOE Public Access Plan (}\url{https://www.energy.gov/doe-public-access-plan}\DIFadd{).
+}\DIFaddend 
 
 \bibliographystyle{elsarticle-harv}
-\DIFdelbegin %DIFDELCMD < \bibliography{references_v2_v3_diff}
+\DIFdelbegin %DIFDELCMD < \bibliography{references_v2}
 %DIFDELCMD < %%%
 \DIFdelend \DIFaddbegin \bibliography{references_v2_v3_diff}
 \DIFaddend 
