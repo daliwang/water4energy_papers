@@ -1100,6 +1100,182 @@ def _read_elm_h1_monthly_multi(
     return out
 
 
+def _build_eam_multi_domain_selector(
+    ds: s2d_base._UnifiedNC,
+    huc06_parts: list[tuple[np.ndarray, list[np.ndarray], tuple[float, float, float, float]]],
+) -> dict[str, Any]:
+    """Build EAM SST + multi-domain (`box`, `huc06`, `east`, `cw`) weights on unstructured ncol grid."""
+    sel = s2d_base._build_eam_sst_selector(ds)
+    lat = ds.read_var("lat")
+    lon360 = s2d_base._lon_360(ds.read_var("lon"))
+    lon180 = ((lon360 + 180.0) % 360.0) - 180.0
+    if ds.has("area"):
+        area_sr = ds.read_var("area")
+        area_sr = np.where(np.isfinite(area_sr) & (np.abs(area_sr) < 1e20) & (area_sr > 0.0), area_sr, 0.0)
+    else:
+        area_sr = np.cos(np.deg2rad(lat))
+
+    # Pad candidate bbox by ~1.5 deg so ~1.35-deg ne30pg2 cells overlapping HUC-06 rims are included
+    cand = np.where((lat >= 32.5) & (lat <= 39.3) & (lon180 >= -92.0) & (lon180 <= -79.5))[0]
+    la_c = lat[cand]
+    lo180_c = lon180[cand]
+    lo360_c = lon360[cand]
+    a_c = area_sr[cand]
+
+    in_box = (la_c >= LAT_S) & (la_c <= LAT_N) & s2d_base._in_tva_lon(lo360_c)
+    w_box = np.where(in_box, a_c, 0.0)
+    w_huc = np.zeros_like(a_c)
+    w_east = np.zeros_like(a_c)
+    w_cw = np.zeros_like(a_c)
+
+    u = np.linspace(-0.875, 0.875, 8)
+    for k in range(cand.size):
+        if a_c[k] <= 0.0:
+            continue
+        dy = 0.5 * math.sqrt(max(float(a_c[k]), 1e-6)) * (180.0 / math.pi)
+        dx = dy / max(math.cos(math.radians(float(la_c[k]))), 0.2)
+        xx, yy = np.meshgrid(lo180_c[k] + u * dx, la_c[k] + u * dy, indexing="xy")
+        px, py = xx.ravel(), yy.ravel()
+        hit = points_in_huc06(px, py, huc06_parts)
+        if not np.any(hit):
+            continue
+        w_huc[k] = a_c[k] * float(np.mean(hit))
+        w_east[k] = a_c[k] * float(np.mean(hit & (px >= EAST_WEST_LON_SPLIT)))
+        w_cw[k] = a_c[k] * float(np.mean(hit & (px < EAST_WEST_LON_SPLIT)))
+
+    dom_w = {}
+    for name, wv in (("box", w_box), ("huc06", w_huc), ("east", w_east), ("cw", w_cw)):
+        s = float(np.sum(wv))
+        dom_w[name] = (wv / s) if s > 0.0 else np.zeros_like(wv)
+    sel["cand_idx"] = cand
+    sel["dom_w"] = dom_w
+    return sel
+
+
+def _read_eam_h1_monthly_multi(
+    h1_files: list[Path],
+    needed_yms: set[tuple[int, int]],
+    need_tva_atm_yms: set[tuple[int, int]],
+    huc06_parts: list[tuple[np.ndarray, list[np.ndarray], tuple[float, float, float, float]]],
+    min_days: int = 25,
+) -> tuple[
+    dict[tuple[int, int], tuple[float, float]],
+    dict[tuple[int, int], dict[str, float]],
+    dict[tuple[int, int], dict[str, float]],
+]:
+    """Aggregate daily eam.h1 TS (nino34, gulf) + optional multi-domain TREFHT/PRECT fallback."""
+    if not h1_files or not needed_yms:
+        return {}, {}, {}
+
+    eam_sel: dict[str, Any] | None = None
+    acc_sst: dict[tuple[int, int], dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    acc_t2m: dict[tuple[int, int], dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    acc_tp: dict[tuple[int, int], dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+
+    for fp in h1_files:
+        try:
+            with s2d_base._UnifiedNC(fp) as fa:
+                if not fa.has("date"):
+                    continue
+                dates = fa.read_var("date").astype(np.int64)
+                tb = fa.read_var("time_bnds") if fa.has("time_bnds") else None
+                rec_yms: list[tuple[int, tuple[int, int]]] = []
+                for rec in range(len(dates)):
+                    if tb is not None and tb.ndim == 2 and (tb[rec, 1] - tb[rec, 0]) < 0.5:
+                        continue
+                    ym = s2d_base._noleap_prev_day_ym(int(dates[rec]))
+                    if ym in needed_yms:
+                        rec_yms.append((rec, ym))
+                if not rec_yms:
+                    continue
+
+                if eam_sel is None:
+                    eam_sel = _build_eam_multi_domain_selector(fa, huc06_parts)
+
+                ts_var = "TS" if fa.has("TS") else ("TREFHT" if fa.has("TREFHT") else None)
+                need_atm_here = any(ym in need_tva_atm_yms for _, ym in rec_yms)
+                has_tref = need_atm_here and fa.has("TREFHT")
+                has_prect = need_atm_here and fa.has("PRECT")
+                has_precc_l = need_atm_here and (not has_prect) and fa.has("PRECC") and fa.has("PRECL")
+
+                want_vars: list[str] = []
+                if ts_var:
+                    want_vars.append(ts_var)
+                if has_tref and "TREFHT" not in want_vars:
+                    want_vars.append("TREFHT")
+                if has_prect:
+                    want_vars.append("PRECT")
+                elif has_precc_l:
+                    want_vars.extend(["PRECC", "PRECL"])
+
+                cr = fa.classic_reader
+                if cr is not None:
+                    want_vars.sort(key=lambda vn: int(cr.vars[vn]["begin"]))
+
+                cand_idx = eam_sel["cand_idx"]
+                dom_w = eam_sel["dom_w"]
+
+                for rec, ym in rec_yms:
+                    rec_need_atm = ym in need_tva_atm_yms
+                    rvals: dict[str, np.ndarray] = {}
+                    for vn in want_vars:
+                        if vn != ts_var and not rec_need_atm:
+                            continue
+                        rvals[vn] = fa.read_var(vn, rec_index=rec)
+
+                    if ts_var and ts_var in rvals and rvals[ts_var].ndim == 1:
+                        ts = rvals[ts_var]
+                        n34 = s2d_base._weighted_mean(ts[eam_sel["n34_idx"]], eam_sel["n34_w"]) - 273.15
+                        glf = s2d_base._weighted_mean(ts[eam_sel["gulf_idx"]], eam_sel["gulf_w"]) - 273.15
+                        if np.isfinite(n34):
+                            acc_sst[ym]["n34"].append(n34)
+                        if np.isfinite(glf):
+                            acc_sst[ym]["glf"].append(glf)
+
+                    if rec_need_atm:
+                        if "TREFHT" in rvals and rvals["TREFHT"].ndim == 1:
+                            t_sub = rvals["TREFHT"][cand_idx] - 273.15
+                            for dom, wv in dom_w.items():
+                                vt = s2d_base._weighted_mean(t_sub, wv)
+                                if np.isfinite(vt):
+                                    acc_t2m[ym][dom].append(vt)
+                        if "PRECT" in rvals and rvals["PRECT"].ndim == 1:
+                            p_sub = rvals["PRECT"][cand_idx] * 86400000.0
+                            for dom, wv in dom_w.items():
+                                vp = s2d_base._weighted_mean(p_sub, wv)
+                                if np.isfinite(vp):
+                                    acc_tp[ym][dom].append(vp)
+                        elif "PRECC" in rvals and "PRECL" in rvals and rvals["PRECC"].ndim == 1:
+                            p_sub = (rvals["PRECC"][cand_idx] + rvals["PRECL"][cand_idx]) * 86400000.0
+                            for dom, wv in dom_w.items():
+                                vp = s2d_base._weighted_mean(p_sub, wv)
+                                if np.isfinite(vp):
+                                    acc_tp[ym][dom].append(vp)
+        except Exception:
+            continue
+
+    out_sst: dict[tuple[int, int], tuple[float, float]] = {}
+    for ym, d in acc_sst.items():
+        n34 = float(np.mean(d["n34"])) if len(d.get("n34", [])) >= min_days else float("nan")
+        glf = float(np.mean(d["glf"])) if len(d.get("glf", [])) >= min_days else float("nan")
+        if np.isfinite(n34) or np.isfinite(glf):
+            out_sst[ym] = (n34, glf)
+
+    out_t2m: dict[tuple[int, int], dict[str, float]] = {}
+    for ym, d in acc_t2m.items():
+        m = {dom: float(np.mean(vals)) for dom, vals in d.items() if len(vals) >= min_days}
+        if m:
+            out_t2m[ym] = m
+
+    out_tp: dict[tuple[int, int], dict[str, float]] = {}
+    for ym, d in acc_tp.items():
+        m = {dom: float(np.mean(vals)) for dom, vals in d.items() if len(vals) >= min_days}
+        if m:
+            out_tp[ym] = m
+
+    return out_sst, out_t2m, out_tp
+
+
 def _init_s2d_worker(parts: list[tuple[np.ndarray, list[np.ndarray], tuple[float, float, float, float]]]) -> None:
     global _WORKER_HUC06_PARTS
     _WORKER_HUC06_PARTS = parts
@@ -1152,38 +1328,79 @@ def _process_one_s2d_member_huc06(task: tuple[str, str, str]) -> tuple[str, str,
     if missing_lnd and lnd_h1:
         elm_monthly.update(_read_elm_h1_monthly_multi(lnd_h1, missing_lnd, _WORKER_HUC06_PARTS))
 
-    # Internal ENSO & Gulf SST from EAM (h0 first, h1 fallback)
+    # Internal ENSO/Gulf SST + multi-domain TREFHT/PRECT fallback from EAM (h0 first, h1 fallback)
     eam_sst: dict[tuple[int, int], tuple[float, float]] = {}
+    eam_t2m: dict[tuple[int, int], dict[str, float]] = {}
+    eam_tp: dict[tuple[int, int], dict[str, float]] = {}
+    present_yms = set(elm_monthly.keys())
+
     for _, vy, vm in expected_yms:
-        afp = atm_h0.get((vy, vm))
+        ym = (vy, vm)
+        if ym not in present_yms:
+            continue
+        afp = atm_h0.get(ym)
         if afp is None:
             continue
         try:
             with s2d_base._UnifiedNC(afp) as fa:
                 if eam_sel is None:
-                    eam_sel = s2d_base._build_eam_sst_selector(fa)
+                    eam_sel = _build_eam_multi_domain_selector(fa, _WORKER_HUC06_PARTS)
                 ts_v = "TS" if fa.has("TS") else ("TREFHT" if fa.has("TREFHT") else None)
                 if ts_v:
                     ts = fa.read_var(ts_v, take_first_time=True)
                     if ts.ndim == 1:
                         n34 = s2d_base._weighted_mean(ts[eam_sel["n34_idx"]], eam_sel["n34_w"]) - 273.15
                         glf = s2d_base._weighted_mean(ts[eam_sel["gulf_idx"]], eam_sel["gulf_w"]) - 273.15
-                        eam_sst[(vy, vm)] = (n34, glf)
+                        eam_sst[ym] = (n34, glf)
+                vmap_l = elm_monthly[ym][0]
+                cand_idx = eam_sel["cand_idx"]
+                dom_w = eam_sel["dom_w"]
+                if not np.isfinite(vmap_l["TSA"].get("box", float("nan"))) and fa.has("TREFHT"):
+                    tr = fa.read_var("TREFHT", take_first_time=True)
+                    if tr.ndim == 1:
+                        t_sub = tr[cand_idx] - 273.15
+                        eam_t2m[ym] = {dom: s2d_base._weighted_mean(t_sub, wv) for dom, wv in dom_w.items()}
+                if not np.isfinite(vmap_l["RAIN"].get("box", float("nan"))):
+                    if fa.has("PRECT"):
+                        pr = fa.read_var("PRECT", take_first_time=True)
+                        if pr.ndim == 1:
+                            p_sub = pr[cand_idx] * 86400000.0
+                            eam_tp[ym] = {dom: s2d_base._weighted_mean(p_sub, wv) for dom, wv in dom_w.items()}
+                    elif fa.has("PRECC") and fa.has("PRECL"):
+                        pr = fa.read_var("PRECC", take_first_time=True) + fa.read_var("PRECL", take_first_time=True)
+                        if pr.ndim == 1:
+                            p_sub = pr[cand_idx] * 86400000.0
+                            eam_tp[ym] = {dom: s2d_base._weighted_mean(p_sub, wv) for dom, wv in dom_w.items()}
         except Exception:
             continue
 
-    missing_atm = {(vy, vm) for _, vy, vm in expected_yms if (vy, vm) not in eam_sst}
-    if missing_atm and atm_h1:
-        h1_atm = s2d_base._read_eam_h1_monthly(atm_h1, missing_atm, set())
-        for ym, d in h1_atm.items():
-            eam_sst[ym] = (d.get("nino34_C", float("nan")), d.get("gulf_C", float("nan")))
+    missing_sst = {ym for ym in present_yms if ym not in eam_sst}
+    need_tva_atm_yms = {
+        ym for ym in present_yms
+        if (not np.isfinite(elm_monthly[ym][0]["TSA"].get("box", float("nan"))) and ym not in eam_t2m)
+        or (not np.isfinite(elm_monthly[ym][0]["RAIN"].get("box", float("nan"))) and ym not in eam_tp)
+    }
+    missing_h1_yms = missing_sst | need_tva_atm_yms
+    if missing_h1_yms and atm_h1:
+        h1_sst, h1_t2m, h1_tp = _read_eam_h1_monthly_multi(
+            atm_h1, missing_h1_yms, need_tva_atm_yms, _WORKER_HUC06_PARTS
+        )
+        for ym, pair in h1_sst.items():
+            eam_sst.setdefault(ym, pair)
+        for ym, d in h1_t2m.items():
+            eam_t2m.setdefault(ym, d)
+        for ym, d in h1_tp.items():
+            eam_tp.setdefault(ym, d)
 
     rows: list[dict[str, Any]] = []
     for lm, vy, vm in expected_yms:
-        if (vy, vm) not in elm_monthly:
+        ym = (vy, vm)
+        if ym not in elm_monthly:
             continue
-        vmap, sw_dom = elm_monthly[(vy, vm)]
-        n34, glf = eam_sst.get((vy, vm), (float("nan"), float("nan")))
+        vmap, sw_dom = elm_monthly[ym]
+        n34, glf = eam_sst.get(ym, (float("nan"), float("nan")))
+        fb_t2m = eam_t2m.get(ym, {})
+        fb_tp = eam_tp.get(ym, {})
         row: dict[str, Any] = {
             "init_date": init_iso,
             "init_year": iy,
@@ -1199,11 +1416,13 @@ def _process_one_s2d_member_huc06(task: tuple[str, str, str]) -> tuple[str, str,
             tsa = vmap["TSA"][dom]
             rain = vmap["RAIN"][dom]
             snow = vmap["SNOW"][dom]
-            tp = (rain + snow) * 86400.0 if (np.isfinite(rain) and np.isfinite(snow)) else (
+            t2m_val = (tsa - 273.15) if np.isfinite(tsa) else fb_t2m.get(dom, float("nan"))
+            tp_elm = (rain + snow) * 86400.0 if (np.isfinite(rain) and np.isfinite(snow)) else (
                 rain * 86400.0 if np.isfinite(rain) else float("nan")
             )
-            row[f"{dom}_t2m_C"] = _fmt(tsa - 273.15 if np.isfinite(tsa) else float("nan"), 4)
-            row[f"{dom}_tp_mm_day"] = _fmt(tp, 4)
+            tp_val = tp_elm if np.isfinite(tp_elm) else fb_tp.get(dom, float("nan"))
+            row[f"{dom}_t2m_C"] = _fmt(t2m_val, 4)
+            row[f"{dom}_tp_mm_day"] = _fmt(tp_val, 4)
             row[f"{dom}_qrunoff_mm_day"] = _fmt(vmap["QRUNOFF"][dom] * 86400.0, 4)
             row[f"{dom}_qover_mm_day"] = _fmt(vmap["QOVER"][dom] * 86400.0, 4)
             row[f"{dom}_qdrai_mm_day"] = _fmt(vmap["QDRAI"][dom] * 86400.0, 4)
@@ -1221,6 +1440,7 @@ def extract_s2d_huc06(
     workers: int,
     shard_idx: int = 0,
     num_shards: int = 1,
+    patch_missing_eam: bool = False,
 ) -> None:
     if not s2d_root.is_dir():
         raise FileNotFoundError(f"S2S2D root not found: {s2d_root}")
@@ -1235,25 +1455,54 @@ def extract_s2d_huc06(
         else:
             all_tasks.append((str(c), str(c), "EN00"))
 
-    tasks = [t for i, t in enumerate(all_tasks) if i % num_shards == shard_idx]
-    print(f"[S2S2D-HUC06] {len(tasks)}/{len(all_tasks)} member tasks (workers={workers})", flush=True)
+    existing_rows: list[dict[str, Any]] = []
+    patch_pairs: set[tuple[str, str]] = set()
+    if patch_missing_eam and out_csv.is_file() and num_shards == 1:
+        with out_csv.open("r", encoding="utf-8") as fh:
+            existing_rows = list(csv.DictReader(fh))
+        for r in existing_rows:
+            if not r.get("huc06_t2m_C") or not r.get("huc06_tp_mm_day"):
+                patch_pairs.add((r["init_date"], r["member"]))
+        filtered_tasks: list[tuple[str, str, str]] = []
+        for t in all_tasks:
+            mc = s2d_base.CASE_RE.search(Path(t[0]).name)
+            if not mc:
+                continue
+            init_iso = f"{int(mc.group(1)):04d}-{int(mc.group(2)):02d}-{int(mc.group(3)):02d}"
+            if (init_iso, t[2]) in patch_pairs:
+                filtered_tasks.append(t)
+        tasks = filtered_tasks
+        print(
+            f"[S2S2D-HUC06] PATCH mode: re-extracting {len(tasks)} member tasks "
+            f"(out of {len(patch_pairs)} pairs with missing t2m/tp; workers={workers})",
+            flush=True,
+        )
+    else:
+        tasks = [t for i, t in enumerate(all_tasks) if i % num_shards == shard_idx]
+        print(f"[S2S2D-HUC06] {len(tasks)}/{len(all_tasks)} member tasks (workers={workers})", flush=True)
+
     t0 = time.perf_counter()
-    all_rows: list[dict[str, Any]] = []
-    case_counts: dict[str, int] = defaultdict(int)
+    new_rows: list[dict[str, Any]] = []
 
     with ProcessPoolExecutor(max_workers=workers, initializer=_init_s2d_worker, initargs=(huc06_parts,)) as ex:
         futs = [ex.submit(_process_one_s2d_member_huc06, t) for t in tasks]
         for i, fut in enumerate(as_completed(futs), 1):
             cname, mem_id, rows, msg = fut.result()
             if rows:
-                all_rows.extend(rows)
-                case_counts[cname] += len(rows)
-            if i % 50 == 0 or i == len(tasks):
+                new_rows.extend(rows)
+            if i % 50 == 0 or i == len(tasks) or patch_missing_eam:
                 print(
                     f"  [{i:3d}/{len(tasks)}] {cname[-10:]}/{mem_id}: {msg} "
-                    f"(rows={len(all_rows)}, {time.perf_counter()-t0:.1f}s)",
+                    f"(new_rows={len(new_rows)}, {time.perf_counter()-t0:.1f}s)",
                     flush=True,
                 )
+
+    if patch_missing_eam and existing_rows:
+        reextracted_pairs = {(r["init_date"], r["member"]) for r in new_rows}
+        all_rows = [r for r in existing_rows if (r["init_date"], r["member"]) not in reextracted_pairs]
+        all_rows.extend(new_rows)
+    else:
+        all_rows = new_rows
 
     all_rows.sort(key=lambda r: (r["init_date"], r["member"], int(r["lead_month"])))
     fieldnames = ["init_date", "init_year", "init_month", "member", "lead_month", "valid_ym"]
@@ -1271,12 +1520,22 @@ def extract_s2d_huc06(
         w.writeheader()
         w.writerows(all_rows)
 
+    unique_cases = {r["init_date"] for r in all_rows}
+    miss_t2m = sum(1 for r in all_rows if not r.get("huc06_t2m_C"))
+    miss_tp = sum(1 for r in all_rows if not r.get("huc06_tp_mm_day"))
     qc_out["s2s2d_huc06_rows"] = len(all_rows)
-    qc_out["s2s2d_huc06_cases"] = sum(1 for v in case_counts.values() if v > 0)
-    qc_out["s2s2d_huc06_wall_sec"] = round(time.perf_counter() - t0, 2)
+    qc_out["s2s2d_huc06_cases"] = len(unique_cases)
+    qc_out["s2s2d_huc06_missing_t2m_rows"] = miss_t2m
+    qc_out["s2s2d_huc06_missing_tp_rows"] = miss_tp
+    wall = round(time.perf_counter() - t0, 2)
+    if patch_missing_eam:
+        qc_out["s2s2d_huc06_eam_patch_wall_sec"] = wall
+    else:
+        qc_out["s2s2d_huc06_wall_sec"] = wall
     print(
-        f"[S2S2D-HUC06] DONE: {len(all_rows)} rows across {qc_out['s2s2d_huc06_cases']} cases -> {out_csv} "
-        f"({out_csv.stat().st_size / 1e6:.2f} MB) in {qc_out['s2s2d_huc06_wall_sec']:.1f}s",
+        f"[S2S2D-HUC06] DONE: {len(all_rows)} rows across {len(unique_cases)} cases "
+        f"(missing t2m={miss_t2m}, tp={miss_tp}) -> {out_csv} "
+        f"({out_csv.stat().st_size / 1e6:.2f} MB) in {wall:.1f}s",
         flush=True,
     )
 
@@ -1325,6 +1584,7 @@ def main() -> int:
     p.add_argument("--num-shards", type=int, default=1)
     p.add_argument("--skip-era5", action="store_true")
     p.add_argument("--skip-s2d", action="store_true")
+    p.add_argument("--patch-missing-eam", action="store_true", help="Re-extract only (init_date, member) pairs with missing t2m/tp and merge into existing out-s2d-csv")
     args = p.parse_args()
 
     if args.self_test:
@@ -1366,6 +1626,7 @@ def main() -> int:
             workers=args.workers,
             shard_idx=args.shard_idx,
             num_shards=args.num_shards,
+            patch_missing_eam=args.patch_missing_eam,
         )
 
     if args.shard_idx == 0:

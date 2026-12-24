@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T04:06:12Z",
+  "generated_utc": "2026-12-24T04:32:07Z",
   "polygon_source": "geojson:/lustre/orion/proj-shared/geo172/y3c/tva_elf52_final/boundaries/elf52_regions.geojson",
   "east_west_lon_split": -84.5,
   "accumulated_day_shift": -1,
@@ -49,5 +49,8 @@
   "era5_wall_sec": 175.96,
   "s2s2d_huc06_rows": 10721,
   "s2s2d_huc06_cases": 77,
-  "s2s2d_huc06_wall_sec": 1617.32
+  "s2s2d_huc06_wall_sec": 1617.32,
+  "s2s2d_huc06_missing_t2m_rows": 35,
+  "s2s2d_huc06_missing_tp_rows": 35,
+  "s2s2d_huc06_eam_patch_wall_sec": 51.64
 }

@@ -67,6 +67,9 @@ fi
 if [[ "${SKIP_S2D:-0}" == "1" ]]; then
   EXTRA_ARGS+=(--skip-s2d)
 fi
+if [[ "${PATCH_MISSING_EAM:-0}" == "1" ]]; then
+  EXTRA_ARGS+=(--patch-missing-eam)
+fi
 if [[ -n "${HUC06_GEOJSON:-}" ]]; then
   EXTRA_ARGS+=(--geojson "${HUC06_GEOJSON}")
 fi
