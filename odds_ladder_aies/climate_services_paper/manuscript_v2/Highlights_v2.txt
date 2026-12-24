@@ -1,0 +1,5 @@
+- Evaluates 1-4 season probabilistic outlooks for regional water-energy planning.
+- Opposing ERA5 drying and USGS wetting break live soil forecasts; ONI+Q holds.
+- Reanalysis runoff checks inflate summer skill and miss east-west gauge gradients.
+- E3SMv3 beats May baselines at 9 mo; Nov runoff skill reflects land init, not rain.
+- Ordinal models resolve Lead-0 NAO drift; causal linear normals cure 25-yr lag.

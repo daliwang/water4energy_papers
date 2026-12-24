@@ -1,0 +1,56 @@
+{
+  "generated_utc": "2026-12-24T04:32:07Z",
+  "polygon_source": "geojson:/lustre/orion/proj-shared/geo172/y3c/tva_elf52_final/boundaries/elf52_regions.geojson",
+  "east_west_lon_split": -84.5,
+  "accumulated_day_shift": -1,
+  "era5_grid_areas_km2": {
+    "box": 400102.0,
+    "huc06": 93178.3,
+    "east": 45459.1,
+    "cw": 47719.2
+  },
+  "era5_grid_areas_mi2": {
+    "box": 154480.2,
+    "huc06": 35976.3,
+    "east": 17551.9,
+    "cw": 18424.5
+  },
+  "era5_box_to_huc06_area_ratio": 4.294,
+  "era5_sources": {
+    "t2m_dir": "/lustre/orion/world-shared/geo172/t2m_1deg_daily",
+    "tp_dir": "/lustre/orion/world-shared/geo172/tp_1deg_daily",
+    "sro_dir": "/lustre/orion/world-shared/geo172/sro_1deg_daily",
+    "ssro_dir": "/lustre/orion/world-shared/geo172/ssro_1deg_daily",
+    "soil_store": "/lustre/orion/geo172/proj-shared/water4energy/era5_wb2/1deg_00utc_19781001_20221231",
+    "stage_2325": "/lustre/orion/geo172/proj-shared/water4energy/HEADWATER/runs/wave7_20261218/staging_2023_2025"
+  },
+  "era5_2022_2023_seam_diffs": {
+    "2022-12_sw23_abs_diff": 0.0,
+    "2022-12_sw4_abs_diff": 0.0,
+    "2022-12_t2m_00utc_abs_diff": 1e-06
+  },
+  "c3_parity_t2m_daily_mean_vs_ref": {
+    "n_months": 516,
+    "r": 0.999909,
+    "mean_bias_C": -0.4283,
+    "rmse_C": 0.4619,
+    "t2m_00utc_minus_daily_mean_C": 1.8447,
+    "t2m_00utc_minus_ref_C": 1.4164
+  },
+  "c3_parity_tp_vs_ref": {
+    "n_months": 540,
+    "shifted_D_minus_1_r": 0.988849,
+    "shifted_D_minus_1_bias_mm_day": -0.02771,
+    "shifted_D_minus_1_rmse_mm_day": 0.19173,
+    "unshifted_D_r": 0.965264,
+    "unshifted_D_rmse_mm_day": 0.33363
+  },
+  "era5_months_written": 552,
+  "era5_wall_sec": 175.96,
+  "s2s2d_huc06_rows": 10721,
+  "s2s2d_huc06_cases": 77,
+  "s2s2d_huc06_wall_sec": 1617.32,
+  "s2s2d_huc06_missing_t2m_rows": 35,
+  "s2s2d_huc06_missing_tp_rows": 35,
+  "s2s2d_huc06_eam_patch_wall_sec": 51.64
+}
