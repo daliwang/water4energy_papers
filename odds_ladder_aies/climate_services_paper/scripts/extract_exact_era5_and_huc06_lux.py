@@ -497,9 +497,7 @@ def extract_exact_era5_monthly(
         for di, d in enumerate(dates):
             ym = _date_to_ym(d, shift_days=0)
             _push_domains(ym, "t2m_C", t_mean_c[di])
-            v00 = _weighted_dot(t_00_c[di], w_crop["box"])
-            if np.isfinite(v00):
-                acc[ym]["t2m_00utc_C"].append(v00)
+            _push_domains(ym, "t2m_00utc_C", t_00_c[di])
             if np.isfinite(sst_vals[di, 0]):
                 acc[ym]["nino34_C"].append(float(sst_vals[di, 0]))
             if np.isfinite(sst_vals[di, 1]):
@@ -612,8 +610,11 @@ def extract_exact_era5_monthly(
                 if np.any(m_dec):
                     rz_dec = float(np.mean([_weighted_dot(x, w_crop["box"]) for x in np.asarray(a["rz_crop"][m_dec], dtype=np.float32)]))
                     sw4_dec = float(np.mean([_weighted_dot(x, w_crop["box"]) for x in np.asarray(a["sw4_crop"][m_dec], dtype=np.float32)]))
+                    t00_dec = float(np.mean([_weighted_dot(x, w_crop["box"]) for x in (np.asarray(a["t2m_crop"][m_dec], dtype=np.float32) - 273.15)]))
                     seam_diffs["2022-12_sw23_abs_diff"] = round(abs(rz_dec - float(np.mean(acc["2022-12"]["sw23"]))), 6)
                     seam_diffs["2022-12_sw4_abs_diff"] = round(abs(sw4_dec - float(np.mean(acc["2022-12"]["sw4"]))), 6)
+                    if acc["2022-12"].get("t2m_00utc_C"):
+                        seam_diffs["2022-12_t2m_00utc_abs_diff"] = round(abs(t00_dec - float(np.mean(acc["2022-12"]["t2m_00utc_C"]))), 6)
 
         for yr in (2023, 2024, 2025):
             afp = stage_2325 / f"arco_daily_{yr}.npz"
@@ -629,12 +630,10 @@ def extract_exact_era5_monthly(
                 tp_arco = np.asarray(a["tp_arco_crop_m"], dtype=np.float32) * 1000.0
             for di, d in enumerate(dates):
                 ym = _date_to_ym(d, shift_days=0)
+                _push_domains(ym, "t2m_00utc_C", t2m_00[di])
                 _push_domains(ym, "sw23", rz_c[di])
                 _push_domains(ym, "sw4", sw4_c[di])
-                v00 = _weighted_dot(t2m_00[di], w_crop["box"])
                 vsd = _weighted_dot(sd_c[di], w_crop["box"])
-                if np.isfinite(v00):
-                    acc[ym]["t2m_00utc_C"].append(v00)
                 if np.isfinite(vsd):
                     acc[ym]["snow_swe_mm"].append(vsd)
                 if np.isfinite(sst5[di, 0]):
@@ -642,7 +641,7 @@ def extract_exact_era5_monthly(
                 if np.isfinite(sst5[di, 2]):
                     acc[ym]["gulf_sst_C"].append(float(sst5[di, 2]))
                 # ARCO tp covers 2025-02-01..2025-12-31 (stamp D >= 2025-02-01 -> true day D-1 >= 2025-01-31)
-                if d >= np.datetime64("2025-02-02", "D") and np.all(np.isfinite(tp_arco[di])):
+                if d >= np.datetime64("2025-02-01", "D") and np.all(np.isfinite(tp_arco[di])):
                     ym_tp = _date_to_ym(d, shift_days=-1)
                     _push_domains(ym_tp, "tp_mm_day", np.maximum(tp_arco[di], 0.0))
     qc_out["era5_2022_2023_seam_diffs"] = seam_diffs
@@ -655,16 +654,16 @@ def extract_exact_era5_monthly(
         "sro_mm_day", "ssro_mm_day", "ro_tot_mm_day",
         "swvl2", "swvl3", "soil_root", "sw23_tva", "swvl4", "sw4_tva",
         "snow_swe_mm", "nino34_C", "gulf_sst_C",
-        # HUC-06 Tennessee River Watershed (~40,900 mi^2)
-        "huc06_t2m_C", "huc06_tp_mm_day",
+        # HUC-06 Tennessee River Watershed (~36k-41k mi^2 depending on polygon)
+        "huc06_t2m_C", "huc06_t2m_00utc_C", "huc06_tp_mm_day",
         "huc06_sro_mm_day", "huc06_ssro_mm_day", "huc06_ro_tot_mm_day",
         "huc06_sw23", "huc06_sw4",
         # HUC-06 Upper/Eastern Appalachian Sub-basin (lon >= -84.5 W)
-        "east_t2m_C", "east_tp_mm_day",
+        "east_t2m_C", "east_t2m_00utc_C", "east_tp_mm_day",
         "east_sro_mm_day", "east_ssro_mm_day", "east_ro_tot_mm_day",
         "east_sw23", "east_sw4",
         # HUC-06 Middle/Lower Central-West Sub-basin (lon < -84.5 W)
-        "cw_t2m_C", "cw_tp_mm_day",
+        "cw_t2m_C", "cw_t2m_00utc_C", "cw_tp_mm_day",
         "cw_sro_mm_day", "cw_ssro_mm_day", "cw_ro_tot_mm_day",
         "cw_sw23", "cw_sw4",
     ]
@@ -699,6 +698,7 @@ def extract_exact_era5_monthly(
                 "nino34_C": _m(ym, "nino34_C"),
                 "gulf_sst_C": _m(ym, "gulf_sst_C"),
                 "huc06_t2m_C": _m(ym, "huc06_t2m_C"),
+                "huc06_t2m_00utc_C": _m(ym, "huc06_t2m_00utc_C"),
                 "huc06_tp_mm_day": _m(ym, "huc06_tp_mm_day"),
                 "huc06_sro_mm_day": _m(ym, "huc06_sro_mm_day"),
                 "huc06_ssro_mm_day": _m(ym, "huc06_ssro_mm_day"),
@@ -706,6 +706,7 @@ def extract_exact_era5_monthly(
                 "huc06_sw23": _m(ym, "huc06_sw23"),
                 "huc06_sw4": _m(ym, "huc06_sw4"),
                 "east_t2m_C": _m(ym, "east_t2m_C"),
+                "east_t2m_00utc_C": _m(ym, "east_t2m_00utc_C"),
                 "east_tp_mm_day": _m(ym, "east_tp_mm_day"),
                 "east_sro_mm_day": _m(ym, "east_sro_mm_day"),
                 "east_ssro_mm_day": _m(ym, "east_ssro_mm_day"),
@@ -713,6 +714,7 @@ def extract_exact_era5_monthly(
                 "east_sw23": _m(ym, "east_sw23"),
                 "east_sw4": _m(ym, "east_sw4"),
                 "cw_t2m_C": _m(ym, "cw_t2m_C"),
+                "cw_t2m_00utc_C": _m(ym, "cw_t2m_00utc_C"),
                 "cw_tp_mm_day": _m(ym, "cw_tp_mm_day"),
                 "cw_sro_mm_day": _m(ym, "cw_sro_mm_day"),
                 "cw_ssro_mm_day": _m(ym, "cw_ssro_mm_day"),
@@ -1289,7 +1291,7 @@ def _run_self_test() -> int:
     box_mi2 = areas_km2["box"] * KM2_TO_MI2
     east_mi2 = areas_km2["east"] * KM2_TO_MI2
     cw_mi2 = areas_km2["cw"] * KM2_TO_MI2
-    assert 36000.0 <= huc_mi2 <= 46000.0, f"Unexpected HUC-06 area: {huc_mi2:.1f} mi^2"
+    assert 35000.0 <= huc_mi2 <= 46000.0, f"Unexpected HUC-06 area: {huc_mi2:.1f} mi^2"
     assert abs((east_mi2 + cw_mi2) - huc_mi2) < 1.0, "East + CW area != HUC-06!"
     for k, w in dom_w.items():
         assert abs(float(np.sum(w)) - 1.0) < 1e-9, f"Weights for {k} do not sum to 1"
@@ -1331,12 +1333,18 @@ def main() -> int:
     huc06_parts, poly_src = load_huc06_polygons(args.geojson)
     print(f"[HUC06] Loaded {len(huc06_parts)} polygon part(s) from {poly_src}", flush=True)
 
-    qc: dict[str, Any] = {
+    qc: dict[str, Any] = {}
+    if (args.skip_era5 or args.skip_s2d) and args.out_qc_json.is_file():
+        try:
+            qc = json.loads(args.out_qc_json.read_text(encoding="utf-8"))
+        except Exception:
+            qc = {}
+    qc.update({
         "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "polygon_source": poly_src,
         "east_west_lon_split": EAST_WEST_LON_SPLIT,
         "accumulated_day_shift": -1,
-    }
+    })
 
     if not args.skip_era5 and args.shard_idx == 0:
         extract_exact_era5_monthly(
