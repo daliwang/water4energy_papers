@@ -10,7 +10,7 @@ Elsevier
 
 Dear Prof. Jacob and Editors of *Climate Services*,
 
-We are pleased to submit our original research paper entitled **"Seasonal-to-Annual Probabilistic Outlooks for Regional Water–Energy Planning: Multi-Model Dynamical Benchmarks, Land-Memory Hydrology, and Non-Stationarity in the Tennessee Valley"** by Dali Wang, Daniel M. Ricciuto, Xiaoying Shi, and Deeksha Rastogi for consideration in *Climate Services*.
+We are pleased to submit our original research paper entitled **"Seasonal-to-Annual Probabilistic Outlooks for Water–Energy Planning: A Multi-Source Evaluation in the Tennessee Valley"** by Dali Wang, Daniel M. Ricciuto, Xiaoying Shi, and Deeksha Rastogi for consideration in *Climate Services*.
 
 Electric utilities and multipurpose river-basin operators make seasonal decisions on hydropower budgeting, spring reservoir refill, fuel contracting, and summer cooling-water compliance 3 to 12 months before synoptic weather forecasts become useful. In practice, operational adoption of seasonal climate outlooks often stalls when basin assessments lack local stream-gauge comparisons, multi-model screening, non-stationarity controls, and transparent economic evaluation.
 

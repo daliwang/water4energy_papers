@@ -1,6 +1,6 @@
 # Declaration of Competing Interest
 
-**Manuscript Title:** Seasonal-to-Annual Probabilistic Outlooks for Regional Water–Energy Planning: Multi-Model Dynamical Benchmarks, Land-Memory Hydrology, and Non-Stationarity in the Tennessee Valley  
+**Manuscript Title:** Seasonal-to-Annual Probabilistic Outlooks for Water–Energy Planning: A Multi-Source Evaluation in the Tennessee Valley  
 **Authors:** Dali Wang, Daniel M. Ricciuto, Xiaoying Shi, and Deeksha Rastogi  
 **Target Journal:** *Climate Services* (Elsevier)
 

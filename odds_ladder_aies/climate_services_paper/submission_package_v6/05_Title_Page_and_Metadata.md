@@ -7,7 +7,7 @@
 
 ## 1. Manuscript Titles
 
-- **Full Title:** Seasonal-to-Annual Probabilistic Outlooks for Regional Water–Energy Planning: Multi-Model Dynamical Benchmarks, Land-Memory Hydrology, and Non-Stationarity in the Tennessee Valley
+- **Full Title:** Seasonal-to-Annual Probabilistic Outlooks for Water–Energy Planning: A Multi-Source Evaluation in the Tennessee Valley
 - **Short Running Title (if requested):** Seasonal Water–Energy Outlooks in the Tennessee Valley
 
 ---
