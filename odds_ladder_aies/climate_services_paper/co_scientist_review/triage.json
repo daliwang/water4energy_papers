@@ -9,7 +9,7 @@
     "recommended_action": "Add USGS gauges to the Sec. 4.5/Fig. 5 non-stationarity audit and revise the ERA5-only drying interpretation; report frozen, symmetrically (X, y)-detrended, and causal rolling/expanding CV across all 4 seasons in Table 3; add ONI + lagged Q, ONI + Q + ERA5 soil, sw23-only, and sw4-only ablations with paired tests and recalibrate Table 6 tiers.",
     "triage": "Fix",
     "notes": "Audit ERA5 vs USGS winter drift, add ONI+lagged Q baseline, show frozen/detrended/causal rolling CV across all 4 seasons.",
-    "status": "triaged"
+    "status": "resolved_v6"
   },
   {
     "id": "C7",
@@ -21,7 +21,7 @@
     "recommended_action": "Add strictly issue-date-matched statistical baselines (JAS for Oct-1 CFSv2; ASO for Nov-1 E3SM; FMA/MAM for May-1 E3SM L3) alongside Dec-1 updates; add a common-period matched L1/L3 hydrological head-to-head table and corrected Fig. 3b; report the CFSv2 ENSO-sign and 1983-2011 vs. 2012-2023 shift diagnostic; verify ONI robustness with trailing-window Nino-3.4 anomalies.",
     "triage": "Diagnostic",
     "notes": "Add JAS/ASO/FMA issue-date-matched baselines, fix Fig. 3b periods, report matched May-L3 E3SM USGS win, diagnose CFSv2.",
-    "status": "triaged"
+    "status": "resolved_v6"
   },
   {
     "id": "C1",
@@ -33,7 +33,7 @@
     "recommended_action": "Replace unconstrained multinomial softmax with an ordinal specification (proportional-odds logistic or Normal-Quantile EMOS), run the 2x2 factorial ablation (Frozen vs. Rolling normal x model) with consistent 1-yr purge [t-26, t-2], benchmark W in {10, 15, 20, 25, 30} vs. causal annually updated expanding linear-trend normals, explicitly label Lead-0 NAO in Highlights/Abstract, and fix Table 5 HSS.",
     "triage": "Fix",
     "notes": "Use ordinal model (EMOS/prop-odds), run 2x2 factorial with 1-yr purge, test W=10..30 vs expanding linear normal, label Lead-0 NAO, fix Table 5 HSS.",
-    "status": "triaged"
+    "status": "resolved_v6"
   },
   {
     "id": "C3",
@@ -45,7 +45,7 @@
     "recommended_action": "Replace the 7-day midpoint-bucketed archive with exact calendar-month ERA5 monthly-averaged land/runoff fields (ro, sro, ssro, swvl2-4 from Copernicus CDS on the identical spatial/temporal convention as exact ERA5), recompute Tables 3-4, and report a boundary-free seasonal sensitivity check (Sep-Oct / Mar-Apr soil predictors vs. exact SON/MAM).",
     "triage": "Fix",
     "notes": "Replace 7-day midpoint-bucketed ERA5 hydro with exact calendar-month ERA5 (or boundary-free check) and resolve T_2m offset.",
-    "status": "triaged"
+    "status": "resolved_v6"
   },
   {
     "id": "C4",
@@ -57,7 +57,7 @@
     "recommended_action": "Mask predictors to the HUC-06 Tennessee River watershed split into Upper/Eastern vs. Middle/Lower sub-basins; expand public USGS NWIS validation with additional HCDN-2009 gauges (e.g., Emory 03540500, Sequatchie 03571000, Powell 03531500, Little River 03497300); report all gauges across all seasons with both area-weighted and equal-weight composites plus N=40/42 sensitivity; qualify French Broad's non-HCDN status.",
     "triage": "Diagnostic",
     "notes": "Report area-weighted + equal-weight composites, retain DJF 1997 (N=40/42), show all JJA gauges, qualify French Broad, evaluate HUC-06 / extra HCDN gauges.",
-    "status": "triaged"
+    "status": "resolved_v6"
   },
   {
     "id": "C5",
@@ -69,7 +69,7 @@
     "recommended_action": "Publish full verification matrices (in Supplementary Information) with per-family BH-FDR q-values and recalibrate Table 6 tiers; align EMOS and p_ref to exact (1/3, 1/3, 1/3) so b = 0 gives RPSS = 0 identically; add 1-yr purging and fold-internal scaling to inner CV; replace circular OOF blocking with gap-respecting moving/stationary block bootstrap (with L = 1..5, K = 4..7, and year-clustered E3SM checks).",
     "triage": "Fix",
     "notes": "Add per-family BH-FDR q-values, fix EMOS b=0 (1/3,1/3,1/3) reference, purge inner CV, use gap-respecting block bootstrap.",
-    "status": "triaged"
+    "status": "resolved_v6"
   },
   {
     "id": "C8",
@@ -81,7 +81,7 @@
     "recommended_action": "Update Fig. 4c and Sec. 4.4 to report partial correlations r(Nino-3.4_DJF, QRUNOFF_DJF | Land_init), equal-year-weighted single-member correlations, physical slopes (mm d^-1 C^-1), unbiased ANOVA RPC/SNR, era-stratified (1981-1996 vs. 1998-2018) coupling, and the staged Gulf SST (gulf_C) and external-coupling pathway diagnostics.",
     "triage": "Diagnostic",
     "notes": "Add partial r(N34, QRUNOFF | Land_init), single-member r/slopes/RPC, era stratification, and staged Gulf SST (gulf_C) analysis.",
-    "status": "triaged"
+    "status": "resolved_v6"
   },
   {
     "id": "C9",
@@ -93,7 +93,7 @@
     "recommended_action": "Add 5,000-draw block-bootstrap 95% CIs to all REV curves, plot both dry (c = 0) and wet (c = 2) REV in Fig. 3c with integrated positive REV, add a 3-category asymmetric flood/refill utility matrix plus Q15/Q20, Q80/Q85, and compound JJA (low-Q, high-T) checks, reconcile Table 2 REV_max against ERA5/Daymet JSONs, decouple flood-control claims from dry REV, and harmonize numeric ranges.",
     "triage": "Fix",
     "notes": "Reconcile Table 2 REV_max with JSON, bootstrap dry+wet REV CIs, decouple flood-control from dry REV, harmonize ranges.",
-    "status": "triaged"
+    "status": "resolved_v6"
   },
   {
     "id": "C6",
@@ -105,7 +105,7 @@
     "recommended_action": "Upgrade EMOS to an M_i- and spread-aware form with inner-CV lambda and a uniform forecast-detrending policy across ERA5, USGS, and CFSv2; compute equal-year-weighted empirical member quantiles alongside Weigel RPSS_D / Ferro fair RPSS; report era-stratified skill with fixed-3-member subsampling on 1998-2018; document all M_i exceptions and missing years.",
     "triage": "Diagnostic",
     "notes": "Add M_i/spread-aware EMOS, uniform detrending, equal-year-weighted empirical terciles, Weigel RPSS_D / Ferro fair RPSS, 3-mem subsampling.",
-    "status": "triaged"
+    "status": "resolved_v6"
   },
   {
     "id": "C10",
@@ -117,6 +117,6 @@
     "recommended_action": "Purge the 13 uncited AI/ML entries from references.bib, cite brier1950 and independently verified foundational references across seasonal hydrology, ERA5-vs.-gauge validation, non-stationary normals, probabilistic verification, and Climate Services decision-value literature, benchmark E3SMv3 against CESM2 SMYLE, and sharpen novelty claims around ERA5-vs.-gauge probabilistic inflation/drift and watershed-scale E3SMv3 diagnostics.",
     "triage": "Reframe",
     "notes": "Purge 13 unused AI/ML bib entries, cite brier1950 + DOI-verified seasonal hydrology, HTESSEL/HCDN-2009, WMO/OCN, and Climate Services papers.",
-    "status": "triaged"
+    "status": "resolved_v6"
   }
 ]
