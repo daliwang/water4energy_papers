@@ -10,6 +10,14 @@ This repository includes a portable, cross-platform **Co-Scientist Paper Review 
 - **Antigravity Workspace Skill:** [`.agents/skills/coscientist-paper-review/SKILL.md`](.agents/skills/coscientist-paper-review/SKILL.md)
 - **Active Paper Config (*Climate Services*):** [`odds_ladder_aies/climate_services_paper/co_scientist_review/review_config.json`](odds_ladder_aies/climate_services_paper/co_scientist_review/review_config.json)
 
+## Academic Natural-Prose & Journal-Alignment Writing Skill
+
+All manuscript drafting, revision, and cover-letter passes should apply the workspace **Academic Natural-Prose** skill before finalizing PDFs:
+
+- **Antigravity Workspace Skill:** [`.agents/skills/academic-natural-prose/SKILL.md`](.agents/skills/academic-natural-prose/SKILL.md)
+- **Deterministic Prose Auditor CLI:** `python3 .agents/skills/academic-natural-prose/scripts/audit_prose.py <MANUSCRIPT.tex> --strict`
+- **Empirical Journal Benchmarks:** [`.agents/skills/academic-natural-prose/references/style_benchmarks.md`](.agents/skills/academic-natural-prose/references/style_benchmarks.md)
+
 ## Mandatory Rules for All Paper Review & Revision Agents
 
 1. **Credentials Safety:** Never commit `.env`, API keys, bearer tokens, or private keys to git, and never print secret values to terminal logs or chat. Store credentials only in `~/.env` (`chmod 600`) or gitignored `.env`.
