@@ -1,11 +1,11 @@
-# Empirical Style Benchmarks & Natural-Prose Rewrite Patterns
+# Empirical Style Benchmarks, Complexity Caps & Natural-Prose Rewrite Patterns
 
 Measured directly from published 2023–2025 Elsevier *Climate Services* open-access articles:
 - **Chinyoka & Steeneveld (2023)**, *Climate Services* 30, 100380 (quantitative seasonal rainfall/WRF/CFSv2 evaluation)
 - **Willis et al. (2024)**, *Climate Services* 33, 100445 (integrated water-allocation climate service)
 - **Linés & Werner (2025)**, *Climate Services* 39, 100595 (seasonal streamflow forecast user-value modeling)
 
-## Quantitative Benchmarks
+## Quantitative Voice & Complexity Benchmarks
 
 | Metric | Published *Climate Services* Range | Target Gate (`--strict`) |
 |---|---|---|
@@ -18,6 +18,9 @@ Measured directly from published 2023–2025 Elsevier *Climate Services* open-ac
 | Inline prose `\textbf{}` | 0 | 0 |
 | Monospace `\texttt{}` in prose | 0 | 0 |
 | Italic-lead numbered lists (`\item \textit{...}`) | 0 | 0 |
+| Unique ALL-CAPS acronyms in main prose | ~27–35 (up to ~45 w/ station codes) | ≤ 40 (aim ≤ 35) |
+| Prose numeric density | 29–115 numbers / 1k words | ≤ 120 / 1k words |
+| Revision scar-tissue hits (`C1`–`C10`, meta-draft, code underscores) | 0 | 0 |
 
 ## Plain-Verb Replacement Guide
 
@@ -40,6 +43,10 @@ Measured directly from published 2023–2025 Elsevier *Climate Services* open-ac
    - *Before:* *"Second, although ERA5 tracks interannual flows closely, only ERA5 dried while CPC wetted; live frozen ERA5-soil outlooks fail, whereas CPC soil retains skill supporting dry-winter hedging."*
    - *After:* *"Although ERA5 captures interannual streamflow variability well, its land model dried over the 42-year record while NOAA CPC and USGS winter flows increased. As a result, prospective winter outlooks using frozen ERA5 soil lose skill. Replacing ERA5 soil with gauge-forced CPC soil or local streamflow preserves positive skill, though economic value is limited to dry-winter refill hedging."*
 2. **Repetitive `Four findings emerge: 1. \textit{Claim.} ...` templates across every subsection:**
-   - Replace with normal paragraphs that open by naming the table/figure or physical question (*"Table 3 compares winter and summer runoff skill across land-surface models..."*, *"In summer, verification within ERA5 alone gives a misleading picture..."*).
+   - Replace with normal paragraphs that open by naming the table/figure or physical question.
 3. **Em-dash parentheticals (`...decisions---winter budgeting, spring refill, and cooling-water compliance---3 to 12 months...`):**
    - Replace with commas, parentheses, or a clean follow-up sentence.
+4. **Revision scar tissue after Co-Scientist / reviewer passes:**
+   - Never narrate obsolete prior-draft bugs (e.g., old temporal sampling, retired straw-man models, legacy gauge subsets, internal fold-collapse fixes) inside main text. Fix bugs quietly (`Fix-Silent`) or document full sensitivity matrices cleanly in `Supplementary_Material.pdf` (`Supplement-SI`).
+5. **Acronym soup in narrative prose:**
+   - Spell out low-frequency shorthand in prose (*"cross-validation"*, *"land-surface model"*, *"area-weighted"*, *"reliability and resolution"*, *"August--October"*, *"rainfall-to-streamflow regression"*) so readers only track essential domain acronyms.

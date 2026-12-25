@@ -1,0 +1,483 @@
+%% Elsevier Climate Services Streamlined Manuscript (v6 -- Fresh-Reader De-Scar & SI Split)
+%% Seasonal-to-Annual (1-4 Seasons / 3-12 Months) Water-Energy Probabilistic Verification
+
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{orcidlink}
+\usepackage{lineno}
+\usepackage{microtype}
+\usepackage{multirow}
+\usepackage[margin=1in]{geometry}
+\emergencystretch=3em
+
+\journal{Climate Services}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Seasonal-to-Annual Probabilistic Outlooks for Regional Water--Energy Planning: Multi-Model Dynamical Benchmarks, Land-Memory Hydrology, and Non-Stationarity in the Tennessee Valley}
+
+\author[ornl-esd]{Dali Wang~\orcidlink{0000-0001-6806-5108}\corref{cor1}}
+\ead{wangd@ornl.gov}
+\author[ornl-esd]{Daniel M. Ricciuto~\orcidlink{0000-0002-3668-3021}}
+\ead{ricciutodm@ornl.gov}
+\author[ornl-esd]{Xiaoying Shi~\orcidlink{0000-0001-8994-5032}}
+\ead{shix@ornl.gov}
+\author[ornl-csed]{Deeksha Rastogi~\orcidlink{0000-0002-0462-4027}}
+\ead{rastogid@ornl.gov}
+
+\cortext[cor1]{Corresponding author.}
+\affiliation[ornl-esd]{organization={Environmental Sciences Division, Oak Ridge National Laboratory},
+            addressline={P.O. Box 2008},
+            city={Oak Ridge},
+            state={TN},
+            postcode={37831},
+            country={USA}}
+\affiliation[ornl-csed]{organization={Computational Sciences and Engineering Division, Oak Ridge National Laboratory},
+            addressline={P.O. Box 2008},
+            city={Oak Ridge},
+            state={TN},
+            postcode={37831},
+            country={USA}}
+
+%% Mandatory for Elsevier Climate Services (3-5 bullets, max 85 characters each)
+\begin{highlights}
+\item Evaluates 1--4 season water--energy probabilistic outlooks across public archives.
+\item Three-way hydrology audit shows only ERA5 dried; CPC soil and ONI+Q stay skillful.
+\item Gauge-forced CPC soil yields summer flow skill where ERA5-only scores inflate.
+\item 7-model NMME gives 3--6 mo coupled runoff, spring rain, and SPEAR summer heat.
+\item Ordinal models and causal linear-trend normals remove 25-year warming lag bias.
+\end{highlights}
+
+\begin{abstract}
+Seasonal hydropower budgeting, spring reservoir refill, and summer cooling-water planning rely on calibrated probabilistic outlooks 3--12~months ahead, yet adoption stalls without gauge validation, multi-model screening, and economic evaluation. We assess 1-to-4-season tercile outlooks over the Tennessee Valley (1983--2024) using public archives: exact calendar-month ERA5 over regional and HUC-06 masks, 1-km Daymet~V4, gauge-forced NOAA Climate Prediction Center (CPC) hydrology, eight U.S.\ Geological Survey (USGS) gauges, and all seven NOAA North American Multi-Model Ensemble (NMME) systems. Forecasts use purged ordinal regression and ensemble-size-aware EMOS, scored against uniform climatology with block-bootstrap intervals, false discovery rate control, and Relative Economic Value. Causal single-index teleconnections show only weak, non-significant winter rainfall skill. Although ERA5 tracks interannual USGS discharge closely ($r = 0.78$--$0.84$), its land model dried over 1983--2024 while NOAA CPC and USGS winter flows rose $21\%$--$28\%$. Frozen ERA5-soil outlooks therefore fail in prospective winter testing. By contrast, CPC soil and local-gauge baselines retain positive skill ($\mathrm{RPSS} = +0.27$ to $+0.38$) for dry-winter refill hedging, not flood drawdowns. In summer, ERA5-only scores overstate predictability, whereas gauge-forced CPC spring soil provides significant streamflow skill across regional and headwater gauges (up to $+0.33$), even without May. Screening wrong-sign October CFSv2 reveals verifiable spring rainfall ($+0.21$), detrended GFDL-SPEAR summer temperature ($+0.17$), and 3--6~month coupled winter runoff skill (up to $+0.36$) before vanishing at 9~months. Finally, ordinal models paired with causal linear-trend normals remove the 13-year lag bias of 25-year rolling windows.
+\end{abstract}
+
+\begin{keyword}
+Seasonal-to-annual forecasting \sep
+Probabilistic verification \sep
+Water--energy nexus \sep
+Multi-model ensemble (NMME) \sep
+Land-surface memory \sep
+Non-stationarity
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+%% ============================================================================
+\section*{Practical Implications}
+\label{sec:practical}
+
+Electric utilities and river-basin managers plan hydropower revenue, spring reservoir refill, fuel procurement, and summer cooling-water compliance 3 to 12~months before synoptic weather forecasts become useful. Seasonal climate products often see limited operational uptake when they lack local gauge verification, multi-model reliability checks, and clear links to reservoir trade-offs~\citep{bruno_soares2018,goodess2019}. Testing public reanalyses, stream gauges, and operational ensemble forecasts over the Tennessee Valley clarifies where seasonal outlooks support water--energy decisions and where local observations or updated climatology remain preferable.
+
+For winter inflow planning, operators should not rely on raw ERA5 soil moisture inside frozen forecast workflows. Although ERA5 reproduces year-to-year streamflow variability well, its land-surface scheme dried over the past four decades while gauge-forced NOAA CPC hydrology and USGS winter discharge increased by more than $20\%$. In prospective testing, frozen ERA5-soil models lost skill, whereas El~Ni\~{n}o--Southern Oscillation (ENSO) predictors paired with NOAA CPC soil moisture or local autumn streamflow remained skillful. Economic-value curves also define an important operational boundary: seasonal tercile outlooks add value for dry-winter refill hedging and hydropower budgeting, but they do not support preemptive winter flood-pool drawdowns. In summer, verification performed strictly inside ERA5 overstates low-flow predictability relative to river gauges. Gauge-forced NOAA CPC spring soil moisture (even with a 30-day gap before June) and local tributary persistence offer much more reliable summer low-flow guidance across regional and Blue Ridge headwaters, though compound low-flow and extreme-heat summers remain difficult to predict.
+
+Operational ensembles from the NOAA NMME should be used selectively rather than as an unscreened average. October-initialized CFSv2 exhibits the wrong regional ENSO--rainfall relationship in the Tennessee Valley, and statistical rainfall-to-streamflow regressions add little value. By contrast, direct coupled runoff from the three NMME models archiving monthly land runoff provides a useful 3-to-6-month early winter watch. This coupled skill peaks in eastern Appalachian headwaters and disappears by 9~months. February-initialized multi-model ensembles provide verifiable spring refill rainfall guidance, and GFDL-SPEAR captures interannual summer temperature variability beyond warming. Unweighted 25-year rolling normals lag warming by roughly 13~years and label half of recent seasons as hot. Utilities should therefore pair ordinal probability models with annually updated causal linear-trend temperature normals, while keeping a fixed historical baseline for dam-safety and thermal permits~\citep{huang1996ocn,wilks2013normals,wmo2017normals}.
+
+%% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Electric utilities and river-basin authorities manage closely linked hydrological and thermal risks at lead times of 3 to 12~months. Quarterly hydropower budgets, spring reservoir refill schedules, fuel hedging, and summer thermoelectric cooling-water compliance all rely on calibrated probabilities of dry, wet, cool, or hot seasons~\citep{vanvliet2016}. However, reviews of operational climate services show that forecast adoption stalls when guidance is delivered as broad continental maps without local gauge validation, reliability diagnostics, uncertainty bounds, or realistic decision-value testing~\citep{bruno_soares2018,goodess2019}. Translating streamflow skill into operational savings is also nonlinear because multipurpose reservoirs must balance flood-spill risk against spring refill deficits~\citep{anghileri2016,turner2017}.
+
+Beyond synoptic weather timescales, seasonal predictability arises from two slow Earth-system reservoirs: ocean--atmosphere teleconnections and terrestrial water storage. Over eastern North America, the El~Ni\~{n}o--Southern Oscillation (ENSO) alters winter storm tracks and Gulf-to-Appalachian moisture transport~\citep{ropelewski1986enso,barnston1997nino34,hong2025enso}. At the same time, the North Atlantic Oscillation (NAO) and Arctic Oscillation strongly modulate midlatitude winter temperatures~\citep{hurrell1995nao,thompson1998ao}. Four decades of Ensemble Streamflow Prediction (ESP) studies also show that antecedent soil moisture, groundwater, and snowpack provide initial hydrological memory that often exceeds meteorological skill at 1-to-2-season leads~\citep{day1985esp,wood2008attribution,koster2010streamflow,shukla2011hydro}. Coupled seasonal forecast systems combine both mechanisms. In North America, operational efforts center on the NOAA North American Multi-Model Ensemble (NMME)~\citep{kirtman2014nmme,becker2014nmme,becker2020nmme,barnston2012cfsv2}. Its long-record archive includes CFSv2~\citep{saha2014cfsv2}, COLA-CCSM4 and COLA-CESM1~\citep{infanti2016ccsm4}, CanSIPS~\citep{lin2020cansips}, NASA-GEOSS2S~\citep{molod2020geos}, and GFDL-FLOR and GFDL-SPEAR~\citep{vecchi2014flor,delworth2020spear}, alongside international benchmarks such as ECMWF~SEAS5~\citep{johnson2019seas5} and multi-year research hindcasts~\citep{yeager2022smyle}.
+
+Even with these operational archives, three practical verification gaps hinder regional water--energy applications. First, seasonal evaluations often omit ordered probability models, ensemble-size-aware calibration, multiple-testing control, and autocorrelation-safe bootstrap inference. Formal tools exist for every step, including ordered scoring~\citep{brier1950,epstein1969rps,murphy1973}, ordinal regression~\citep{mccullagh1980ordinal}, fair finite-ensemble scoring~\citep{weigel2007rpss,ferro2014fair}, false discovery rate (FDR) control~\citep{benjamini1995fdr}, and signal-to-noise diagnostics~\citep{scaife2018snr}. Second, although ERA5 reproduces interannual North American catchment water balances well~\citep{tarek2020era5}, few climate-service audits compare ECMWF's HTESSEL land scheme~\citep{balsamo2009htessel} directly against gauge-forced land reanalyses~\citep{fan2004cpcsoil,huang1996leaky} and unimpaired USGS reference gauges~\citep{lins2012hcdn}. Comparing all three sources separates true watershed memory from single-model secular drift and self-verification inflation. Third, the World Meteorological Organization (WMO) endorses dual-normal reporting~\citep{arguez2011normals,wmo2017normals}, and NOAA CPC uses Optimal Climate Normals~\citep{huang1996ocn,olenic2008cpc}. Still, few operational studies compare trailing rolling windows against causal linear-trend normals across both temperature and precipitation~\citep{livezey2007normals,wilks2013normals,risbey2021skill}.
+
+We address these three gaps over the Tennessee Valley (1983--2024), an integrated hydropower and river-cooled power basin governed by winter storage curves and summer thermal limits. Relying strictly on public operational datasets, three research questions guide our assessment:
+\begin{enumerate}
+\item Across all four seasons and 1-to-4-season leads, which target--predictor pairs achieve statistically supported ordinal skill (with FDR context) and bootstrapped \citet{richardson2000rev} dry or wet Relative Economic Value (REV) above climatology and local persistence?
+\item How does a three-way hydrological comparison (ERA5 HTESSEL, gauge-forced NOAA CPC hydrology, and eight USGS tributary gauges) clarify winter drift, summer reanalysis inflation, and east--west spatial contrasts?
+\item On common periods and matched issue dates, how do statistical baselines compare against the seven-model NOAA NMME (including coupled runoff and GFDL-SPEAR summer temperature), what physical pathways govern coupled runoff skill, and how should adaptive climate normals handle ongoing warming?
+\end{enumerate}
+
+%% ============================================================================
+\section{Study Region, Data, and Forecast Systems}
+\label{sec:data}
+
+\subsection{Domain Geometry, Observational Targets, and Eight-Gauge USGS Network}
+\label{sec:domain}
+
+To test spatial aggregation effects on $1^\circ$ global forecast grids, we extract gridded fields over two masks (Fig.~\ref{fig:domain}a). The first is a regional bounding box spanning the Tennessee Valley ($34.0^\circ$--$37.8^\circ$N, $90.5^\circ$--$81.0^\circ$W). The second is an exact HUC-06 Tennessee River watershed polygon divided along $84.5^\circ$W into Eastern Appalachian and Central--Western sub-basins. On the $1^\circ$ ERA5 grid, the regional box covers $4.29\times$ the area of the exact HUC-06 watershed ($93{,}178\ \mathrm{km}^2$), which splits nearly evenly between East and Central--West.
+
+Over 1983--2024 (Fig.~\ref{fig:domain}b), HUC-06 ERA5 precipitation peaks in winter and spring ($\approx 4.0\ \mathrm{mm\,d}^{-1}$) and eases in summer and autumn ($3.2$--$3.6\ \mathrm{mm\,d}^{-1}$). Daily-mean 2-m air temperature ($T_{2m}$) rises from $4.7\,^\circ\mathrm{C}$ in winter to $23.7\,^\circ\mathrm{C}$ in summer. Exact HUC-06 ERA5 total runoff averages $1.74\ \mathrm{mm\,d}^{-1}$ in winter and $0.64\ \mathrm{mm\,d}^{-1}$ in summer, with subsurface drainage supplying $75\%$ of annual runoff. NOAA CPC Climate Division runoff averages $1.24\ \mathrm{mm\,d}^{-1}$ in winter. By comparison, the upland eight-gauge USGS composite averages $2.48\ \mathrm{mm\,d}^{-1}$ in winter because of Blue Ridge and Cumberland orographic precipitation.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures_v6/fig1_domain_and_teleconnections.png}
+\caption{Study domain, teleconnection geography, eight-gauge USGS network, and multi-source hydroclimate. (a) Hemispheric map locating the Tennessee Valley regional box ($34.0^\circ$--$37.8^\circ$N, $90.5^\circ$--$81.0^\circ$W; $4.29\times$ HUC-06 $1^\circ$ grid area), Ni\~{n}o-3.4/ONI Pacific region, Gulf of Mexico SST moisture pathway (diagnosed in Section~\ref{sec:res_nmme}), and NAO dipole; inset shows the eight USGS tributary gauges and the $84.5^\circ$W East ($17.6\mathrm{k}\ \mathrm{mi}^2$) vs.\ Central--West ($18.4\mathrm{k}\ \mathrm{mi}^2$) split (circles: seven unimpaired reference sites; square: minimally regulated French Broad). (b) 1983--2024 seasonal climatology comparing exact HUC-06 ERA5 precipitation, partitioned runoff (subsurface and surface), and 24-h $T_{2m}$ against NOAA CPC Climate Division runoff and area-weighted eight-gauge USGS specific runoff.}
+\label{fig:domain}
+\end{figure}
+
+Forecasts are evaluated across four independent public observational streams spanning 1980--2025 (Table~\ref{tab:data_inventory}). First, atmospheric targets ($T_{2m}$ and precipitation) are verified against exact calendar-month $1^\circ$ ERA5 reanalysis~\citep{hersbach2020era5} and 1-km gauge-interpolated Daymet~V4~\citep{thornton2021daymet}. Both products agree closely in winter ($r = 0.964$ for precipitation; $r = 0.993$ for $T_{2m}$). Second, we compute exact calendar-month $1^\circ$ ERA5 hydrological fluxes directly from daily files over the regional box, exact HUC-06 polygon, and East/Central--West masks. These aggregations apply official ECMWF UTC day-shift attribution and 24-hour temperatures (quality control and sub-monthly parity appear in Supplementary Text~S1 and Table~S1).
+
+Third, we evaluate ECMWF's HTESSEL land scheme~\citep{balsamo2009htessel} against two gauge-forced NOAA CPC land reanalyses (1980--2025). We use the $0.5^\circ$ Global Monthly Soil Moisture archive~\citep{fan2004cpcsoil} averaged over the regional box, together with U.S.\ Climate Division leaky-bucket soil moisture and runoff~\citep{huang1996leaky} area-weighted across Tennessee Valley divisions. Because both CPC products are driven directly by gauge precipitation and temperature without coupled atmospheric soil-assimilation increments, they provide an independent check on multi-decadal drift and summer storage memory.
+
+Fourth, we verify streamflow outside any land-surface model using public monthly USGS discharge~\citep{usgs-nwis} for eight tributary gauges covering $13.9\%$ of the watershed (Table~\ref{tab:data_inventory}; site numbers listed in Data Availability and Supplementary Table~S2). Seven sites belong to the unimpaired USGS Hydro-Climatic Data Network~\citep{lins2012hcdn}. These comprise four eastern Appalachian and Cumberland tributaries (Clinch, Powell, Little, and Emory rivers) and three central--western tributaries (Paint Rock, Buffalo, and Sequatchie rivers, with Sequatchie missing 1994--2009). An eighth major Blue Ridge headwater site, French Broad River near Newport (missing 18~months in 1995--1996), is retained for Douglas Reservoir relevance as a minimally regulated tributary. After converting discharge to specific runoff depth ($\mathrm{mm\,d}^{-1}$), we construct four primary area-weighted composites: the strict six-gauge complete unimpaired core (HCDN-6, 42~years), the full eight-gauge network (All-8), and the East (four gauges) versus Central--West (four gauges) split. Individual gauges and alternative three-gauge composites appear in Supplementary Table~S2. Inter-gauge winter correlation weakens sharply from east to west, falling from $r = 0.956$ (Clinch--Powell) to $0.376$ (French Broad--Buffalo).
+
+\begin{table}[!t]
+\centering
+\caption{Public observational targets, land-surface predictors, and seven-model operational NOAA NMME archives evaluated over 1--4 season leads (3--12~months) in the Tennessee Valley.}
+\label{tab:data_inventory}
+\setlength{\tabcolsep}{3.8pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Stream} & \textbf{Source / Version} & \textbf{Period} & \textbf{Variables / Coverage} & \textbf{Verification Role} \\
+\midrule
+Exact ERA5 hydro./atm. & ERA5 ($1^\circ$ daily $\rightarrow$ exact monthly) & 1980--2025 & $T_{2m}$, $P$, total/subsurface runoff, soil water (Box, HUC-06, E/CW) & Atmospheric target and basin hydrology \\
+Gauge atm.\ truth & Daymet~V4 (1~km exact monthly) & 1980--2024 & $T_{2m}$, $P$ (regional box) & Dual-truth atmospheric check \\
+Gauge-forced hydrology & NOAA CPC Soil Moisture ($0.5^\circ$) \& Clim.\ Div.\ & 1980--2025 & Soil water, leaky-bucket runoff & Drift and summer storage reference \\
+Gauge streamflow truth & USGS NWIS (7 unimpaired + 1 min.\ reg.) & 1980--2024 & 8 tributaries ($5{,}690\ \mathrm{mi}^2$, $13.9\%$ basin) + composites & Independent streamflow truth \\
+Climate indices & NOAA CPC ONI \& PSL NAO & 1950--2024 & Strictly causal ONI and monthly NAO & Statistical teleconnection predictors \\
+Operational ensembles & 7-Model NOAA NMME (IRI Data Library) & 1982--2024 & $P$, $T_{2m}$, Pacific/Gulf SST, coupled runoff (3 models), $M=4$--$108$ & Operational coupled benchmark \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Strictly Causal Predictors and Seven-Model NOAA NMME Archive}
+\label{sec:dynamical}
+
+Atmospheric teleconnections use the NOAA CPC Oceanic Ni\~{n}o Index (ONI; 3-month running Ni\~{n}o-3.4 SST anomaly; \citealp{cpc-oni}) and the monthly NAO index~\citep{psl-nao}. Every Lead-1 predictor window ends strictly before day~1 of the target season (for example, September--November ONI, soil moisture, or streamflow predicting winter), and Leads~2--4 step back by whole seasons. A strictly causal trailing 30-year Ni\~{n}o-3.4 anomaly correlates at $r = 0.996$ with CPC ONI and gives nearly identical winter precipitation skill (Supplementary Table~S1), ruling out base-period look-ahead. To avoid giving statistical baselines an information advantage over dynamical forecasts, head-to-head tests also align statistical windows to dynamical start dates: July--September for October~1, August--October for November~1, and February--April for May~1.
+
+For the dynamical benchmark, we retrieve all seven long-record coupled seasonal systems from the NOAA NMME archive over 1982--2024~\citep{kirtman2014nmme,becker2014nmme,becker2020nmme}. The staged dataset spans February, May, August, October, and November start dates across leads of 3 to 9~months. Five systems span the complete 42-year record and form our five-model core ($M = 44$--$78$ members). These are COLA-CCSM4~\citep{infanti2016ccsm4}, COLA-CESM1, CFSv2~\citep{saha2014cfsv2}, CanSIPS~\citep{lin2020cansips}, and NASA-GEOSS2S~\citep{molod2020geos}. Adding GFDL-FLOR (1982--2021; \citealp{vecchi2014flor}) and GFDL-SPEAR (1991--2024; \citealp{delworth2020spear}) forms the seven-model NMME mean ($M = 71$--$108$).
+
+Three of these systems archive monthly coupled land-surface total runoff: COLA-CCSM4, COLA-CESM1, and NASA-GEOSS2S ($M = 24$--$30$ pooled). At the 9-month May winter lead, NASA-GEOSS2S ends at month~8, leaving the two COLA models. For physical diagnostics, we also extract month-1 initialized soil water from both COLA models, along with forecast Ni\~{n}o-3.4 and Gulf of Mexico SSTs (boxes mapped in Fig.~\ref{fig:domain}a). We compare direct coupled NMME runoff head-to-head against statistical rainfall-to-streamflow calibration from the seven-model precipitation ensemble.
+
+%% ============================================================================
+\section{Probabilistic Verification and Decision-Utility Framework}
+\label{sec:methods}
+
+\subsection{Cross-Validation Regimes and Non-Stationary Climate Normals}
+\label{sec:cv_nonstat}
+
+Primary verification uses 5-fold contiguous blocked cross-validation (1983--2024) with a 1-year purge buffer between training and test blocks. To assess non-stationarity without masking operational drift, hydrological targets are tested under four regimes. First, frozen blocked cross-validation applies training-fold climatology without detrending. Second, symmetrically $(X, y)$-detrended cross-validation removes linear trends fitted strictly inside each training fold. Third, strictly causal expanding-window testing (1998--2024) trains year $t$ only on years $\le t - 2$. Fourth, a prospective 2009--2023 holdout ($n = 15$) evaluates live out-of-sample drift. On this holdout, we compare frozen 1983--2007 normals, causal trailing rolling windows ($W = 10$ to $30$~yr, purged over $[t - W - 1, t - 2]$), and annually updated causal expanding linear-trend normals~\citep{livezey2007normals,wilks2013normals}. Full model-specification and retraining ablations appear in Supplementary Text~S4, Table~S4, and Fig.~S1.
+
+\subsection{Ordinal Statistical Models and Size-Aware Dynamical Calibration}
+\label{sec:models}
+
+To prevent small-sample slope inversions across ordered terciles ($c \in \{0, 1, 2\}$), statistical forecasts use $L_2$-regularized ordinal proportional-odds (cumulative logit) regression~\citep{mccullagh1980ordinal}:
+\begin{equation}
+P(Y \le 0 \mid \mathbf{x}) = \sigma(\alpha_0 - \mathbf{w}^\top \mathbf{x}),
+\qquad
+P(Y \le 1 \mid \mathbf{x}) = \sigma(\alpha_1 - \mathbf{w}^\top \mathbf{x}),
+\qquad \alpha_1 = \alpha_0 + e^\delta > \alpha_0,
+\label{eq:ordinal}
+\end{equation}
+where $\sigma(\cdot)$ is the logistic function. Regularization $C \in \{0.05, 0.2, 1.0, 3.0\}$ is tuned via purged 5-fold inner cross-validation minimizing training Ranked Probability Score, with predictor standardization computed strictly inside every inner split. In winter hydrology, we evaluate ONI alone, ONI plus ERA5 soil moisture, ONI plus NOAA CPC soil moisture, zero-reanalysis ONI plus lagged streamflow ($Q$), and combined ONI+$Q$+CPC. In summer, we evaluate antecedent ERA5 soil, NOAA CPC soil (plus a boundary-free March--April predictor imposing a 30-day gap before June~1), and lagged $Q$.
+
+For operational NMME ensembles, whose member count $M_i$ varies across systems and decades, we apply ensemble-size- and spread-aware ($M_i, S_i^2$) Normal-Quantile EMOS~\citep{gneiting2005emos,kelly1997nqt,bogner2012nqt}. Within each training fold, target anomalies map to normal scores $z_y = \Phi^{-1}((r_i - 0.5)/n_{\mathrm{tr}})$. Unbiased one-way analysis of variance estimates within-year noise variance $\hat{\sigma}_{\mathrm{noise}}^2$ and signal variance $\hat{\sigma}_{\mathrm{sig}}^2$. Each ensemble mean is damped by its reliability weight $w_i = \hat{\sigma}_{\mathrm{sig}}^2 / (\hat{\sigma}_{\mathrm{sig}}^2 + \hat{\sigma}_{\mathrm{noise}}^2 / M_i)$. Predictive variance adds excess member sampling spread $(S_i^2 / M_i - \bar{\sigma}_{\mathrm{noise}}^2 \overline{M^{-1}})_+$ to the residual variance. Ridge shrinkage is tuned via purged inner cross-validation with non-negative slope $b = \max(0, \hat{b})$. All forecasts are scored against the exact uniform climatology $\mathbf{p}_{\mathrm{ref}} = (1/3, 1/3, 1/3)$ so that zero-slope forecasts yield exact $\mathrm{RPSS} = 0$. Empirical member probabilities apply equal year weights ($1/n_{\mathrm{tr}}$) for training quantiles and are evaluated with \citet{ferro2014fair} Fair RPSS. Companion \citet{weigel2007rpss} debiased $\mathrm{RPSS}_D$ agrees within $0.004$ across multi-model ensembles (Supplementary Table~S3).
+
+\subsection{Scoring Rules, Gap-Respecting Inference, and Economic Value}
+\label{sec:metrics}
+
+Probabilistic skill is measured primarily by the Ranked Probability Skill Score~\citep{epstein1969rps,wilks2011},
+\begin{equation}
+\mathrm{RPS}_i = \sum_{m=1}^{2}\left(\sum_{c=0}^{m-1} p_{i,c} - \sum_{c=0}^{m-1} o_{i,c}\right)^2,
+\qquad
+\mathrm{RPSS} = 1 - \frac{\overline{\mathrm{RPS}}}{\overline{\mathrm{RPS}}_{\mathrm{ref}}},
+\label{eq:rpss}
+\end{equation}
+supplemented by outer-tercile Brier Skill Scores ($\mathrm{BSS}_{\mathrm{lo}}$, $\mathrm{BSS}_{\mathrm{hi}}$; \citealp{brier1950}), \citet{murphy1973} reliability and resolution, and Heidke skill~\citep{heidke1926}. Ensemble signal-to-noise fidelity is diagnosed with the unbiased Ratio of Predictable Components ($\mathrm{RPC}$; \citealp{scaife2018snr}), where $\mathrm{RPC} > 1$ indicates ensemble signals weaker than those observed in nature.
+
+All 95\% confidence intervals and paired $p$-values use 5,000 draws of a gap-respecting moving-block bootstrap~\citep{kunsch1989mbb} with block length $L = 2$~years. Blocks are drawn strictly within contiguous year segments without wrapping or bridging missing years, and sensitivity across $L = 1$--$5$ and $K = 4$--$7$ folds is verified in Supplementary Text~S2. Multiplicity is assessed within each test family via \citet{benjamini1995fdr} FDR $q$-values ($m = 32$ atmospheric cells; $m = 20$ primary multi-model NMME cells). Operational decision utility is evaluated with \citet{richardson2000rev} Relative Economic Value (REV) across cost--loss ratios $C/L \in [0.05, 0.95]$ for dry ($c=0$) and wet ($c=2$) winter inflows, including bootstrapped 95\% intervals and integrated positive REV. Because binary cost--loss curves simplify multipurpose operations~\citep{turner2017}, an illustrative three-category reservoir loss matrix and a compound summer low-flow plus heat test appear in Supplementary Text~S5 and Table~S5.
+
+%% ============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Atmospheric Teleconnection Skill Across Seasons and Leads}
+\label{sec:res_seasons}
+
+Under purged ordinal cross-validation (1983--2024, $N = 42$), strictly causal single-index atmospheric teleconnections exhibit only weak, non-significant skill confined to winter precipitation (Table~\ref{tab:main_cv}; Fig.~\ref{fig:skill_matrix}a). At Lead~1 (autumn ONI predicting winter precipitation), symmetrically detrended ordinal RPSS reaches $+0.103$ ($[-0.025, +0.188]$) against 1-km Daymet and $+0.045$ against ERA5. Positive point estimates taper across Leads~2 and~3 and vanish at Lead~4. Across all 32 season $\times$ variable $\times$ lead combinations per dataset, zero cells pass FDR control ($q < 0.05$), and integrated positive REV stays low. Causal Lead-1 NAO temperature skill is negative in winter and near zero in summer, confirming that single-index teleconnections cannot support standalone temperature or warm-season rainfall forecasts.
+
+\begin{table}[!t]
+\centering
+\caption{Five-fold 1-year-purged ordinal blocked cross-validation (1983--2024, $N=42$) for strictly causal atmospheric baselines (ONI for precipitation; NAO for $T_{2m}$) scored against uniform $(1/3,1/3,1/3)$ climatology. Brackets show 95\% gap-respecting block-bootstrap CIs ($5{,}000$ draws, $L=2$~yr); 0/32 cells per dataset pass FDR $q<0.05$.}
+\label{tab:main_cv}
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllrrrrr@{}}
+\toprule
+\textbf{Season / Var.} & \textbf{Lead} & \textbf{Regime} & \textbf{ERA5 RPSS [95\% CI]} & \textbf{Daymet RPSS [95\% CI]} & \textbf{ERA5 BSS$_{\mathrm{lo}}$ / BSS$_{\mathrm{hi}}$} & \textbf{Daymet REV$_{\max}$ (lo/hi)} & \textbf{Daymet iREV (lo/hi)} \\
+\midrule
+DJF Precip & 1 seas & Frozen     & $-0.004\ [-0.125, +0.089]$ & $+0.049\ [-0.051, +0.122]$ & $-0.004\ /\ -0.004$ & $+0.21\ /\ +0.24$ & $0.023\ /\ 0.037$ \\
+DJF Precip & 1 seas & Sym.\ Detr. & $+0.045\ [-0.107, +0.145]$ & $+0.103\ [-0.025, +0.188]$ & $+0.088\ /\ +0.008$ & $+0.31\ /\ +0.26$ & $0.075\ /\ 0.043$ \\
+DJF Precip & 2 seas & Sym.\ Detr. & $+0.050\ [-0.168, +0.173]$ & $+0.075\ [-0.120, +0.184]$ & $+0.112\ /\ -0.005$ & $+0.51\ /\ +0.24$ & $0.091\ /\ 0.036$ \\
+DJF Precip & 3 seas & Sym.\ Detr. & $+0.032\ [-0.081, +0.122]$ & $+0.021\ [-0.012, +0.050]$ & $+0.064\ /\ +0.004$ & $+0.21\ /\ +0.04$ & $0.012\ /\ 0.002$ \\
+DJF Precip & 4 seas & Sym.\ Detr. & $-0.011\ [-0.049, +0.023]$ & $-0.001\ [-0.015, +0.012]$ & $-0.009\ /\ -0.013$ & $+0.18\ /\ +0.00$ & $0.009\ /\ 0.000$ \\
+\midrule
+DJF Temp   & 1 seas & Frozen     & $-0.012\ [-0.033, +0.010]$ & $-0.011\ [-0.030, +0.008]$ & $-0.005\ /\ -0.019$ & $+0.00\ /\ +0.00$ & $0.000\ /\ 0.000$ \\
+DJF Temp   & 1 seas & Sym.\ Detr. & $-0.009\ [-0.027, +0.008]$ & $-0.015\ [-0.031, +0.004]$ & $-0.005\ /\ -0.013$ & $+0.00\ /\ +0.00$ & $0.000\ /\ 0.000$ \\
+MAM Precip & 1 seas & Sym.\ Detr. & $-0.013\ [-0.043, +0.010]$ & $-0.012\ [-0.037, +0.006]$ & $-0.001\ /\ -0.026$ & $+0.00\ /\ +0.00$ & $0.000\ /\ 0.000$ \\
+JJA Precip & 1 seas & Sym.\ Detr. & $-0.033\ [-0.051, -0.013]$ & $-0.044\ [-0.088, +0.011]$ & $-0.026\ /\ -0.039$ & $+0.00\ /\ +0.00$ & $0.000\ /\ 0.000$ \\
+JJA Temp   & 1 seas & Sym.\ Detr. & $-0.001\ [-0.016, +0.013]$ & $-0.001\ [-0.015, +0.012]$ & $+0.003\ /\ -0.005$ & $+0.00\ /\ +0.00$ & $0.000\ /\ 0.000$ \\
+SON Precip & 1 seas & Sym.\ Detr. & $-0.087\ [-0.213, +0.000]$ & $-0.057\ [-0.161, +0.014]$ & $-0.083\ /\ -0.092$ & $+0.00\ /\ +0.00$ & $0.000\ /\ 0.000$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures_v6/fig2_seasonal_skill_matrix.png}
+\caption{Multi-season probabilistic skill under 5-fold 1-year-purged ordinal cross-validation (1983--2024, symmetric $(X,y)$ detrending, 95\% block-bootstrap CIs). (a) Causal atmospheric targets verified against ERA5 and 1-km Daymet~V4. (b) Hydrological runoff across exact calendar-month ERA5 (box and HUC-06 polygon), NOAA CPC Climate Division runoff, and primary USGS tributary composites for ONI plus ERA5 soil (red circles), ONI plus NOAA CPC soil (teal squares), and zero-reanalysis ONI plus lagged streamflow $Q$ (blue diamonds).}
+\label{fig:skill_matrix}
+\end{figure}
+
+\subsection{Three-Way Hydrological Verification (ERA5 vs.\ NOAA CPC vs.\ USGS)}
+\label{sec:res_runoff}
+
+Both the regional bounding box and exact HUC-06 ERA5 masks track interannual USGS HCDN-6 discharge closely ($r = 0.84$ in winter; $r = 0.78$--$0.80$ in other seasons). Restricting ERA5 to the exact HUC-06 polygon still shifts some individual-year terciles ($14\%$ in winter; $21\%$ in summer; Supplementary Table~S1). Gauge-forced NOAA CPC Climate Division runoff matches HCDN-6 even more closely ($r = 0.87$--$0.92$).
+
+Table~\ref{tab:runoff_cv} and Fig.~\ref{fig:skill_matrix}b compare winter and summer runoff predictability across land-surface models and stream gauges. In winter, detrended skill agrees closely across soil-moisture products but concentrates strongly in eastern headwaters. ONI plus ERA5 soil and ONI plus NOAA CPC soil perform almost identically on HCDN-6 ($\mathrm{RPSS} = +0.214$ vs.\ $+0.202$) and on the East composite ($+0.301$ vs.\ $+0.325$). Central--West tributaries remain non-significant ($+0.13$). Applying the exact East and Central--West HUC-06 soil masks widens this geographic contrast further ($+0.269$ East vs.\ $-0.032$ Central--West; Supplementary Table~S1).
+
+\begin{table}[!t]
+\centering
+\caption{Hydrological runoff verification (5-fold 1-year-purged ordinal cross-validation, 1983--2024) comparing exact calendar-month ERA5 (box and HUC-06), NOAA CPC Climate Division runoff, and primary USGS tributary targets across ONI plus ERA5 soil, ONI plus NOAA CPC soil, and zero-reanalysis ONI plus lagged $Q$ (summer uses single-predictor spring storage and boundary-free Mar--Apr CPC soil). Detrended RPSS [95\% CI] is followed by Frozen CV RPSS in parentheses; boldface denotes 95\% CIs strictly above zero. Remaining individual gauges appear in Supplementary Table~S2.}
+\label{tab:runoff_cv}
+\setlength{\tabcolsep}{3.0pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Target / Season (Lead 1)} & $N$ & \textbf{ERA5 Soil RPSS [95\% CI] (Frz)} & \textbf{CPC Soil RPSS [95\% CI] (Frz)} & \textbf{Lagged $Q$ [95\% CI] (Frz)} & \textbf{Exp.\ CV (CPC/Q)} & \textbf{Prosp.\ 09--23 Frz (ERA5/CPC)} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Reanalysis \& Gauge-Forced Land-Model Targets (Winter uses ONI+predictor; Summer uses antecedent storage only)}} \\
+ERA5 Box DJF Total Runoff     & 42 & $\mathbf{+0.314\ [+0.10,+0.51]}\ (+0.380^*)$ & $\mathbf{+0.257\ [+0.06,+0.43]}\ (+0.204^*)$ & $\mathbf{+0.365\ [+0.16,+0.56]}\ (+0.455^*)$ & $\mathbf{+0.306^*}$ / $\mathbf{+0.598^*}$ & $+0.363$ / $+0.183$ \\
+ERA5 HUC-06 DJF Total Runoff  & 42 & $\mathbf{+0.333\ [+0.14,+0.53]}$ & --- & --- & --- & --- \\
+ERA5 Box JJA Subsurface RO    & 42 & $\mathbf{+0.478\ [+0.28,+0.63]}\ (+0.397^*)$ & $\mathbf{+0.471\ [+0.29,+0.65]}\ (+0.394^*)$ & $\mathbf{+0.495\ [+0.31,+0.65]}\ (+0.409^*)$ & $\mathbf{+0.306^*}$ / $\mathbf{+0.301^*}$ & $\mathbf{+0.389^*}$ / $-0.138$ \\
+ERA5 HUC-06 JJA Subsurface RO & 42 & $\mathbf{+0.382\ [+0.24,+0.53]}$ & --- & --- & --- & --- \\
+NOAA CPC Div.\ Runoff DJF     & 42 & $\mathbf{+0.221\ [+0.03,+0.39]}\ (+0.142)$ & $\mathbf{+0.228\ [+0.02,+0.40]}\ (+0.172)$ & $\mathbf{+0.215\ [+0.02,+0.39]}\ (+0.176)$ & $\mathbf{+0.239^*}$ / $\mathbf{+0.286^*}$ & $+0.106$ / $\mathbf{+0.169^*}$ \\
+NOAA CPC Div.\ Runoff JJA     & 42 & $+0.035\ [-0.07,+0.15]\ (+0.043)$ & $\mathbf{+0.247\ [+0.02,+0.47]}\ (+0.207)$ & $\mathbf{+0.215\ [+0.01,+0.42]}\ (+0.221^*)$ & $\mathbf{+0.263^*}$ / $\mathbf{+0.238^*}$ & $\mathbf{+0.205^*}$ / $+0.250$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Independent USGS Tributary Network — Winter (DJF, ONI + Predictor)}} \\
+USGS \textbf{HCDN-6} DJF      & 42 & $\mathbf{+0.214\ [+0.02,+0.40]}\ (+0.122)$ & $\mathbf{+0.202\ [+0.01,+0.38]}\ (\mathbf{+0.220^*})$ & $+0.103\ [-0.10,+0.28]\ (+0.121)$ & $\mathbf{+0.280^*}$ / $\mathbf{+0.199^*}$ & $-0.030$ / $\mathbf{+0.266^*}$ \\
+USGS \textbf{All-8} DJF       & 42 & $+0.151\ [-0.06,+0.35]\ (+0.103)$ & $+0.153\ [-0.06,+0.35]\ (+0.187)$ & $+0.104\ [-0.12,+0.31]\ (+0.152)$ & $\mathbf{+0.337^*}$ / $\mathbf{+0.281^*}$ & $-0.044$ / $\mathbf{+0.262^*}$ \\
+USGS East Sub-Basin DJF       & 42 & $\mathbf{+0.301\ [+0.11,+0.48]}\ (+0.153^*)$ & $\mathbf{+0.325\ [+0.14,+0.50]}\ (\mathbf{+0.299^*})$ & $+0.124\ [-0.06,+0.30]\ (+0.099)$ & $\mathbf{+0.296^*}$ / $+0.128$ & $+0.103$ / $\mathbf{+0.284^*}$ \\
+USGS Central--West DJF        & 42 & $+0.133\ [-0.07,+0.29]\ (+0.046)$ & $+0.131\ [-0.06,+0.29]\ (+0.055)$ & $+0.083\ [-0.11,+0.23]\ (+0.007)$ & $+0.123$ / $\mathbf{+0.131^*}$ & $+0.041$ / $+0.082$ \\
+Clinch River (HCDN) DJF       & 42 & $\mathbf{+0.243\ [+0.06,+0.42]}\ (+0.136)$ & $\mathbf{+0.269\ [+0.09,+0.43]}\ (\mathbf{+0.223^*})$ & $+0.130\ [-0.03,+0.26]\ (+0.091)$ & $\mathbf{+0.283^*}$ / $+0.160$ & $-0.146$ / $\mathbf{+0.270^*}$ \\
+French Broad (min.\ reg.) DJF & 40 & $\mathbf{+0.210\ [+0.06,+0.35]}\ (+0.121^*)$ & $\mathbf{+0.294\ [+0.14,+0.46]}\ (\mathbf{+0.256^*})$ & $\mathbf{+0.239\ [+0.01,+0.44]}\ (\mathbf{+0.291^*})$ & $\mathbf{+0.201^*}$ / $\mathbf{+0.377^*}$ & $-0.038$ / $+0.141$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Independent USGS Tributary Network — Summer (JJA; Boundary-free Mar--Apr CPC Soil in rightmost column)}} \\
+USGS \textbf{HCDN-6} JJA      & 42 & $+0.031\ [-0.06,+0.14]\ (+0.034)$ & $+0.024\ [-0.18,+0.23]\ (+0.093)$ & $+0.086\ [-0.05,+0.22]\ (+0.091)$ & $+0.080$ / $+0.119$ & Mar--Apr: $+0.004$ \\
+USGS \textbf{All-8} JJA       & 42 & $+0.023\ [-0.13,+0.18]\ (-0.003)$ & $\mathbf{+0.248\ [+0.03,+0.45]}\ (+0.166)$ & $+0.146\ [-0.04,+0.32]\ (+0.118)$ & $+0.121$ / $+0.159$ & Mar--Apr: $+0.226^\dagger$ \\
+USGS East Sub-Basin JJA       & 42 & $+0.003\ [-0.09,+0.10]\ (-0.006)$ & $\mathbf{+0.212\ [+0.01,+0.41]}\ (\mathbf{+0.187^*})$ & $+0.160\ [-0.02,+0.33]\ (+0.086)$ & $+0.194$ / $+0.089$ & Mar--Apr: $+0.207$ \\
+French Broad (min.\ reg.) JJA & 40 & $+0.025\ [-0.05,+0.11]\ (-0.023)$ & $\mathbf{+0.327\ [+0.16,+0.47]}\ (\mathbf{+0.252^*})$ & $\mathbf{+0.260\ [+0.07,+0.42]}\ (\mathbf{+0.246^*})$ & $\mathbf{+0.221^*}$ / $\mathbf{+0.222^*}$ & Mar--Apr: $\mathbf{+0.339^*}$ \\
+\bottomrule
+\multicolumn{7}{@{}l}{\scriptsize $^*$95\% block-bootstrap CI strictly positive. $^\dagger$CPC Climate Division soil reaches $+0.289\ [+0.08,+0.47]^*$ on All-8 JJA and $+0.331^*$ on French Broad JJA (Table~S2). Combined DJF ONI+$Q$+CPC achieves $+0.283^*$ (Exp.\ CV) and $+0.375^*$ (Prosp.\ Roll-25) on HCDN-6.}
+\end{tabular}%
+}
+\end{table}
+
+Once non-causal fold detrending is removed, gauge-forced NOAA CPC soil and local-gauge ONI+$Q$ outperform ERA5 soil on observed winter streamflow. Under frozen cross-validation, ONI plus ERA5 soil falls from $+0.214$ to $+0.122$ on HCDN-6, whereas frozen ONI plus CPC soil improves to $+0.220$ (paired $p_1 = 0.064$) and $+0.299$ on East gauges. Under strictly causal expanding-window testing (1998--2024), ONI plus CPC soil outperforms ERA5 soil on every composite ($+0.280$ vs.\ $+0.170$ on HCDN-6; $+0.337$ vs.\ $+0.180$ on All-8). Zero-reanalysis ONI+$Q$ also attains significant causal skill on both HCDN-6 and All-8 (Table~\ref{tab:runoff_cv}).
+
+In summer, verification strictly inside ERA5 overstates real-world streamflow predictability. ERA5-on-ERA5 subsurface drainage scores $+0.478$ over the box and $+0.382$ over HUC-06, yet ERA5 soil moisture shows almost no skill on observed USGS summer flows ($+0.003$ to $+0.031$). Substituting gauge-forced NOAA CPC spring soil moisture yields significant summer skill across All-8 ($+0.248$; CPC Division soil $+0.289$), East ($+0.212$), and French Broad ($+0.327$). Using only March--April CPC soil imposes a 30-day pre-summer buffer and preserves nearly identical skill ($+0.339$ on French Broad; $+0.226$ on All-8). This confirms real multi-month storage memory rather than May-to-June boundary overlap. On the strict HCDN-6 core alone, however, summer skill remains modest and non-significant across all predictors (Table~\ref{tab:runoff_cv}).
+
+\subsection{Calibration, Issue-Matched Benchmarking, and Dry vs.\ Wet Decision Value}
+\label{sec:res_cfsv2}
+
+Dry-tercile reliability diagrams (Fig.~\ref{fig:cal_rev}a) confirm that calibrated winter hydrological outlooks achieve clear resolution alongside low reliability error on HCDN-6 (reliability $0.004$--$0.021$, resolution $0.037$--$0.069$ across CPC soil, ERA5 soil, November coupled NMME runoff, and ONI+$Q$). By contrast, single-model October CFSv2 precipitation collapses onto climatology with zero resolution.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures_v6/fig3_calibration_and_rev.png}
+\caption{Calibration, common-period issue-date-matched benchmarking, and bootstrapped dry versus wet economic value (1983--2023/2024). (a) Dry-tercile reliability diagrams with Murphy reliability and resolution. (b) Common-period ($N=41$, 1983--2023), issue-date-matched RPSS [95\% CI] comparing October-1, November-1, and May-1 statistical baselines against operational NMME precipitation EMOS, CFSv2, rainfall-to-streamflow regression, and coupled NMME runoff. (c) Dry-winter ($c=0$) REV with shaded 95\% block-bootstrap CIs supporting refill and hydropower hedging. (d) Wet-winter ($c=2$) REV with shaded 95\% CIs showing no statistically supported value across the low-$C/L$ flood-protection zone.}
+\label{fig:cal_rev}
+\end{figure}
+
+Figure~\ref{fig:cal_rev}b compares statistical and operational NMME forecasts over a strictly common period (1983--2023, $N = 41$) with matched issue dates. On winter Daymet precipitation, issue-matched ONI baselines and November NMME precipitation perform similarly at modest levels ($+0.03$ to $+0.04$, paired $p_2 = 0.898$), while October forecasts show no skill. On HCDN-6 winter streamflow, a clear lead-time hierarchy appears. At November~1 (3-month lead), direct coupled NMME runoff reaches $\mathrm{RPSS} = +0.126$ ($r = +0.496$), ahead of issue-matched August--October statistical baselines ($+0.046$--$+0.048$). Meanwhile, rainfall-to-streamflow regression yields negative skill ($-0.012$). Once November soil recharge is observed on December~1, autumn ONI plus CPC soil ($+0.202$--$+0.220$) regains the lead. By the 9-month May-1 lead, dynamical skill vanishes: May coupled runoff ($-0.033$) trails issue-matched February--April ONI+$Q$ ($+0.043$). Similarly, local May persistence ($+0.109$) stays ahead of coupled summer NMME runoff ($+0.004$).
+
+Bootstrapped dry-versus-wet REV curves (Fig.~\ref{fig:cal_rev}c--d) separate usable dry-inflow guidance from unsupported flood drawdowns. On HCDN-6, dry-winter ($c = 0$) economic value is statistically positive for ONI plus CPC soil ($\mathrm{BSS}_{\mathrm{lo}} = +0.291$; integrated positive REV $= 0.198$) and ONI plus ERA5 soil ($0.194$). Positive dry value also holds for November coupled NMME runoff ($0.146$, significant over $C/L = 0.10$--$0.20$) and ONI+$Q$ ($0.102$). Wet-winter ($c = 2$) skill is much weaker ($\mathrm{BSS}_{\mathrm{hi}} = +0.08$ to $+0.16$, all CIs spanning zero). No forecast achieves statistically positive REV inside the $0.10$--$0.35$ flood-protection range. Complementary checks using an illustrative three-action reservoir loss matrix and a compound summer heat--drought test likewise yield intervals spanning zero (Supplementary Text~S5 and Table~S5).
+
+\subsection{Seven-Model Operational NOAA NMME: Direct Skill and Physical Mechanisms}
+\label{sec:res_nmme}
+
+At the planetary scale, the seven-model NMME predicts equatorial Pacific Ni\~{n}o-3.4 SST accurately across 3-to-9-month leads (Fig.~\ref{fig:nmme}a). The seven-model mean maintains $r = +0.941$ from November (3-month winter lead), $+0.882$ from August (6-month lead), and $+0.800$ from May (9-month lead across the spring predictability barrier), with CanSIPS reaching $+0.981$ at 3~months and $+0.877$ at 9~months. Operational tropical Pacific skill therefore compares well with research multi-year initialized ensembles~\citep{yeager2022smyle}.
+
+\begin{table}[!t]
+\centering
+\caption{Seven-model operational NOAA NMME direct atmospheric and coupled-runoff verification (1982--2024) using equal-year-weighted Ferro Fair RPSS, unbiased Ratio of Predictable Components ($\mathrm{RPC}$), and size-aware Normal-Quantile EMOS ($b \ge 0$, uniform climatology reference). Boldface denotes 95\% block-bootstrap CIs strictly above zero; 0/20 primary multi-model EMOS cells survive FDR $q<0.05$ (min $q = 0.243$). Companion Weigel $\mathrm{RPSS}_D$ and homoscedastic EMOS comparisons appear in Supplementary Table~S3.}
+\label{tab:dynamical}
+\setlength{\tabcolsep}{3.4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{NMME System / Init $\rightarrow$ Target (Lead)} & \textbf{Target Variable} & $N$ ($\bar{M}$) & $r_{\mathrm{ens}}$ \textbf{[95\% CI]} & \textbf{RPC} & \textbf{Fair RPSS} & \textbf{Size-Aware EMOS [95\% CI]} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Direct Atmospheric Precipitation (Daymet 1-km / ERA5 Box)}} \\
+CFSv2 Oct $\rightarrow$ DJF (L1)          & Daymet Precip & 42 (24.0) & $+0.080\ [-0.14,+0.31]$ & $0.42$ & $+0.031$ & $-0.001\ [-0.01,+0.01]$ \\
+7-Model Mean Oct $\rightarrow$ DJF (L1)   & Daymet Precip & 42 (93.0) & $+0.141\ [-0.11,+0.34]$ & $1.82$ & $-0.009$ & $-0.034\ [-0.09,+0.00]$ \\
+5-Model Core Nov $\rightarrow$ DJF (L1)   & Daymet / ERA5 $P$ & 42 (70.2) & $\mathbf{+0.331}$ / $\mathbf{+0.319}$ & $2.28$ & $\mathbf{+0.101^*}$ & $+0.087\ [-0.00,+0.17]$ / $\mathbf{+0.096^*}$ \\
+COLA-CCSM4 Nov $\rightarrow$ DJF (L1)     & Daymet Precip & 42 (10.0) & $\mathbf{+0.364\ [+0.07,+0.58]}$ & $1.98$ & $\mathbf{+0.269^*}$ & $+0.023\ [-0.03,+0.07]$ \\
+5-Model Core Aug $\rightarrow$ DJF (L2)   & Daymet Precip & 42 (69.0) & $\mathbf{+0.315\ [+0.04,+0.51]}$ & $2.44$ & $\mathbf{+0.077^*}$ & $+0.071\ [-0.00,+0.15]$ \\
+7-Model Mean May $\rightarrow$ DJF (L3)   & Daymet Precip & 42 (84.3) & $+0.219\ [-0.05,+0.44]$ & $2.22$ & $-0.017$ & $-0.001\ [-0.01,+0.01]$ \\
+5-Model Core Feb $\rightarrow$ MAM (L1)   & \textbf{Daymet Precip} & 42 (68.6) & $\mathbf{+0.538\ [+0.35,+0.66]}$ & $2.44$ & $\mathbf{+0.152^*}$ & $\mathbf{+0.213\ [+0.03,+0.34]}$ \\
+7-Model Mean Feb $\rightarrow$ MAM (L1)   & Daymet Precip & 42 (93.0) & $\mathbf{+0.431\ [+0.19,+0.59]}$ & $2.14$ & $\mathbf{+0.126^*}$ & $+0.126\ [-0.02,+0.23]$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Direct Atmospheric 2-m Temperature (ERA5 Box; Frozen vs.\ Detrended Summer)}} \\
+5-Model Core Nov $\rightarrow$ DJF (L1)   & ERA5 $T_{2m}$ (Frz) & 42 (70.2) & $\mathbf{+0.404\ [+0.09,+0.64]}$ & $1.34$ & $\mathbf{+0.135^*}$ & $+0.024\ [-0.08,+0.12]$ \\
+7-Model Mean Feb $\rightarrow$ MAM (L1)   & ERA5 $T_{2m}$ (Frz) & 42 (93.0) & $\mathbf{+0.525\ [+0.21,+0.68]}$ & $1.27$ & $\mathbf{+0.192^*}$ & $+0.123\ [-0.01,+0.23]$ \\
+7-Model Mean Aug $\rightarrow$ SON (L1)   & ERA5 $T_{2m}$ (Frz) & 42 (93.1) & $\mathbf{+0.576\ [+0.30,+0.74]}$ & $1.44$ & $\mathbf{+0.226^*}$ & $+0.177\ [-0.05,+0.34]$ \\
+COLA-CCSM4 Aug $\rightarrow$ SON (L1)     & ERA5 $T_{2m}$ (Frz) & 42 (10.0) & $\mathbf{+0.602\ [+0.37,+0.76]}$ & $1.02$ & $\mathbf{+0.347^*}$ & $\mathbf{+0.259\ [+0.04,+0.42]}$ \\
+7-Model Mean May $\rightarrow$ JJA (L1)   & ERA5 $T_{2m}$ (Frz / Det) & 42 (93.6) & $\mathbf{+0.493}$ / $+0.186$ & $0.99/0.73$ & $+0.139 / +0.073$ & $+0.139$ / $+0.019$ \\
+GFDL-SPEAR May $\rightarrow$ JJA (L1)     & \textbf{ERA5 $T_{2m}$ (Det)} & 34 (16.8) & $\mathbf{+0.380\ [+0.15,+0.59]}$ & $0.70$ & $\mathbf{+0.247^*}$ & $\mathbf{+0.170\ [+0.06,+0.28]}$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Direct Coupled Hydrological Runoff (3 Models) vs.\ Rainfall-to-Streamflow Regression}} \\
+Coupled-3 Nov $\rightarrow$ DJF (L1)      & \textbf{USGS East} (Det) & 42 (25.0) & $\mathbf{+0.671\ [+0.50,+0.81]}$ & $1.80$ & $\mathbf{+0.329^*}$ & $\mathbf{+0.358\ [+0.17,+0.54]}$ \\
+Coupled-3 Nov $\rightarrow$ DJF (L1)      & \textbf{USGS All-8} (Det) & 42 (25.0) & $\mathbf{+0.582\ [+0.36,+0.75]}$ & $1.56$ & $\mathbf{+0.195^*}$ & $+0.173\ [-0.04,+0.38]$ \\
+Coupled-3 Nov $\rightarrow$ DJF (L1)      & \textbf{USGS HCDN-6} (Det) & 42 (25.0) & $\mathbf{+0.478\ [+0.22,+0.69]}$ & $1.28$ & $\mathbf{+0.169^*}$ & $+0.139\ [-0.04,+0.30]$ \\
+Coupled-3 Nov $\rightarrow$ DJF (L1)      & Exact ERA5 Runoff (Det) & 42 (25.0) & $\mathbf{+0.645\ [+0.48,+0.77]}$ & $1.63$ & $\mathbf{+0.210^*}$ & $\mathbf{+0.220\ [+0.00,+0.43]}$ \\
+Coupled-3 Aug $\rightarrow$ DJF (L2)      & \textbf{USGS HCDN-6} (Det) & 42 (25.0) & $\mathbf{+0.412\ [+0.19,+0.61]}$ & $1.15$ & $\mathbf{+0.190^*}$ & $+0.133\ [-0.04,+0.29]$ \\
+7-Model Mean Nov $\rightarrow$ DJF (L1)   & Rain-to-Flow HCDN-6 & 42 (94.2) & $+0.082\ [-0.15,+0.34]$ & $0.78$ & $+0.052$ & $+0.001\ [-0.00,+0.01]$ \\
+Coupled-2 May $\rightarrow$ DJF (L3)      & USGS HCDN-6 (Det) & 42 (20.0) & $-0.011\ [-0.25,+0.25]$ & $-0.03$ & $-0.102$ & $-0.043\ [-0.09,+0.00]$ \\
+Coupled-3 May $\rightarrow$ JJA (L1)      & USGS HCDN-6 (Det) & 42 (25.1) & $+0.190\ [-0.10,+0.46]$ & $0.40$ & $+0.011$ & $-0.003\ [-0.11,+0.08]$ \\
+NASA-GEOSS2S May $\rightarrow$ JJA (L1)   & USGS HCDN-6 (Det) & 42 (5.1) & $\mathbf{+0.312\ [+0.06,+0.58]}$ & $0.55$ & $\mathbf{+0.285^*}$ & $+0.082\ [-0.05,+0.19]$ \\
+Coupled-3 Feb $\rightarrow$ MAM (L1)      & USGS HCDN-6 (Det) & 42 (24.9) & $\mathbf{+0.401\ [+0.09,+0.61]}$ & $0.71$ & $+0.074$ & $+0.083\ [-0.07,+0.21]$ \\
+\bottomrule
+\multicolumn{7}{@{}l}{\scriptsize $^*$95\% block-bootstrap CI strictly positive. Coupled-3 = COLA-CCSM4, COLA-CESM1, and NASA-GEOSS2S (Coupled-2 omits NASA-GEOSS2S at 9~months).}
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:dynamical} and Fig.~\ref{fig:nmme}b summarize regional atmospheric and coupled-runoff skill. In spring, where statistical teleconnections failed (Table~\ref{tab:main_cv}), the February-initialized five-model core delivers significant Daymet rainfall skill ($r = +0.538$, Fair RPSS $= +0.152$, EMOS $= +0.213$). Winter rainfall also shows positive Fair skill from November ($+0.101$) and August ($+0.077$) starts. Unbiased $\mathrm{RPC} = 2.14$--$2.55$ across winter and spring rainfall matches the \citet{scaife2018snr} signal-to-noise paradox, explaining why large multi-model pools ($M \approx 70$--$95$) outperform smaller single-model ensembles. For 2-m temperature, NMME achieves significant Fair skill across transitional seasons and summer under frozen climatology, yet the seven-model grand mean loses nearly all summer skill once warming is removed (EMOS $+0.019$). GFDL-SPEAR (1991--2024) stands out by preserving significant detrended interannual summer temperature skill ($r = +0.380$, EMOS $= +0.170$, Fair $= +0.247$).
+
+Direct coupled runoff from the three-model hydrological subset outperforms rainfall-to-streamflow regression across winter leads. At the November start, coupled runoff follows the east--west physiographic gradient, peaking in eastern Appalachian tributaries (East EMOS $= +0.358$, Fair $= +0.329$). It also retains significant Fair skill on HCDN-6 from both November ($+0.169$) and 6-month August ($+0.190$) starts (Table~\ref{tab:dynamical}). By contrast, rainfall-to-streamflow calibration stays near zero ($+0.001$), and 9-month May coupled runoff loses skill ($-0.043$). Pooled summer coupled runoff shows no skill on HCDN-6, although NASA-GEOSS2S individually yields positive Fair skill. Because 0/20 primary multi-model EMOS cells pass strict FDR $q < 0.05$, regional dynamical skill should be interpreted alongside Fair scores and physical diagnostics.
+
+Individual-model diagnostics at October~1 (Fig.~\ref{fig:nmme}c) explain why standalone CFSv2 failed in winter. CFSv2 exhibits a wrong-sign internal ENSO--rainfall correlation ($r = -0.494$) that reverses after 2011. In contrast, COLA-CESM1 ($+0.567$), COLA-CCSM4 ($+0.487$), and CanSIPS ($+0.243$) align with observed ERA5 ($+0.362$). Partial-correlation analysis (Fig.~\ref{fig:nmme}d) shows that November COLA runoff combines strong initial soil-water memory ($r = +0.61$--$+0.73$) with coupled ENSO forcing (partial $r = +0.41$--$+0.46$). By the 9-month May start, initial soil memory fades ($r \le 0.13$) while internal ENSO--runoff coupling climbs to $+0.73$--$+0.86$. That long-lead signal fails to verify on USGS gauges because most NMME models miss the independent Gulf of Mexico SST moisture pathway ($r = +0.407$ in ERA5 vs.\ near zero in COLA and CFSv2). Only GFDL-SPEAR ($+0.563$) and GFDL-FLOR ($+0.444$) represent that Gulf pathway strongly.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures_v6/fig4_nmme_multimodel_assessment.png}
+\caption{Seven-model operational NOAA NMME assessment (1982--2024). (a) Ni\~{n}o-3.4 correlation vs.\ ERA5 across November and May Leads 1--3 (plus October and August winter milestones as orange diamonds), showing individual-model spread behind the seven-model mean ($r = 0.80$ at 9~months across the spring barrier). (b) Direct NMME atmospheric and coupled-runoff RPSS comparing Ferro Fair RPSS against size-aware EMOS ($b \ge 0$). (c) October-1 ENSO-to-regional rainfall diagnosis showing CFSv2 as a wrong-sign outlier ($-0.49$) while COLA and CanSIPS match ERA5 ($+0.36$). (d) Physical mechanism attribution separating dual soil-memory plus ENSO forcing at November Lead~1 from pure internal ENSO forcing at May Lead~3 and the Gulf of Mexico SST coupling gap.}
+\label{fig:nmme}
+\end{figure}
+
+\subsection{Three-Way Winter Drift Attribution and Adaptive Climate Normals}
+\label{sec:res_nonstat}
+
+Comparing 1983--2007 against 2009--2023 across ERA5, NOAA CPC, and USGS discharge resolves the winter drift divergence (Fig.~\ref{fig:nonstat}a--b). Regional winter precipitation rose $11\%$--$13\%$ across ERA5 and Daymet, alongside $+0.24$ to $+0.49\,^\circ\mathrm{C}\,\mathrm{decade}^{-1}$ warming in ERA5. Observed USGS winter discharge and gauge-forced CPC hydrology rose in close agreement. USGS specific runoff increased $+21.2\%$ on HCDN-6 ($+22.8\%$ on All-8; $+27.7\%$ on East), matching the $+20.7\%$ rise in CPC runoff and wetter autumn CPC soils. Only ERA5's HTESSEL land scheme dried: autumn root-zone soil water fell $-4.3\%$, lowering winter total runoff by $-5.0\%$ and subsurface drainage by $-10.2\%$.
+
+In prospective 2009--2023 winter testing ($n = 15$; Fig.~\ref{fig:nonstat}b), opposite-sign drift drives frozen ONI plus ERA5 soil negative across HCDN-6, All-8, and Clinch ($-0.03$ to $-0.15$). Three public operational alternatives stay consistently skillful. Frozen ONI plus NOAA CPC soil reaches $+0.266$ on HCDN-6 and $+0.262$ on All-8. Rolling-25-year zero-reanalysis ONI+$Q$ reaches $+0.368$ on HCDN-6 ($+0.375$ combined with CPC soil), while rolling-25-year November coupled NMME runoff reaches $+0.260$ on HCDN-6 and $+0.298$ on All-8.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures_v6/fig5_nonstationarity_three_regimes.png}
+\caption{Three-way hydrological drift attribution, prospective winter outlooks, temperature lag-bias audit, and adaptive normal holdout skill. (a) Standardized winter runoff trajectories (1983--2024 vs.\ 1983--2007 $\sigma$) showing only ERA5 HTESSEL dried ($-10.2\%$) while NOAA CPC runoff ($+20.7\%$) and eight-gauge USGS flow ($+22.8\%$) wetted in agreement. (b) Prospective 2009--2023 winter outlooks ($n=15$): frozen ERA5 soil fails while frozen CPC soil, rolling-25-year ONI+$Q$, and coupled NMME runoff hold positive skill. (c) 60-season-year ERA5 $T_{2m}$ lag-bias audit across Frozen, Rolling $W=10$--$30$~yr, and Causal Expanding Linear normals. (d) 2009--2023 ordinal holdout RPSS across all six normal regimes for Lead-1 winter ONI precipitation and Lead-0 winter NAO temperature in ERA5 and Daymet.}
+\label{fig:nonstat}
+\end{figure}
+
+For non-stationary atmospheric normals over 2009--2023, Table~\ref{tab:nonstat} and Fig.~\ref{fig:nonstat}c--d illustrate the trade-off between warming lag bias and quantile sampling noise~\citep{livezey2007normals,wilks2013normals,risbey2021skill}. Under frozen 1983--2007 normals, ordinal proportional-odds models remain well behaved on contemporaneous winter NAO temperature ($\mathrm{RPSS} = +0.155$ ERA5; $+0.062$ Daymet). This avoids the small-sample slope inversions of unordered multinomial models (Supplementary Text~S4 and Fig.~S1), yet frozen thresholds classify $65\%$ of recent ERA5 season-years as hot. An unweighted 25-year rolling window still lags warming by roughly 13~years. It labels $51.7\%$ of ERA5 seasons and $45.0\%$ of Daymet seasons as hot while reducing causal winter precipitation skill in ERA5 from $+0.054$ to $+0.007$. Shortening rolling windows to 10~years reduces lag bias but adds threshold noise, dropping Daymet winter precipitation skill to $-0.060$ (Fig.~\ref{fig:nonstat}d; Supplementary Table~S4). Annually updated causal expanding linear-trend normals avoid both pitfalls. They restore near-balanced $[21,17,22]$ temperature counts across all four seasons in both datasets, lift winter temperature hit rate to $0.800$ (ERA5) and $0.733$ (Daymet), and deliver the highest winter precipitation holdout skill ($+0.117$ ERA5; $+0.124$ Daymet).
+
+\begin{table}[!t]
+\centering
+\caption{Adaptive climate-normal benchmark using purged ordinal proportional-odds models on the 2009--2023 prospective holdout ($n=15$) for contemporaneous (Lead-0) winter NAO temperature and causal (Lead-1) winter ONI precipitation. Full $2 \times 2$ factorial ablations and $W=10$--$30$~yr sweeps appear in Supplementary Table~S4 and Fig.~S1.}
+\label{tab:nonstat}
+\setlength{\tabcolsep}{4.0pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Case / Dataset} & \textbf{Normal Regime} & \textbf{Hit} & \textbf{Heidke} & \textbf{BSS} & \textbf{RPSS} & \textbf{All-Season $T_{2m}$ Counts (60 yr)} \\
+\midrule
+Lead-0 DJF NAO$\rightarrow T_{2m}$ (ERA5)   & Frozen 1983--2007    & $0.467$ & $+0.118$ & $+0.114$ & $+0.155$ & $[9, 12, 39]$ ($65\%$ hot) \\
+Lead-0 DJF NAO$\rightarrow T_{2m}$ (ERA5)   & Rolling 25-yr causal & $0.467$ & $+0.184$ & $+0.120$ & $+0.175$ & $[10, 19, 31]$ ($52\%$ hot) \\
+Lead-0 DJF NAO$\rightarrow T_{2m}$ (ERA5)   & Causal Exp.\ Linear  & $0.800$ & $+0.625$ & $+0.099$ & $+0.099$ & $[21, 17, 22]$ (balanced) \\
+\midrule
+Lead-0 DJF NAO$\rightarrow T_{2m}$ (Daymet) & Frozen 1983--2007    & $0.400$ & $+0.111$ & $+0.035$ & $+0.062$ & $[11, 20, 29]$ ($48\%$ hot) \\
+Lead-0 DJF NAO$\rightarrow T_{2m}$ (Daymet) & Rolling 25-yr causal & $0.600$ & $+0.400$ & $+0.070$ & $+0.115$ & $[10, 23, 27]$ ($45\%$ hot) \\
+Lead-0 DJF NAO$\rightarrow T_{2m}$ (Daymet) & Causal Exp.\ Linear  & $0.733$ & $+0.524$ & $+0.126$ & $+0.122$ & $[21, 17, 22]$ (balanced) \\
+\midrule
+Lead-1 DJF ONI$\rightarrow P$ (ERA5)        & Frozen 1983--2007    & $0.467$ & $+0.231$ & $+0.039$ & $+0.054$ & --- \\
+Lead-1 DJF ONI$\rightarrow P$ (ERA5)        & Rolling 25-yr causal & $0.400$ & $+0.151$ & $-0.000$ & $+0.007$ & --- \\
+Lead-1 DJF ONI$\rightarrow P$ (ERA5)        & Causal Exp.\ Linear  & $0.533$ & $+0.327$ & $+0.077$ & $\mathbf{+0.117}$ & --- \\
+\midrule
+Lead-1 DJF ONI$\rightarrow P$ (Daymet)      & Frozen 1983--2007    & $0.467$ & $+0.273$ & $+0.050$ & $+0.056$ & --- \\
+Lead-1 DJF ONI$\rightarrow P$ (Daymet)      & Rolling 25-yr causal & $0.467$ & $+0.231$ & $+0.037$ & $+0.048$ & --- \\
+Lead-1 DJF ONI$\rightarrow P$ (Daymet)      & Causal Exp.\ Linear  & $0.467$ & $+0.231$ & $+0.079$ & $\mathbf{+0.124}$ & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%% ============================================================================
+\section{Implications for Water--Energy Climate Services}
+\label{sec:discussion}
+
+\subsection{Operational Decision Guide}
+\label{sec:disc_ops}
+
+Synthesizing multi-model drift auditing, seven-model NMME screening, FDR reporting, and dry-versus-wet REV yields a clear operational guide for Tennessee Valley water--energy planning (Table~\ref{tab:decision_guide}). For winter hydropower budgeting and spring refill hedging, three public options avoid ERA5's drying bias. August- and November-initialized coupled NMME runoff provides an early 3--6~month watch. On December~1, ONI paired with gauge-forced NOAA CPC soil moisture or local autumn USGS streamflow delivers the strongest prospective skill. Because wet-tercile skill and low-$C/L$ flood-zone REV intervals span zero across all models, seasonal tercile outlooks should not trigger preemptive winter flood-pool drawdowns~\citep{anghileri2016,turner2017}. For spring refill rainfall, the February-initialized five-model NMME core improves clearly on climatology. For summer cooling-water advisories, practitioners should avoid ERA5-only soil metrics and rely on gauge-forced NOAA CPC spring soil moisture and local tributary persistence. These hydrology inputs pair naturally with May-initialized GFDL-SPEAR summer temperature forecasts and causal linear-trend normals.
+
+\begin{table}[!t]
+\centering
+\caption{Operational decision guide mapping verified seasonal-to-annual predictability onto Tennessee Valley water--energy planning decisions.}
+\label{tab:decision_guide}
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Target Season / Decision} & \textbf{Variable} & \textbf{Best Verified Public Source} & \textbf{Evidence Tier} & \textbf{Operational Guidance \& Verified Skill} \\
+\midrule
+DJF Dry-inflow \& hydro budget & Streamflow ($Q$) & Dec-1 ONI+CPC soil + ONI+$Q$ & \textbf{Actionable} (drift-resistant) & Prosp.\ $+0.27$--$+0.38^*$; dry $\mathrm{iREV}=0.20$; avoid raw ERA5 \\
+DJF Early 3--6~mo coupled watch & Coupled runoff & Aug/Nov Coupled-3 NMME (EMOS) & \textbf{Actionable} (East) / Conditional & Nov-L1 East $+0.36^*$, Aug-L2 Fair $+0.19^*$; 9-mo May null \\
+DJF Flood-pool drawdown       & Wet-tail $Q$ ($c=2$) & Seasonal terciles insufficient & \textbf{Not supported} ($\mathrm{BSS}_{\mathrm{hi}}$ spans 0) & No sig.\ flood-zone wet REV; retain guide-curve margins \\
+MAM Spring refill rainfall    & Precipitation ($P$) & Feb-L1 5-Model NMME (EMOS) & \textbf{Actionable} (beats stats) & $\mathrm{EMOS}=+0.21^*$, $r=+0.54$, $\mathrm{RPC}=2.44$; beats null ONI \\
+JJA Cooling-water low-flow    & Streamflow ($Q$) & Spring NOAA CPC soil + local $Q$ & \textbf{Conditional} (regional/East) & All-8 $+0.25^*$, French Broad $+0.33^*$ (Mar--Apr $+0.34^*$); avoid ERA5 \\
+JJA Summer thermal stress     & $T_{2m}$ / Compound & GFDL-SPEAR $T_{2m}$ + linear normal & \textbf{Conditional} ($T_{2m}$); No compound & SPEAR det.\ $+0.17^*$ (Fair $+0.25^*$); compound BSS $+0.10$ (NS) \\
+DJF/SON Transitional $T_{2m}$ & Temperature & 5-/7-Model NMME + linear normal & Conditional (trend-dominated) & Fair $+0.14^*$--$+0.23^*$; remove lag bias with linear normal \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Operationalizing Adaptive Normals and Hybrid ESP--NMME Pipelines}
+\label{sec:disc_nonstat}
+
+Our non-stationarity audit refines WMO dual-normal recommendations~\citep{arguez2011normals,wmo2017normals} and NOAA CPC Optimal Climate Normals~\citep{huang1996ocn,olenic2008cpc} for water--energy utilities. Unweighted 25-to-30-year rolling windows lag ongoing warming by 13--15~years while adding threshold noise to precipitation~\citep{livezey2007normals,wilks2013normals,risbey2021skill}. Utilities can manage both effects cleanly by pairing ordinal probability models with annually updated causal linear-trend normals for trending temperature, running multi-source drift checks on hydrological inputs, and retaining a fixed historical baseline for dam-safety and thermal permits.
+
+Our multi-model diagnostics also point to three practical steps for hybrid ESP--NMME hydrology~\citep{day1985esp,wood2008attribution,shukla2011hydro}. First, direct coupled land runoff consistently outperforms rainfall-to-streamflow regression because it retains autumn soil memory alongside winter ENSO forcing. Expanding monthly coupled runoff archiving to GFDL-SPEAR and CanSIPS would meaningfully strengthen the operational ensemble. Second, screening wrong-sign regional outliers such as October CFSv2 and pooling large ensembles ($M \approx 70$--$95$) with size-aware calibration mitigates the $\mathrm{RPC} > 2$ rainfall signal-to-noise paradox~\citep{scaife2018snr}. Third, better representation of Gulf of Mexico SST moisture coupling is needed (captured by GFDL-SPEAR and GFDL-FLOR, but missed by COLA and CFSv2). Pairing NMME's 9-month Ni\~{n}o-3.4 skill with gauge-forced CPC soil and USGS discharge also offers a practical path toward hybrid seasonal outlooks alongside international benchmarks such as ECMWF~SEAS5~\citep{johnson2019seas5}.
+
+%% ============================================================================
+\section{Limitations and Conclusions}
+\label{sec:conclusions}
+
+Three limitations frame priorities for future work. First, only three of the seven long-record NMME systems currently archive monthly coupled runoff over 1982--2024, and coupled winter skill disappears by 9~months. Extending this verification protocol to ECMWF~SEAS5~\citep{johnson2019seas5} and expanded coupled-runoff archives is a direct next step. Second, unregulated tributary terciles stop upstream of mainstem reservoir routing and plant-level river-thermal intake modeling needed for generation and derating forecasts. Third, 42-year seasonal records limit statistical power under strict family-wise FDR control (0/32 atmospheric and 0/20 primary multi-model EMOS cells pass $q < 0.05$). Pairing FDR reporting with Fair scoring, physical attribution, and multi-source replication therefore remains necessary.
+
+Overall, this public-archive evaluation across the Tennessee Valley (1983--2024) defines where seasonal-to-annual probabilistic outlooks add value for regional water--energy planning. Causal single-index atmospheric teleconnections remain too weak to justify standalone rainfall or temperature hedging. Comparing ERA5 against gauge-forced NOAA CPC hydrology and eight USGS gauges shows that only ERA5's HTESSEL land scheme dried over four decades while observed winter flows rose. This divergence explains live ERA5-soil failure and identifies CPC soil and local-gauge ONI+$Q$ as drift-resistant baselines for dry-winter inflow hedging (not flood drawdowns) and boundary-free summer low-flow guidance. Across the seven-model NMME, screening and size-aware calibration provide verifiable spring rainfall skill, detrended GFDL-SPEAR summer temperature skill, and 3--6~month coupled winter runoff skill driven by soil memory and ENSO forcing. Finally, pairing ordinal probability models with causal expanding linear-trend normals removes the 13-year warming lag bias of 25-year rolling windows while improving holdout precipitation skill.
+
+%% ============================================================================
+\section*{CRediT authorship contribution statement}
+\textbf{Dali Wang:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Visualization, Writing -- original draft, Funding acquisition.
+\textbf{Daniel M. Ricciuto:} Conceptualization, Methodology, Writing -- review \& editing.
+\textbf{Xiaoying Shi:} Data curation, Formal analysis, Resources, Writing -- review \& editing.
+\textbf{Deeksha Rastogi:} Data curation, Formal analysis, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+All scientific conception, experimental design, data processing, statistical modeling, verification, and interpretation were performed and verified by the authors. During the preparation of this manuscript, the authors used Google Antigravity (Gemini) solely to assist with code debugging, adversarial pre-submission auditing, copy-editing, language clarity, and LaTeX formatting. After using this tool, the authors thoroughly reviewed, edited, and verified all text, equations, figures, tables, and references, and take full responsibility for the content of the publication.
+
+\section*{Data and code availability}
+All datasets analyzed in this study are publicly available: ERA5 reanalysis from the Copernicus Climate Data Store, Daymet~V4 from the ORNL DAAC, gauge-forced soil moisture and Climate Division water-balance records from the NOAA Climate Prediction Center, unregulated and minimally regulated streamflow records from the U.S.\ Geological Survey National Water Information System (sites 03528000, 03455000, 03497300, 03531500, 03540500, 03571000, 03574500, and 03604000), climate teleconnection indices from NOAA CPC and PSL, and the seven-model operational NOAA NMME archive from the IRI Data Library / NOAA CPC. The companion foundational Water4Energy Tier-1 Tennessee Valley observation collection is archived at the ORNL Constellation repository (\url{https://doi.org/10.13139/ORNLNCCS/3398576}). The complete standalone reproducibility archive for this study, containing all staged monthly observational tables, exact HUC-06 ERA5 extracts, NOAA CPC and seven-model NMME extracts, Python verification engines, and figure-generation scripts, is publicly archived on Zenodo (\url{https://doi.org/10.5281/zenodo.25589822}).
+
+\section*{Acknowledgments}
+This research was supported by the U.S. Department of Energy Genesis Mission / Water4Energy project under award DE-SCL0000253 (DE-FOA-0003612) and used resources of the Oak Ridge Leadership Computing Facility (OLCF), a DOE Office of Science User Facility. We acknowledge the NOAA Climate Prediction Center, the North American Multi-Model Ensemble (NMME) project and IRI Data Library, the Copernicus Climate Change Service (ERA5), the ORNL DAAC (Daymet~V4), and the U.S.\ Geological Survey (NWIS) for maintaining open operational archives. This manuscript has been authored by UT-Battelle, LLC, under contract DE-AC05-00OR22725 with the U.S. Department of Energy (DOE). The U.S. government retains and the publisher, by accepting the article for publication, acknowledges that the U.S. government retains a nonexclusive, paid-up, irrevocable, worldwide license to publish or reproduce the published form of this manuscript, or allow others to do so, for U.S. government purposes. DOE will provide public access to these results of federally sponsored research in accordance with the DOE Public Access Plan (\url{https://www.energy.gov/doe-public-access-plan}).
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references_v6}
+
+\end{document}

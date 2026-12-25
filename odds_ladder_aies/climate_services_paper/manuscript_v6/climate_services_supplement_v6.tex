@@ -1,0 +1,244 @@
+%% Supplementary Material for Elsevier Climate Services Manuscript (v6)
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{natbib}
+\emergencystretch=3em
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{Text S\arabic{section}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Supplementary Material}\\[0.5em]
+{\large Seasonal-to-Annual Probabilistic Outlooks for Regional Water--Energy Planning: Multi-Model Dynamical Benchmarks, Land-Memory Hydrology, and Non-Stationarity in the Tennessee Valley}\\[0.8em]
+{\normalsize Dali Wang$^{1,*}$, Daniel M.\ Ricciuto$^1$, Xiaoying Shi$^1$, and Deeksha Rastogi$^2$}\\[0.4em]
+{\small $^1$Environmental Sciences Division, Oak Ridge National Laboratory, P.O.\ Box 2008, Oak Ridge, TN 37831, USA\\
+$^2$Computational Sciences and Engineering Division, Oak Ridge National Laboratory, P.O.\ Box 2008, Oak Ridge, TN 37831, USA\\
+$^*$Corresponding author: \texttt{wangd@ornl.gov}}
+\end{center}
+
+\vspace{0.4em}
+\hrule
+\vspace{0.8em}
+
+\noindent\textbf{Contents:}
+\begin{itemize}
+\item \textbf{Text S1 \& Table S1:} ERA5 calendar-month extraction quality control, domain-mask sensitivity, and trailing 30-year causal Ni\~{n}o-3.4 verification.
+\item \textbf{Text S2 \& Table S2:} Complete 8-gauge USGS and multi-model four-regime hydrological sensitivity matrix, plus bootstrap block-length ($L$) and cross-validation fold-count ($K$) audits.
+\item \textbf{Text S3 \& Table S3:} Companion Weigel debiased $\mathrm{RPSS}_D$ versus Ferro Fair RPSS parity and homoscedastic versus ensemble-size-aware ($M_i$) EMOS comparison across the seven-model NOAA NMME archive.
+\item \textbf{Text S4, Table S4 \& Figure S1:} Purged $2 \times 2$ factorial ablation (unordered multinomial vs.\ ordinal proportional-odds vs.\ EMOS) and complete adaptive-normal window sweep ($W \in \{10, 15, 20, 25, 30\}$~yr).
+\item \textbf{Text S5 \& Table S5:} Illustrative three-category asymmetric reservoir loss-matrix test and compound summer thermal-compliance verification.
+\end{itemize}
+
+\vspace{0.4em}
+\hrule
+
+%% ============================================================================
+\section{ERA5 Calendar-Month Extraction QC, Spatial Masking, and Causal ONI Audit}
+\label{sec:s1}
+
+To avoid temporal aliasing from sub-monthly snapshot sampling, the $1^\circ$ ERA5 hydrological archive used in the main manuscript (1980--2025, 552~months) was aggregated directly from daily files over the Tennessee Valley regional box ($34.0^\circ$--$37.8^\circ$N, $90.5^\circ$--$81.0^\circ$W), the exact HUC-06 watershed polygon, and the $84.5^\circ$W Eastern and Central--Western sub-basins. Accumulated fluxes (precipitation, surface runoff, and subsurface runoff) apply the ECMWF UTC day-shift ($D-1$ attribution), raising monthly precipitation correlation against official monthly ERA5 from $r = 0.965$ to $r = 0.989$. Averaging 24-hour daily 2-m temperatures removes the $+1.84\,^\circ\mathrm{C}$ warm bias of 00:00~UTC snapshots ($r = 0.99991$ against official monthly ERA5), and 2022/2023 archive stitching is continuous across all soil-water layers.
+
+Table~\ref{tab:s1} confirms three technical sensitivity checks. First, seasonal-scale winter total runoff and summer subsurface runoff aggregated from weekly midpoint snapshots versus exact calendar-month daily totals correlate above $r = 0.998$ with zero tercile changes over 1983--2024. Second, restricting ERA5 from the $4.29\times$ regional bounding box to the exact HUC-06 watershed polygon shifts individual-year terciles ($14.3\%$ in winter and $21.4\%$ in summer), while preserving high interannual correlation with unimpaired USGS HCDN-6 discharge ($r = 0.839$--$0.842$ in winter) and sharpening the east--west headwater skill contrast ($+0.269$ on East gauges vs.\ $-0.032$ on Central--West gauges). Third, replacing the centered NOAA CPC Oceanic Ni\~{n}o Index (ONI) with a strictly causal trailing 30-year Ni\~{n}o-3.4 anomaly computed over $[t-30, t-1]$ yields $r = 0.996$ and nearly identical Lead-1 winter precipitation skill ($+0.081$ vs.\ $+0.103$ on Daymet; $+0.033$ vs.\ $+0.045$ on ERA5), confirming that base-period centering introduces no look-ahead bias.
+
+\begin{table}[!ht]
+\centering
+\caption{Summary of ERA5 temporal/spatial extraction audits and strictly causal trailing 30-year Ni\~{n}o-3.4 index sensitivity (1983--2024, $N=42$, 5-fold 1-year-purged ordinal cross-validation, symmetric $(X,y)$ detrending).}
+\label{tab:s1}
+\setlength{\tabcolsep}{4.5pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{Diagnostic Check} & \textbf{Comparison / Target} & \textbf{Correlation ($r$) / Parity} & \textbf{Ordinal RPSS [95\% CI]} \\
+\midrule
+Weekly vs.\ exact calendar-month ERA5 & Box DJF total runoff / JJA subsurface runoff & $r = 0.998$ / $0.999$ ($0.0\%$ flips) & $+0.358^*$ vs.\ $+0.314^*$ (DJF) \\
+Box vs.\ exact HUC-06 polygon ERA5    & DJF total runoff / JJA subsurface runoff & $r = 0.964$ ($14.3\%$) / $0.922$ ($21.4\%$) & $+0.333^*$ (DJF) / $+0.382^*$ (JJA) \\
+Interannual match to USGS HCDN-6      & Exact Box / Exact HUC-06 / CPC Div.\ Runoff (DJF) & $r = 0.842$ / $0.839$ / $0.920$ & --- \\
+Exact HUC-06 sub-basin soil transfer  & East soil $\rightarrow$ East USGS / CW soil $\rightarrow$ CW USGS (DJF) & --- & $\mathbf{+0.269\ [+0.09,+0.45]^*}$ / $-0.032$ \\
+Centered ONI vs.\ trailing-30yr N34   & Lead-1 DJF Daymet $P$ ($r_{\mathrm{idx}} = 0.996$) & CPC ONI vs.\ Causal-30 N34 & $+0.103$ vs.\ $+0.081\ [-0.04,+0.16]$ \\
+Centered ONI vs.\ trailing-30yr N34   & Lead-1 DJF ERA5 $P$ ($r_{\mathrm{idx}} = 0.996$)   & CPC ONI vs.\ Causal-30 N34 & $+0.045$ vs.\ $+0.033\ [-0.12,+0.13]$ \\
+Centered ONI vs.\ trailing-30yr N34   & Lead-1 DJF USGS HCDN-6 $Q$ ($r_{\mathrm{idx}} = 0.996$) & CPC ONI vs.\ Causal-30 N34 & $+0.002$ vs.\ $-0.001\ [-0.09,+0.07]$ \\
+\bottomrule
+\multicolumn{4}{@{}l}{\scriptsize $^*$95\% gap-respecting block-bootstrap confidence interval strictly above zero ($5{,}000$ draws, $L=2$~yr).}
+\end{tabular}%
+}
+\end{table}
+
+%% ============================================================================
+\section{Complete 8-Gauge Hydrological Sensitivity, Block-Length, and Fold Audits}
+\label{sec:s2}
+
+Main-text Table~3 focuses on the primary hydrological targets: exact ERA5 (box and HUC-06), NOAA CPC Climate Division runoff, the strict six-gauge unimpaired core (HCDN-6), the full eight-gauge area-weighted composite (All-8), the East versus Central--West physiographic split, and the two largest eastern headwater tributaries (Clinch and French Broad). Table~\ref{tab:s2} documents all remaining individual USGS gauges, the alternative three-gauge composites (area-weighted and equal-weighted over Clinch, French Broad, and Little River), NOAA CPC Climate Division soil moisture as a second gauge-forced predictor, and combined ONI+$Q$+CPC winter models.
+
+To verify that statistical inference is insensitive to resampling and cross-validation choices, we also swept the gap-respecting moving-block bootstrap block length $L \in \{1, 2, 3, 4, 5\}$~years and contiguous blocked cross-validation fold count $K \in \{4, 5, 6, 7\}$ on winter HCDN-6 discharge. For ONI plus soil moisture, 95\% bootstrap confidence intervals remain strictly positive across every block length ($L=1$: $[+0.038, +0.337]$; $L=2$: $[+0.048, +0.331]$; $L=3$: $[+0.055, +0.330]$; $L=4$: $[+0.029, +0.340]$; $L=5$: $[+0.044, +0.353]$) and every fold count ($K=4$: $+0.243^*$; $K=5$: $+0.189^*$; $K=6$: $+0.203^*$; $K=7$: $+0.204^*$). Zero-reanalysis ONI+$Q$ stays positive across all folds ($+0.216^*$ at $K=4$, $+0.135$ at $K=5$, $+0.089$ at $K=6$, $+0.068$ at $K=7$) with confidence intervals narrowing smoothly across $L=1$--$5$.
+
+\begin{table}[!ht]
+\centering
+\caption{Complete 8-gauge USGS and alternative composite verification across all four cross-validation regimes (1983--2024; 5-fold 1-year-purged ordinal CV, 5,000-draw gap-respecting block bootstrap, $L=2$~yr). Winter (DJF) uses ONI plus the named predictor; summer (JJA) uses single-predictor spring storage (plus boundary-free Mar--Apr CPC soil). Boldface with asterisk denotes 95\% CIs strictly above zero.}
+\label{tab:s2}
+\setlength{\tabcolsep}{3.4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Gauge / Alternative Composite} & $N$ & \textbf{Det.\ ERA5} & \textbf{Det.\ CPC} & \textbf{Det.\ Lag $Q$} & \textbf{Frz CV (E/C/Q)} & \textbf{Exp.\ CV (E/C/Q)} & \textbf{Prosp.\ 09--23 Frz (E/C)} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Winter (DJF) Individual Gauges and Alternative Three-Gauge Composites}} \\
+3-Gauge Area-Weighted (Clinch, F.B., Little) & 42 & $+0.201$ & $\mathbf{+0.233^*}$ & $+0.111$ & $+0.18 / \mathbf{+0.29^*} / +0.12$ & $+0.26 / \mathbf{+0.34^*} / \mathbf{+0.19^*}$ & $+0.134$ / $\mathbf{+0.304^*}$ \\
+3-Gauge Equal-Weighted                       & 40 & $\mathbf{+0.289^*}$ & $\mathbf{+0.290^*}$ & $+0.148$ & $+0.19 / \mathbf{+0.25^*} / \mathbf{+0.18^*}$ & $\mathbf{+0.27^*} / \mathbf{+0.31^*} / \mathbf{+0.22^*}$ & $+0.147$ / $+0.242$ \\
+Powell River near Jonesville, VA (03531500)  & 42 & $+0.086$ & $\mathbf{+0.171^*}$ & $+0.016$ & $+0.03 / +0.15 / +0.01$ & $+0.02 / \mathbf{+0.13^*} / +0.02$ & $-0.438$ / $+0.070$ \\
+Emory River at Oakdale, TN (03540500)        & 42 & $+0.131$ & $+0.089$ & $+0.022$ & $+0.01 / +0.03 / -0.04$ & $+0.11 / \mathbf{+0.19^*} / +0.12$ & $-0.033$ / $+0.203$ \\
+Little River above Townsend, TN (03497300)   & 41 & $+0.083$ & $+0.092$ & $+0.042$ & $-0.03 / +0.07 / +0.04$ & $-0.02 / +0.07 / -0.04$ & $-0.022$ / $+0.129$ \\
+Sequatchie River near Whitwell, TN (03571000)& 34 & $+0.086$ & $+0.062$ & $+0.090$ & $-0.03 / -0.03 / -0.18$ & $+0.15 / +0.16 / +0.09$ & $+0.063$ / $+0.050$ \\
+Paint Rock River near Woodville, AL (03574500)& 42 & $+0.068$ & $+0.049$ & $+0.136$ & $+0.03 / -0.00 / +0.07$ & $+0.05 / \mathbf{+0.05^*} / \mathbf{+0.14^*}$ & $+0.028$ / $+0.029$ \\
+Buffalo River near Flat Woods, TN (03604000) & 42 & $+0.083$ & $+0.086$ & $-0.019$ & $+0.08 / +0.07 / -0.03$ & $\mathbf{+0.13^*} / +0.07 / +0.03$ & $+0.093$ / $+0.054$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Summer (JJA) Individual Gauges, Alternative Composites, CPC Division Soil, and Boundary-Free Mar--Apr Check}} \\
+\textbf{Target (JJA)} & $N$ & \textbf{ERA5 Soil} & \textbf{CPC GMSM} & \textbf{CPC Div.\ Soil} & \textbf{Lagged $Q$} & \textbf{Mar--Apr CPC (bf)} & \textbf{Exp.\ CV (CPC/Q)} \\
+\midrule
+3-Gauge Area-Weighted (JJA)                  & 42 & $+0.048$ & $\mathbf{+0.305^*}$ & $\mathbf{+0.320^*}$ & $\mathbf{+0.222^*}$ & $\mathbf{+0.308^*}$ & $+0.200$ / $+0.143$ \\
+3-Gauge Equal-Weighted (JJA)                 & 40 & $+0.035$ & $\mathbf{+0.262^*}$ & $\mathbf{+0.287^*}$ & $+0.187$ & --- & $\mathbf{+0.300^*}$ / $+0.147$ \\
+All-8 Area-Weighted (JJA)                    & 42 & $+0.023$ & $\mathbf{+0.248^*}$ & $\mathbf{+0.289^*}$ & $+0.146$ & $+0.226$ & $+0.121$ / $+0.159$ \\
+East Sub-Basin Area-Weighted (JJA)           & 42 & $+0.003$ & $\mathbf{+0.212^*}$ & $\mathbf{+0.228^*}$ & $+0.160$ & $+0.207$ & $+0.194$ / $+0.089$ \\
+Central--West Area-Weighted (JJA)            & 42 & $+0.018$ & $+0.111$ & $+0.141$ & $+0.079$ & $+0.095$ & $+0.138$ / $\mathbf{+0.133^*}$ \\
+Clinch River (03528000, JJA)                 & 42 & $+0.024$ & $+0.044$ & $+0.096$ & $-0.026$ & $-0.003$ & $+0.081$ / $+0.100$ \\
+Little River (03497300, JJA)                 & 42 & $+0.035$ & $+0.138$ & $\mathbf{+0.177^*}$ & $\mathbf{+0.158^*}$ & $+0.124$ & $-0.012$ / $-0.002$ \\
+Powell River (03531500, JJA)                 & 42 & $+0.006$ & $+0.123$ & $+0.149$ & $+0.053$ & --- & $+0.096$ / $+0.082$ \\
+Emory River (03540500, JJA)                  & 42 & $+0.042$ & $+0.086$ & $+0.104$ & $+0.056$ & --- & $+0.147$ / $+0.147$ \\
+Sequatchie River (03571000, JJA)             & 34 & $\mathbf{+0.109^*}$ & $+0.097$ & $+0.166$ & $\mathbf{+0.173^*}$ & $+0.021$ & $-0.008$ / $+0.086$ \\
+Paint Rock / Buffalo Rivers (JJA)            & 42 & $-0.00 / +0.01$ & $+0.02 / +0.09$ & $-0.01 / +0.14$ & $-0.01 / +0.04$ & --- & $+0.02 / +0.13$ \\
+\bottomrule
+\multicolumn{8}{@{}l}{\scriptsize Note: Combined DJF ONI+$Q$+CPC GMSM achieves $+0.197^*$ (detrended CV), $+0.283^*$ (expanding CV), and $+0.375^*$ (prospective 2009--2023 Roll-25) on HCDN-6.}
+\end{tabular}%
+}
+\end{table}
+
+%% ============================================================================
+\section{Weigel vs.\ Ferro Fair RPSS Parity and Homoscedastic vs.\ Size-Aware EMOS}
+\label{sec:s3}
+
+In the main manuscript (Table~4), empirical NMME skill is reported using \citet{ferro2014fair} Fair RPSS and calibrated skill using ensemble-size- and spread-aware ($M_i, S_i^2$) Normal-Quantile EMOS. Table~\ref{tab:s3} shows that \citet{weigel2007rpss} debiased $\mathrm{RPSS}_D$ ($D_i = 4 / (9 M_i)$) and Ferro Fair RPSS agree within $|\Delta| \le 0.004$ across all large multi-model NMME pools ($M \ge 25$) and differ modestly only for small single-model ensembles such as NASA-GEOSS2S ($M = 4$--$10$). Table~\ref{tab:s3} also compares homoscedastic Normal-Quantile EMOS against $M_i$-aware EMOS: across multi-model ensembles, accounting for variable ensemble size $M_i$ across hindcast eras preserves skill while preventing single-fold instability (for example, in the May-initialized 9-month head-to-head comparison, homoscedastic EMOS suffers a $-0.426$ single-fold collapse that size-aware EMOS prevents).
+
+\begin{table}[!ht]
+\centering
+\caption{Companion Weigel debiased $\mathrm{RPSS}_D$ vs.\ Ferro Fair RPSS parity and homoscedastic vs.\ size-aware ($M_i$) EMOS verification across key seven-model NOAA NMME benchmarks (1982--2024).}
+\label{tab:s3}
+\setlength{\tabcolsep}{4.2pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{NMME System / Init $\rightarrow$ Target} & \textbf{Target} & \textbf{Weigel $\mathrm{RPSS}_D$} & \textbf{Ferro Fair} & $|\Delta_{\mathrm{Fair}}|$ & \textbf{Homosced.\ EMOS} & \textbf{$M_i$-Aware EMOS} \\
+\midrule
+5-Model Core Feb $\rightarrow$ MAM (L1)    & Daymet $P$          & $+0.150^*$ & $+0.152^*$ & $0.002$ & $+0.213^*$ & $+0.213^*$ \\
+7-Model Mean Feb $\rightarrow$ MAM (L1)    & Daymet $P$          & $+0.124^*$ & $+0.126^*$ & $0.001$ & $+0.125$   & $+0.126$   \\
+5-Model Core Nov $\rightarrow$ DJF (L1)    & Daymet $P$          & $+0.100^*$ & $+0.101^*$ & $0.001$ & $+0.083$   & $+0.087$   \\
+5-Model Core Aug $\rightarrow$ DJF (L2)    & Daymet $P$          & $+0.076^*$ & $+0.077^*$ & $0.001$ & $+0.061$   & $+0.071$   \\
+7-Model Mean Oct $\rightarrow$ DJF (L1)    & Daymet $P$          & $-0.009$   & $-0.009$   & $0.000$ & $-0.025$   & $-0.034$   \\
+7-Model Mean Aug $\rightarrow$ SON (L1)    & ERA5 $T_{2m}$ (Frz) & $+0.225^*$ & $+0.226^*$ & $0.001$ & $+0.185$   & $+0.177$   \\
+7-Model Mean May $\rightarrow$ JJA (L1)    & ERA5 $T_{2m}$ (Det) & $+0.072$   & $+0.073$   & $0.000$ & $+0.020$   & $+0.019$   \\
+GFDL-SPEAR May $\rightarrow$ JJA (L1)      & ERA5 $T_{2m}$ (Det) & $+0.243^*$ & $+0.247^*$ & $0.004$ & $+0.161^*$ & $+0.170^*$ \\
+Coupled-3 Nov $\rightarrow$ DJF (L1)       & USGS East (Det)     & $+0.320^*$ & $+0.329^*$ & $0.008$ & $+0.360^*$ & $+0.358^*$ \\
+Coupled-3 Nov $\rightarrow$ DJF (L1)       & USGS All-8 (Det)    & $+0.191^*$ & $+0.195^*$ & $0.003$ & $+0.169$   & $+0.173$   \\
+Coupled-3 Nov $\rightarrow$ DJF (L1)       & USGS HCDN-6 (Det)   & $+0.166^*$ & $+0.169^*$ & $0.003$ & $+0.126$   & $+0.139$   \\
+Coupled-3 Aug $\rightarrow$ DJF (L2)       & USGS HCDN-6 (Det)   & $+0.185^*$ & $+0.190^*$ & $0.004$ & $+0.138$   & $+0.133$   \\
+7-Model Mean Nov $\rightarrow$ DJF (L1)    & Rain-to-Flow HCDN-6 & $+0.051$   & $+0.052$   & $0.001$ & $-0.005$   & $+0.001$   \\
+Coupled-2 May $\rightarrow$ DJF (L3)       & USGS HCDN-6 (Det)   & $-0.092$   & $-0.102$   & $0.010$ & $-0.041$   & $-0.043$   \\
+NASA-GEOSS2S May $\rightarrow$ JJA (L1)    & USGS HCDN-6 (Det)   & $+0.254^*$ & $+0.285^*$ & $0.031$ & $+0.064$   & $+0.082$   \\
+\bottomrule
+\multicolumn{7}{@{}l}{\scriptsize $^*$95\% block-bootstrap CI strictly positive. Coupled-3 = COLA-CCSM4, COLA-CESM1, and NASA-GEOSS2S.}
+\end{tabular}%
+}
+\end{table}
+
+%% ============================================================================
+\section{Purged \texorpdfstring{$2 \times 2$}{2x2} Factorial Ablation and Full Adaptive-Normal Window Sweep}
+\label{sec:s4}
+
+To separate model-specification effects from normal updating and model retraining under winter warming, we conducted a purged $2 \times 2$ factorial ablation on contemporaneous (Lead-0) DJF NAO $\rightarrow T_{2m}$ over the 2009--2023 holdout ($n = 15$): FrozenNorm+FrozenModel (FF), FrozenNorm+RollingModel (FR), RollingNorm+FrozenModel (RF), and RollingNorm+RollingModel (RR). Figure~\ref{fig:s1} and Table~\ref{tab:s4} show two consistent findings across ERA5 and Daymet. First, unordered multinomial regression under FF suffers small-sample slope inversions on the 1983--2007 training period ($n_{\mathrm{tr}} = 25$), issuing zero hot-winter predictions in ERA5 ($\mathrm{Hit} = 0.133$, $\mathrm{BSS} = -0.045$). Replacing unordered softmax with ordinal proportional-odds regression or ordinal EMOS eliminates that failure on the exact same frozen normal (ERA5 Ordinal FF $\mathrm{RPSS} = +0.155$, $\mathrm{BSS} = +0.114$; EMOS FF $\mathrm{Hit} = 0.600$). Second, retraining model weights on a frozen normal (FR, ERA5 Ordinal $+0.265$) outperforms updating both normal and weights (RR, $+0.175$), reflecting stronger post-2008 NAO--temperature correlation ($r = +0.528$ vs.\ $+0.442$ overall).
+
+Table~\ref{tab:s4} also reports the full trailing window sweep ($W \in \{10, 15, 20, 25, 30\}$~yr), static 1983--2007 detrending, and causal annually updated expanding linear-trend normals across ERA5 and Daymet. Shortening trailing windows to $W = 10$~yr reduces warming lag bias at the cost of noisy tercile thresholds, reducing Daymet winter precipitation skill to $-0.060$. Causal expanding linear-trend normals avoid both extremes, restoring near-balanced $[21,17,22]$ temperature counts across all 60 season-years while maximizing Lead-1 winter precipitation skill ($+0.117$ ERA5; $+0.124$ Daymet).
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{../figures_v6/figS1_nao_factorial_ablation.png}
+\caption{Purged $2 \times 2$ factorial ablation on contemporaneous (Lead-0) DJF NAO $\rightarrow T_{2m}$ over 2009--2023 ($n = 15$) for (a) ERA5 and (b) 1-km Daymet~V4, comparing unordered multinomial regression (BSS) against ordinal proportional-odds regression (BSS and RPSS) and ordinal EMOS (RPSS).}
+\label{fig:s1}
+\end{figure}
+
+\begin{table}[!ht]
+\centering
+\caption{Complete purged $2 \times 2$ factorial ablation (Lead-0 DJF NAO $\rightarrow T_{2m}$) and adaptive-normal window sweep ($W = 10$--$30$~yr, Static Detrend, Causal Expanding Linear) on the 2009--2023 holdout ($n = 15$).}
+\label{tab:s4}
+\setlength{\tabcolsep}{3.8pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+\textbf{Case / Dataset} & \textbf{Model} & \textbf{Regime / Normal} & \textbf{Hit} & \textbf{BSS} & \textbf{RPSS} & \textbf{Notes / Counts} \\
+\midrule
+Lead-0 DJF NAO$\rightarrow T_{2m}$ (ERA5) & Multinomial & FF / FR / RF / RR & $0.13 / 0.67 / 0.27 / 0.33$ & $-0.045 / +0.196 / -0.105 / +0.081$ & $+0.088 / +0.266 / +0.012 / +0.166$ & FF issues 0 hot preds \\
+Lead-0 DJF NAO$\rightarrow T_{2m}$ (ERA5) & Ordinal     & FF / FR / RF / RR & $0.47 / 0.67 / 0.33 / 0.47$ & $+0.114 / +0.240 / -0.018 / +0.120$ & $+0.155 / +0.265 / +0.028 / +0.175$ & Eliminates FF failure \\
+Lead-0 DJF NAO$\rightarrow T_{2m}$ (ERA5) & EMOS        & FF / FR / RF / RR & $0.60 / 0.60 / 0.60 / 0.60$ & $+0.126 / +0.131 / +0.125 / +0.127$ & $+0.155 / +0.182 / +0.153 / +0.178$ & Stable across cells \\
+\midrule
+Lead-0 DJF NAO$\rightarrow T_{2m}$ (ERA5) & Ordinal     & Roll $W = 30 / 25 / 20 / 15 / 10$ & $0.60 / 0.47 / 0.60 / 0.53 / 0.33$ & $+0.087 / +0.120 / +0.079 / +0.008 / +0.036$ & $+0.104 / +0.175 / +0.098 / +0.004 / +0.035$ & Hot/60: $31/31/30/30/26$ \\
+Lead-0 DJF NAO$\rightarrow T_{2m}$ (ERA5) & Ordinal     & Static Detr.\ / Causal Exp.\ Lin. & $0.200$ / $0.800$ & $+0.017$ / $+0.099$ & $+0.043$ / $+0.099$ & Exp.\ Lin.: $[21,17,22]^*$ \\
+Lead-0 DJF NAO$\rightarrow T_{2m}$ (Daymet) & Ordinal   & Roll $W = 30 / 25 / 20 / 15 / 10$ & $0.67 / 0.60 / 0.60 / 0.53 / 0.33$ & $+0.128 / +0.070 / +0.062 / +0.075 / +0.039$ & $+0.152 / +0.115 / +0.064 / +0.102 / +0.038$ & $W=25$: $[10,23,27]$ \\
+Lead-0 DJF NAO$\rightarrow T_{2m}$ (Daymet) & Ordinal   & Frozen / Static / Causal Exp.\ Lin. & $0.40 / 0.53 / 0.73$ & $+0.035 / +0.049 / +0.126$ & $+0.062 / +0.083 / +0.122$ & Exp.\ Lin.: $[21,17,22]^*$ \\
+\midrule
+Lead-1 DJF ONI$\rightarrow P$ (ERA5)   & Ordinal     & Frozen / $W=30 / 25 / 20 / 15 / 10$ & $0.47 / 0.53 / 0.40 / 0.40 / 0.40 / 0.40$ & $+0.039 / +0.003 / 0.000 / +0.003 / +0.015 / +0.032$ & $+0.054 / -0.004 / +0.007 / -0.017 / +0.021 / -0.005$ & Static Detr.: $+0.036$ \\
+Lead-1 DJF ONI$\rightarrow P$ (ERA5)   & Ordinal     & Causal Exp.\ Linear                 & $0.533$ & $+0.077$ & $\mathbf{+0.117}$ & Top ERA5 $P$ skill \\
+Lead-1 DJF ONI$\rightarrow P$ (Daymet) & Ordinal     & Frozen / $W=30 / 25 / 20 / 15 / 10$ & $0.47 / 0.53 / 0.47 / 0.47 / 0.40 / 0.20$ & $+0.050 / +0.036 / +0.037 / +0.060 / +0.020 / -0.045$ & $+0.056 / +0.039 / +0.048 / +0.085 / +0.031 / -0.060$ & $W=10$ noise penalty \\
+Lead-1 DJF ONI$\rightarrow P$ (Daymet) & Ordinal     & Causal Exp.\ Linear                 & $0.467$ & $+0.079$ & $\mathbf{+0.124}$ & Top Daymet $P$ skill \\
+\bottomrule
+\multicolumn{7}{@{}l}{\scriptsize $^*$All-season 60-season-year 2009--2023 counts (vs.\ Frozen $[9,12,39]$ ERA5 and $[11,20,29]$ Daymet).}
+\end{tabular}%
+}
+\end{table}
+
+%% ============================================================================
+\section{Illustrative Three-Category Reservoir Loss Matrix and Compound Summer Stress}
+\label{sec:s5}
+
+Binary \citet{richardson2000rev} cost--loss curves used in the main manuscript isolate dry-tail versus wet-tail economic value cleanly without assuming uncalibrated dollar penalties. As an illustrative multi-action sensitivity check motivated by multipurpose reservoir trade-offs \citep{anghileri2016,turner2017}, we also evaluated a heuristic three-action loss matrix pairing three operational choices (\textit{conserve storage}, \textit{standard guide curve}, \textit{pre-drawdown flood pool}) against observed inflow terciles (dry, near-normal, wet). Penalty weights were set illustratively to reflect asymmetric spill versus refill consequences: under standard operation, dry deficit $= 0.55$ and wet flood spill $= 1.00$; under conservation, near-normal/wet extra spill $= 0.12 / 1.30$ and dry loss $= 0.00$; under pre-drawdown, dry severe refill loss $= 0.95$, near-normal head loss $= 0.18$, and wet spill $= 0.00$. Because these weights are heuristic rather than fitted to confidential utility economic curves, this test is placed here as an illustrative sensitivity diagnostic.
+
+Table~\ref{tab:s5} shows that although expected-loss minimization yields positive point estimates for ONI plus CPC soil ($+0.250$), ONI plus ERA5 soil ($+0.344$), and November-initialized coupled NMME runoff ($+0.295$), 95\% gap-respecting block-bootstrap confidence intervals span zero widely across every system. This confirms the main-text conclusion that two-sided multipurpose storage actions remain far harder to verify statistically than univariate dry-winter refill hedging. Finally, pairing spring NOAA CPC soil moisture with May-initialized NMME summer temperature forecasts to predict compound summer thermal-compliance risk (joint HCDN-6 low flow $Q_{\mathrm{JJA}} \le Q_{33}$ and Daymet high temperature $T_{2m,\mathrm{JJA}} \ge Q_{67}$, occurring in $7/42$ years) yields a non-significant Brier Skill Score of $+0.095$ ($[-0.105, +0.286]$), highlighting the need for dedicated coupled heat--drought models.
+
+\begin{table}[!ht]
+\centering
+\caption{Illustrative three-category asymmetric reservoir utility skill (5,000-draw block-bootstrap 95\% CIs) on winter USGS HCDN-6 streamflow (1983--2024; $N=41$--$42$) and compound summer thermal-compliance Brier Skill Score.}
+\label{tab:s5}
+\setlength{\tabcolsep}{4.5pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Forecast System (Target)} & \textbf{Mean Loss (Fcst)} & \textbf{Mean Loss (Clim)} & \textbf{3-Cat Utility Skill} & \textbf{95\% Bootstrap CI} \\
+\midrule
+Dec-1 ONI + NOAA CPC Soil (HCDN-6 DJF)   & $0.396$ & $0.467$ & $+0.250$ & $[-0.472, +0.606]$ (NS) \\
+Dec-1 ONI + ERA5 Soil (HCDN-6 DJF)       & $0.369$ & $0.467$ & $+0.344$ & $[-0.284, +0.678]$ (NS) \\
+Dec-1 ONI + Lagged $Q$ (HCDN-6 DJF)      & $0.442$ & $0.467$ & $+0.088$ & $[-0.762, +0.548]$ (NS) \\
+Nov-1 NMME Coupled Runoff (HCDN-6 DJF)   & $0.375$ & $0.455$ & $+0.295$ & $[-0.342, +0.659]$ (NS) \\
+Nov-1 NMME Rain-to-Flow (HCDN-6 DJF)     & $0.478$ & $0.455$ & $-0.084$ & $[-0.347, +0.015]$ (NS) \\
+Oct-1 CFSv2 Precip (Daymet DJF)          & $0.505$ & $0.481$ & $-0.077$ & $[-0.302, +0.000]$ (NS) \\
+Spring CPC Soil (HCDN-6 JJA)             & $0.463$ & $0.480$ & $+0.053$ & $[-0.559, +0.420]$ (NS) \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Compound JJA Low-Flow + High-$T_{2m}$ ($7/42$ yr):} Spring CPC Soil $\times$ May NMME $T_{2m}$ $\Rightarrow$ $\mathrm{BSS} = +0.095\ [-0.105, +0.286]$ (NS).} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references_v6}
+
+\end{document}
