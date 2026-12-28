@@ -37,6 +37,7 @@ Every metric below was measured directly by `.agents/skills/academic-natural-pro
 | **`v5`** | Natural-prose rewrite pass (sentence rhythm, hype/em-dash removal) | 26 | 6,535 | 250 | 390 | 67 | 125.0 | 26.3 | **0** | **0** | **5** | 58 |
 | **`v6`** | **Fresh-reader de-scar + Main/SI split** (`Supplementary_Material.pdf`) + Pass 3 audit | **23** | **5,074** | **254** | **372** | **28** | **109.0** | **22.6** | **0** | **0** | **0** | 58 |
 | **`v7`** | **R1 Major Revision** addressing blind-review P1–P7 + expanded Section 5 Discussion | **27** | **6,744** | **260** | **367** | **29** | **114.2** | **25.6** | **0** | **0** | **0** | **73** |
+| **`v8`** | **R2 Verification Polish** closing CPC water budget (`0.000 mm/d`), synced FDR/REV, unpacked Table 5 & `\footnotesize` Table 6 | **29** | **7,128** | **259** | **399** | **34** | **114.9** | **26.2** | **0** | **0** | **0** | **74** |
 
 ### Three Empirical Laws Revealed by the `v1 → v7` Curve
 

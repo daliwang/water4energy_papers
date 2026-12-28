@@ -6,7 +6,7 @@
   "target_journal": "climate_services",
   "journal_display_name": "Climate Services",
   "git_branch": "feat/dali/climate-services-s2s2d-extract",
-  "active_version": "v7",
+  "active_version": "v8",
   "current_phase": 7,
   "max_blind_review_rounds": 2,
   "blind_review_rounds_completed": 2,
@@ -49,28 +49,28 @@
     }
   ],
   "paths": {
-    "manuscript_tex": "manuscript_v7/climate_services_main_v7.tex",
-    "manuscript_pdf": "manuscript_v7/climate_services_main_v7.pdf",
-    "bib_file": "manuscript_v7/references_v7.bib",
-    "figures_dir": "figures_v7",
-    "supplement_tex": "manuscript_v7/climate_services_supplement_v7.tex",
-    "supplement_pdf": "manuscript_v7/Supplementary_Material.pdf",
-    "highlights_txt": "submission_package_v7/02_Highlights.txt",
-    "cover_letter_md": "submission_package_v7/03_Cover_Letter.md",
-    "cover_letter_pdf": "submission_package_v7/03_Cover_Letter.pdf",
-    "competing_interests_md": "submission_package_v7/04_Declaration_of_Competing_Interests.md",
-    "title_page_md": "submission_package_v7/05_Title_Page_and_Metadata.md",
-    "response_letter_md": "manuscript_v7/Response_to_Reviewers.md",
-    "diff_pdf": "manuscript_v7/climate_services_v6_to_v7_diff.pdf",
-    "submission_package_dir": "submission_package_v7",
+    "manuscript_tex": "manuscript_v8/climate_services_main_v8.tex",
+    "manuscript_pdf": "manuscript_v8/climate_services_main_v8.pdf",
+    "bib_file": "manuscript_v8/references_v8.bib",
+    "figures_dir": "figures_v8",
+    "supplement_tex": "manuscript_v8/climate_services_supplement_v8.tex",
+    "supplement_pdf": "manuscript_v8/Supplementary_Material.pdf",
+    "highlights_txt": "submission_package_v8/02_Highlights.txt",
+    "cover_letter_md": "submission_package_v8/03_Cover_Letter.md",
+    "cover_letter_pdf": "submission_package_v8/03_Cover_Letter.pdf",
+    "competing_interests_md": "submission_package_v8/04_Declaration_of_Competing_Interests.md",
+    "title_page_md": "submission_package_v8/05_Title_Page_and_Metadata.md",
+    "response_letter_md": "manuscript_v8/Response_to_Reviewers.md",
+    "diff_pdf": "manuscript_v8/climate_services_v7_to_v8_diff.pdf",
+    "submission_package_dir": "submission_package_v8",
     "coscientist_config": "co_scientist_review/review_config.json",
-    "prior_blind_review_dir": "journal_blind_review_v6",
+    "prior_blind_review_dir": "journal_blind_review_v7",
     "active_scripts": [
-      "scripts/verify_v7_r1_fixes.py",
-      "scripts/plot_v7_figures.py"
+      "scripts/verify_v8_r2_fixes.py",
+      "scripts/plot_v8_figures.py"
     ],
     "active_results_json": [
-      "results_v7/v7_r1_addendum.json"
+      "results_v8/v8_r2_addendum.json"
     ]
   },
   "embargo_policy": {
@@ -129,37 +129,70 @@
     "submission_package_v3",
     "submission_package_v4",
     "submission_package_v5",
-    "submission_package_v6"
+    "submission_package_v6",
+    "manuscript_v7",
+    "figures_v7",
+    "submission_package_v7"
   ],
   "version_history": [
     {
       "version": "v1",
       "date": "2026-12-20",
       "summary": "Rescoped AIES rejection into Climate Services 1-4 season water-energy verification draft",
+      "pages": null,
+      "prose_words": null,
+      "unique_acronyms": null,
+      "numbers_per_1k": null,
+      "blind_decision": null,
+      "blind_score": null,
       "human_gate_approved": true
     },
     {
       "version": "v2",
       "date": "2026-12-22",
       "summary": "Co-Scientist Pass 1-2 statistical & hydrological hardening (ordinal models, EMOS, 8 USGS gauges)",
+      "pages": null,
+      "prose_words": null,
+      "unique_acronyms": null,
+      "numbers_per_1k": null,
+      "blind_decision": null,
+      "blind_score": null,
       "human_gate_approved": true
     },
     {
       "version": "v3",
       "date": "2026-12-24",
       "summary": "Zero-embargo public-archive edition (replaced E3SMv3 with 7-model NOAA NMME + NOAA CPC + exact HUC-06 ERA5)",
+      "pages": null,
+      "prose_words": null,
+      "unique_acronyms": null,
+      "numbers_per_1k": null,
+      "blind_decision": null,
+      "blind_score": null,
       "human_gate_approved": true
     },
     {
       "version": "v4",
       "date": "2026-12-24",
       "summary": "Climate Services journal-style structural and Abstract/Highlights alignment",
+      "pages": null,
+      "prose_words": null,
+      "unique_acronyms": null,
+      "numbers_per_1k": null,
+      "blind_decision": null,
+      "blind_score": null,
       "human_gate_approved": true
     },
     {
       "version": "v5",
       "date": "2026-12-25",
       "summary": "Natural-prose rewrite pass (eliminated em-dashes, hype verbs, bold/monospace clutter)",
+      "pages": null,
+      "prose_words": null,
+      "unique_acronyms": null,
+      "numbers_per_1k": null,
+      "blind_decision": null,
+      "blind_score": null,
       "human_gate_approved": true
     },
     {
@@ -184,6 +217,18 @@
       "numbers_per_1k": 114.2,
       "blind_decision": "Major Revision",
       "blind_score": 3.6,
+      "human_gate_approved": true
+    },
+    {
+      "version": "v8",
+      "date": "2026-12-28",
+      "summary": "R2 focused verification polish addressing blind v7 review P1-P5",
+      "pages": 29,
+      "prose_words": 7128,
+      "unique_acronyms": 34,
+      "numbers_per_1k": 114.9,
+      "blind_decision": null,
+      "blind_score": null,
       "human_gate_approved": true
     }
   ],
