@@ -1,0 +1,92 @@
+\begin{thebibliography}{7}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Anghileri et~al.(2016)Anghileri, Voisin, Castelletti, Pianosi,
+  Nijssen and Lettenmaier}]{anghileri2016}
+\bibinfo{author}{Anghileri, D.}, \bibinfo{author}{Voisin, N.},
+  \bibinfo{author}{Castelletti, A.}, \bibinfo{author}{Pianosi, F.},
+  \bibinfo{author}{Nijssen, B.}, \bibinfo{author}{Lettenmaier, D.P.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Value of long-term streamflow forecasts to reservoir
+  operations for water supply in snow-dominated river catchments}.
+\newblock \bibinfo{journal}{Water Resour. Res.} \bibinfo{volume}{52},
+  \bibinfo{pages}{4209--4225}.
+\newblock \DOIprefix\doi{10.1002/2015WR017864}.
+%Type = Article
+\bibitem[{Crippa et~al.(2023)Crippa, Grillakis, Tsilimigkras, Yang, Giuliani
+  and Koutroulis}]{crippa2023cliser}
+\bibinfo{author}{Crippa, N.}, \bibinfo{author}{Grillakis, M.G.},
+  \bibinfo{author}{Tsilimigkras, A.}, \bibinfo{author}{Yang, G.},
+  \bibinfo{author}{Giuliani, M.}, \bibinfo{author}{Koutroulis, A.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Seasonal forecast-informed reservoir operation.
+  potential benefits for a water-stressed mediterranean basin}.
+\newblock \bibinfo{journal}{Climate Services} \bibinfo{volume}{32},
+  \bibinfo{pages}{100406}.
+\newblock \DOIprefix\doi{10.1016/j.cliser.2023.100406}.
+%Type = Article
+\bibitem[{Hersbach et~al.(2020)}]{hersbach2020era5}
+\bibinfo{author}{Hersbach, H.}, et~al., \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{The {ERA5} global reanalysis}.
+\newblock \bibinfo{journal}{Quart. J. Roy. Meteor. Soc.} \bibinfo{volume}{146},
+  \bibinfo{pages}{1999--2049}.
+\newblock \DOIprefix\doi{10.1002/qj.3803}.
+%Type = Article
+\bibitem[{Mu{\~n}oz-Sabater et~al.(2021)Mu{\~n}oz-Sabater, Dutra,
+  Agust{\'i}-Panareda, Albergel, Arduini, Balsamo, Boussetta, Choulga,
+  Harrigan, Hersbach, Martens, Miralles, Piles, Rodr{\'i}guez-Fern{\'a}ndez,
+  Zs{\'o}t{\'e}r, Buontempo and Th{\'e}paut}]{munozsabater2021era5land}
+\bibinfo{author}{Mu{\~n}oz-Sabater, J.}, \bibinfo{author}{Dutra, E.},
+  \bibinfo{author}{Agust{\'i}-Panareda, A.}, \bibinfo{author}{Albergel, C.},
+  \bibinfo{author}{Arduini, G.}, \bibinfo{author}{Balsamo, G.},
+  \bibinfo{author}{Boussetta, S.}, \bibinfo{author}{Choulga, M.},
+  \bibinfo{author}{Harrigan, S.}, \bibinfo{author}{Hersbach, H.},
+  \bibinfo{author}{Martens, B.}, \bibinfo{author}{Miralles, D.G.},
+  \bibinfo{author}{Piles, M.}, \bibinfo{author}{Rodr{\'i}guez-Fern{\'a}ndez,
+  N.}, \bibinfo{author}{Zs{\'o}t{\'e}r, E.}, \bibinfo{author}{Buontempo, C.},
+  \bibinfo{author}{Th{\'e}paut, J.N.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{{ERA5}-Land}: a state-of-the-art global reanalysis
+  dataset for land applications}.
+\newblock \bibinfo{journal}{Earth System Science Data} \bibinfo{volume}{13},
+  \bibinfo{pages}{4349--4383}.
+\newblock \DOIprefix\doi{10.5194/essd-13-4349-2021}.
+%Type = Article
+\bibitem[{Politis and Romano(1994)}]{politis1994stationary}
+\bibinfo{author}{Politis, D.N.}, \bibinfo{author}{Romano, J.P.},
+  \bibinfo{year}{1994}.
+\newblock \bibinfo{title}{The stationary bootstrap}.
+\newblock \bibinfo{journal}{Journal of the American Statistical Association}
+  \bibinfo{volume}{89}, \bibinfo{pages}{1303--1313}.
+\newblock \DOIprefix\doi{10.1080/01621459.1994.10476870}.
+%Type = Article
+\bibitem[{Richardson(2000)}]{richardson2000rev}
+\bibinfo{author}{Richardson, D.S.}, \bibinfo{year}{2000}.
+\newblock \bibinfo{title}{Skill and relative economic value of the {ECMWF}
+  ensemble prediction system}.
+\newblock \bibinfo{journal}{Quart. J. Roy. Meteor. Soc.} \bibinfo{volume}{126},
+  \bibinfo{pages}{649--667}.
+\newblock \DOIprefix\doi{10.1002/qj.49712656313}.
+%Type = Article
+\bibitem[{Turner et~al.(2017)Turner, Bennett, Robertson and
+  Galelli}]{turner2017}
+\bibinfo{author}{Turner, S.W.D.}, \bibinfo{author}{Bennett, J.C.},
+  \bibinfo{author}{Robertson, D.E.}, \bibinfo{author}{Galelli, S.},
+  \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Complex relationship between seasonal streamflow
+  forecast skill and value in reservoir operations}.
+\newblock \bibinfo{journal}{Hydrol. Earth Syst. Sci.} \bibinfo{volume}{21},
+  \bibinfo{pages}{4841--4859}.
+\newblock \DOIprefix\doi{10.5194/hess-21-4841-2017}.
+
+\end{thebibliography}
