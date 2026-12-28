@@ -73,6 +73,7 @@ For each critique (C1 .. C10, highest severity first), provide:
 - **ID & Title** (e.g., `C1 — ...`)
 - **Severity**: `Fatal` | `Major` | `Moderate`
 - **Classification**: `Potential Error/Leakage` | `Missing Diagnostic/Validation` | `Benchmark Asymmetry` | `Claim/Framing Overreach`
+- **Suggested Destination**: `Fix-Silent` (repair bug quietly without narrating broken draft) | `Main-Text` (changes core claim/table/figure) | `Supplement-SI` (defensive sensitivity sweep for reviewers)
 - **Exact Location**: Section / Figure / Table / Page
 - **Technical Critique**: Precise reasoning and why a senior reviewer will care
 - **Minimum Decisive Evidence to Resolve**: Exact test, check, or claim calibration
@@ -87,7 +88,7 @@ authors will independently verify all DOIs and citations).
 
 ## 4. Machine-Readable Triage JSON Block
 End with a fenced ```json block containing a list of objects with keys:
-`id`, `title`, `severity`, `classification`, `location`, `summary`, `recommended_action`.
+`id`, `title`, `severity`, `classification`, `suggested_destination`, `location`, `summary`, `recommended_action`.
 """
 
 
@@ -100,7 +101,8 @@ def build_pass2_research_goal(
     """Build Pass 2 Scientist-in-the-Loop Revision & Sensitivity-Test Plan Research Goal."""
     kept = [
         x for x in triage_items
-        if str(x.get("triage", "")).lower() in {"fix", "diagnostic", "reframe", "keep"}
+        if str(x.get("triage", "")).lower()
+        in {"fix-silent", "main-text", "supplement-si", "fix", "diagnostic", "reframe", "keep"}
     ]
     dropped = [
         x for x in triage_items
@@ -157,11 +159,14 @@ critique. Optimize for maximum scientific defensibility per unit effort.
 For each kept critique, specify:
 1. Exact diagnostic or sensitivity experiment to run on existing local data
    (inputs, control/null comparison, statistical test, pass/fail criterion).
-2. Whether it belongs in a main-text Figure/Table, a short sensitivity paragraph,
-   or Supplementary Information.
+2. Strict Main-Text vs. Supplement-SI vs. Fix-Silent placement discipline:
+   - `Fix-Silent`: fix the bug cleanly without narrating the obsolete draft in main prose.
+   - `Supplement-SI`: document full sensitivity sweeps/tables in Supplementary Material,
+     referenced by at most a single clause in the main paper.
+   - `Main-Text`: update only core claims, primary tables, or primary figures.
 3. Exact claim-calibration or structural revision in Abstract, Methods, Results,
    Discussion, or Limitations — written in cohesive domain prose (NEVER robotic
-   one-line "X is not Y" disclaimer lists).
+   one-line "X is not Y" disclaimer lists, NEVER leaking internal C1–C10 tags).
 
 Hard constraints:
 {_format_bullets(cfg.hard_constraints, numbered=False)}
@@ -191,9 +196,12 @@ manuscript *{bundle.title}* (PDF SHA256: {bundle.pdf_sha256[:12]}).
 
 Objective:
 1. Verify point-by-point whether each prior major critique is rigorously resolved.
-2. Check internal consistency across Highlights, Abstract, Tables, Figures, and Text
-   (dates, sample sizes, metric values, confidence intervals, model definitions).
-3. Identify any remaining deal-breakers before journal submission to *{cfg.target_journal}*.
+2. Check internal consistency across Highlights, Abstract, Tables, Figures, Main Text,
+   and Supplementary Material (dates, sample sizes, metric values, CIs, model definitions).
+3. Perform a Fresh-Reader De-Scar & Complexity Audit: flag any narrated prior-draft bugs,
+   obsolete straw-man models, redundant metrics/composites, acronym overload (>35–40),
+   or leaked review IDs (C1–C10) in text, tables, or figure artwork.
+4. Identify any remaining deal-breakers before journal submission to *{cfg.target_journal}*.
 
 Hard constraints:
 {_format_bullets(cfg.hard_constraints, numbered=False)}

@@ -47,25 +47,26 @@ def _extract_triage_json(md_text: str) -> list:
 
 def _write_triage_readme(out_dir: Path, items: list) -> None:
     rows = [
-        "| ID | Severity | Co-Scientist Critique Summary | Section / Fig / Table | "
-        "Triage (`Fix` / `Diagnostic` / `Reframe` / `Drop`) | Action / Notes | Status |",
-        "|---|---|---|---|---|---|---|",
+        "| ID | Severity | Dest. | Co-Scientist Critique Summary | Section / Fig / Table | "
+        "Triage (`Fix-Silent` / `Main-Text` / `Supplement-SI` / `Drop`) | Action / Notes | Status |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for it in items:
-        summary = str(it.get("title") or it.get("summary", "")).replace("|", "/")[:110]
-        loc = str(it.get("location", "")).replace("|", "/")[:45]
-        action = str(it.get("notes") or it.get("recommended_action", "")).replace("|", "/")[:90]
+        summary = str(it.get("title") or it.get("summary", "")).replace("|", "/")[:100]
+        loc = str(it.get("location", "")).replace("|", "/")[:42]
+        dest = str(it.get("suggested_destination", "Main-Text")).replace("|", "/")[:16]
+        action = str(it.get("notes") or it.get("recommended_action", "")).replace("|", "/")[:85]
         rows.append(
-            f"| {it.get('id', '?')} | {it.get('severity', 'Major')} | {summary} | {loc} | "
+            f"| {it.get('id', '?')} | {it.get('severity', 'Major')} | `{dest}` | {summary} | {loc} | "
             f"`{it.get('triage', 'pending')}` | {action} | `{it.get('status', 'pending')}` |"
         )
     readme_text = (
         "# AI Co-Scientist Review Archive & Triage Log\n\n"
         "Review outputs automatically persisted by the Co-Scientist Paper Review Agent:\n\n"
         "- `pass1_critique.md` — Pass 1 Adversarial Peer Review & Vulnerability Tournament\n"
-        "- `triage.json` — Structured Pass 1 critiques\n"
-        "- `pass2_revision_plan.md` — Pass 2 Scientist-in-the-Loop Revision & Sensitivity-Test Plan\n"
-        "- `pass3_rereview.md` — Pass 3 Pre-Submission Re-Review\n"
+        "- `triage.json` — Structured Pass 1 critiques (set `triage` to `Fix-Silent`, `Main-Text`, `Supplement-SI`, or `Drop` before Pass 2)\n"
+        "- `pass2_revision_plan.md` — Pass 2 Scientist-in-the-Loop Revision & Main-Text vs. SI Plan\n"
+        "- `pass3_rereview.md` — Pass 3 Pre-Submission & Fresh-Reader De-Scar Re-Review\n"
         "- `REVIEW_HISTORY.md` — Append-only audit log of every review run\n\n"
         "---\n\n"
         "## Pass 1 Critique Triage Sheet\n\n"
@@ -143,6 +144,10 @@ critique_schema = {
             "title": {"type": "string"},
             "severity": {"type": "string", "enum": ["Fatal", "Major", "Moderate"]},
             "classification": {"type": "string"},
+            "suggested_destination": {
+                "type": "string",
+                "enum": ["Fix-Silent", "Main-Text", "Supplement-SI"],
+            },
             "location": {"type": "string"},
             "critique": {"type": "string"},
             "decisive_evidence": {"type": "string"},
@@ -151,6 +156,7 @@ critique_schema = {
             "title",
             "severity",
             "classification",
+            "suggested_destination",
             "location",
             "critique",
             "decisive_evidence",
@@ -285,11 +291,14 @@ if pass_num == 1:
             f"Tournament debate traces:\n{json.dumps(debates, indent=2)}\n\n"
             "Write a clean, authoritative Pass 1 Markdown report containing:\n"
             "## 1. Ranked Substantive Critiques (highest Elo first, include Elo score, severity, "
-            "classification, exact section/figure/table, technical critique, minimum decisive evidence)\n"
+            "classification, suggested_destination [Fix-Silent | Main-Text | Supplement-SI], "
+            "exact section/figure/table, technical critique, minimum decisive evidence)\n"
             "## 2. Vulnerable Claims in Abstract & Highlights (exact quotes + calibrated guidance)\n"
             "## 3. Literature Gaps to Independently Verify\n"
             "## 4. Machine-Readable Triage JSON Block (fenced ```json list with keys: "
-            "id, title, severity, classification, location, summary, recommended_action).\n"
+            "id, title, severity, classification, suggested_destination, location, summary, recommended_action).\n"
+            "Anti-bloat rule: tag pipeline/data bugs as `Fix-Silent` (fix quietly without narrating the broken draft) "
+            "and defensive sensitivity sweeps as `Supplement-SI` so the main paper stays crisp.\n"
             "Return the full Markdown document via finish."
         ),
         schema={"type": "string"},
@@ -298,6 +307,7 @@ if pass_num == 1:
     )
 
     elo_by_id = {x["id"]: x["elo"] for x in ranked}
+    dest_by_id = {x["id"]: x.get("suggested_destination", "Main-Text") for x in ranked}
     parsed_triage = _extract_triage_json(meta_md)
     if parsed_triage:
         triage_norm = [
@@ -306,6 +316,9 @@ if pass_num == 1:
                 "title": x.get("title", ""),
                 "severity": x.get("severity", "Major"),
                 "classification": x.get("classification", ""),
+                "suggested_destination": x.get(
+                    "suggested_destination", dest_by_id.get(x.get("id", ""), "Main-Text")
+                ),
                 "location": x.get("location", ""),
                 "summary": x.get("summary", x.get("title", "")),
                 "recommended_action": x.get("recommended_action", ""),
@@ -323,6 +336,7 @@ if pass_num == 1:
                 "title": x["title"],
                 "severity": x["severity"],
                 "classification": x["classification"],
+                "suggested_destination": x.get("suggested_destination", "Main-Text"),
                 "location": x["location"],
                 "summary": x["critique"][:240],
                 "recommended_action": x["decisive_evidence"],
@@ -375,11 +389,13 @@ elif pass_num == 2:
             f"Local seed assets available:\n{seed_assets}\n\n"
             f"Hard constraints:\n{constraints}\n\n"
             f"Pass 1 excerpt:\n{pass1_md}\n\n"
-            "For every kept critique (triage in Fix/Diagnostic/Reframe/keep, or top items if pending), "
-            "design and prioritize by Impact-to-Effort ratio:\n"
+            "For every kept critique (triage in Fix-Silent/Main-Text/Supplement-SI, or legacy Fix/Diagnostic/Reframe/keep, "
+            "or top items if pending), design and prioritize by Impact-to-Effort ratio:\n"
             "1. Exact local-CPU diagnostic/sensitivity experiment (inputs, null, test, pass/fail criterion).\n"
-            "2. Main-text vs SI placement.\n"
-            "3. Exact narrative calibration in natural domain prose (no staccato disclaimer lists).\n"
+            "2. Strict placement discipline: `Fix-Silent` repairs the pipeline quietly with ZERO narration of prior-draft bugs; "
+            "`Supplement-SI` places full sensitivity tables/sweeps in Supplementary Material with at most a one-clause pointer in main text; "
+            "only `Main-Text` modifies core tables/figures/narrative.\n"
+            "3. Exact narrative calibration in natural domain prose (no staccato disclaimer lists, no leaked C1..C10 tags, ≤ 35–40 unique acronyms).\n"
             "Return the complete Markdown revision blueprint via finish."
         ),
         schema={"type": "string"},
@@ -419,8 +435,10 @@ elif pass_num == 3:
             f"Prior Pass 1 critiques:\n{pass1_md}\n\n"
             f"Hard constraints:\n{constraints}\n\n"
             "Verify point-by-point whether each prior critique is resolved, check numerical and "
-            "period consistency across Highlights, Abstract, Tables, Figures, and Text, and list "
-            "any remaining deal-breakers before submission. Return Markdown via finish."
+            "period consistency across Highlights, Abstract, Tables, Figures, Main Text, and Supplementary Material, "
+            "AND perform a Fresh-Reader De-Scar audit: flag any narrated prior-draft bugs, obsolete straw-man models, "
+            "redundant metrics/composites, acronym overload (>35–40), or leaked review tags (C1–C10) in text or figures. "
+            "List any remaining deal-breakers before submission. Return Markdown via finish."
         ),
         schema={"type": "string"},
         role="Pass 3 Re-Reviewer",

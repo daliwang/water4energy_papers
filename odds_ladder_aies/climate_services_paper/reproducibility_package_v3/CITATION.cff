@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this dataset or verification code, please cite the accompanying Climate Services article and this archive."
+title: "Reproducibility Archive: Seasonal-to-Annual Probabilistic Outlooks for Regional Water-Energy Planning in the Tennessee Valley (Multi-Model NMME, Multi-LSM Hydrology, and Non-Stationarity)"
+version: "1.0.0"
+doi: "10.5281/zenodo.25589822"
+date-released: "2026-12-24"
+license: "BSD-3-Clause"
+authors:
+  - family-names: "Wang"
+    given-names: "Dali"
+    orcid: "https://orcid.org/0000-0001-6806-5108"
+    affiliation: "Environmental Sciences Division, Oak Ridge National Laboratory, Oak Ridge, TN, USA"
+    email: "wangd@ornl.gov"
+  - family-names: "Ricciuto"
+    given-names: "Daniel M."
+    orcid: "https://orcid.org/0000-0002-3668-3021"
+    affiliation: "Environmental Sciences Division, Oak Ridge National Laboratory, Oak Ridge, TN, USA"
+    email: "ricciutodm@ornl.gov"
+  - family-names: "Shi"
+    given-names: "Xiaoying"
+    orcid: "https://orcid.org/0000-0001-8994-5032"
+    affiliation: "Environmental Sciences Division, Oak Ridge National Laboratory, Oak Ridge, TN, USA"
+    email: "shix@ornl.gov"
+  - family-names: "Rastogi"
+    given-names: "Deeksha"
+    orcid: "https://orcid.org/0000-0002-0462-4027"
+    affiliation: "Computational Sciences and Engineering Division, Oak Ridge National Laboratory, Oak Ridge, TN, USA"
+    email: "rastogid@ornl.gov"
+keywords:
+  - seasonal-to-annual forecasting
+  - probabilistic verification
+  - water-energy nexus
+  - NMME
+  - land-surface memory
+  - non-stationarity
+  - Tennessee Valley

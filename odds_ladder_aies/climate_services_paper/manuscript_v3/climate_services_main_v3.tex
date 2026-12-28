@@ -6,7 +6,8 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{orcidlink}
 \usepackage{lineno}
 \usepackage{microtype}
 \usepackage{multirow}
@@ -21,16 +22,27 @@
 
 \title{Seasonal-to-Annual Probabilistic Outlooks for Regional Water--Energy Planning: Multi-Model Dynamical Benchmarks, Multi-LSM Land-Memory Hydrology, and Non-Stationarity in the Tennessee Valley}
 
-\author[ornl]{Dali Wang\corref{cor1}}
+\author[ornl-esd]{Dali Wang~\orcidlink{0000-0001-6806-5108}\corref{cor1}}
 \ead{wangd@ornl.gov}
-\author[ornl]{Daniel M. Ricciuto}
-\author[ornl]{Xiaoying Shi}
-\author[ornl]{Deeksha Rastogi}
+\author[ornl-esd]{Daniel M. Ricciuto~\orcidlink{0000-0002-3668-3021}}
+\ead{ricciutodm@ornl.gov}
+\author[ornl-esd]{Xiaoying Shi~\orcidlink{0000-0001-8994-5032}}
+\ead{shix@ornl.gov}
+\author[ornl-csed]{Deeksha Rastogi~\orcidlink{0000-0002-0462-4027}}
+\ead{rastogid@ornl.gov}
 
 \cortext[cor1]{Corresponding author.}
-\affiliation[ornl]{organization={Oak Ridge National Laboratory},
+\affiliation[ornl-esd]{organization={Environmental Sciences Division, Oak Ridge National Laboratory},
+            addressline={P.O. Box 2008},
             city={Oak Ridge},
             state={TN},
+            postcode={37831},
+            country={USA}}
+\affiliation[ornl-csed]{organization={Computational Sciences and Engineering Division, Oak Ridge National Laboratory},
+            addressline={P.O. Box 2008},
+            city={Oak Ridge},
+            state={TN},
+            postcode={37831},
             country={USA}}
 
 %% Mandatory for Elsevier Climate Services (3-5 bullets, max 85 characters each; also upload separately as Highlights_v3.txt)
@@ -84,7 +96,7 @@ Physical predictability beyond synoptic weather timescales arises from two slow 
 
 Even with these mature operational archives, three under-examined verification pitfalls distort regional water--energy climate services. First, basin-scale seasonal evaluations frequently rely on unordered categorical classifiers, single-model dynamical baselines, or homoscedastic post-processing without multiple-testing correction, gap-respecting autocorrelation inference, or exact zero-skill reference invariance---despite established ordered scoring rules~\citep{brier1950,epstein1969rps,murphy1973}, ordinal regression~\citep{mccullagh1980ordinal}, finite-ensemble fair scoring~\citep{weigel2007rpss,ferro2014fair}, false discovery rate control~\citep{benjamini1995fdr}, and signal-to-noise diagnostics~\citep{scaife2018snr}. Second, although North American evaluations confirm that ERA5 reanalysis captures interannual catchment water balances well~\citep{tarek2020era5}, very few climate-services studies confront ECMWF's HTESSEL land-surface model~\citep{balsamo2009htessel} against independent gauge-forced land reanalyses---such as NOAA CPC's Global Monthly Soil Moisture (GMSM; \citealp{fan2004cpcsoil}) and Leaky-Bucket Climate Division water balance~\citep{huang1996leaky}---and unimpaired river gauges~\citep{lins2012hcdn} to separate genuine watershed memory from single-LSM secular drift and self-verification inflation. Third, while the WMO formally codified dual-normal reporting~\citep{arguez2011normals,wmo2017normals} and NOAA CPC has operated variable-specific Optimal Climate Normals for decades~\citep{huang1996ocn,olenic2008cpc}, practitioners rarely separate model-specification artifacts, model retraining effects, and trailing-window lag bias~\citep{livezey2007normals,wilks2013normals,risbey2021skill} when adapting seasonal probabilities to secular warming and divergent hydrological trends.
 
-We address these three gaps over the Tennessee Valley (1983--2024), an integrated water--energy basin hosting multipurpose hydropower reservoirs and river-cooled nuclear and fossil plants governed by winter storage schedules and summer thermal compliance limits. Our evaluation relies exclusively on publicly available, publicly available operational datasets, combining exact calendar-month and HUC-06-masked ERA5, 1-km Daymet~V4, gauge-forced NOAA CPC land hydrology, eight USGS tributary gauges, and the 7-model operational NOAA NMME archive. Three research questions guide the analysis:
+We address these three gaps over the Tennessee Valley (1983--2024), an integrated water--energy basin hosting multipurpose hydropower reservoirs and river-cooled nuclear and fossil plants governed by winter storage schedules and summer thermal compliance limits. Our evaluation relies exclusively on publicly available operational datasets, combining exact calendar-month and HUC-06-masked ERA5, 1-km Daymet~V4, gauge-forced NOAA CPC land hydrology, eight USGS tributary gauges, and the 7-model operational NOAA NMME archive. Three research questions guide the analysis:
 \begin{enumerate}
 \item Across all four seasons and 1-to-4-season leads (3--12~months), which combinations of variable (temperature, precipitation, exact box/HUC-06 ERA5 runoff, NOAA CPC runoff, and eight independent USGS tributary gauges) and predictor family deliver statistically supported ordinal probabilistic skill (with BH-FDR context) and bootstrapped \citet{richardson2000rev} dry/wet Relative Economic Value (REV) beyond climatology and local-gauge persistence?
 \item How does a three-way multi-LSM comparison (ERA5 HTESSEL vs.\ gauge-forced NOAA CPC vs.\ USGS gauges) resolve winter secular drift divergence, summer reanalysis skill inflation, and box-versus-exact-HUC-06 spatial masking across the basin's east--west physiographic gradient?
@@ -478,10 +490,10 @@ In conclusion, a strictly public multi-source verification of 1-to-4 season prob
 
 %% ============================================================================
 \section*{CRediT authorship contribution statement}
-\textbf{Dali Wang:} Conceptualization, Methodology, Investigation, Writing -- original draft, Funding acquisition.
+\textbf{Dali Wang:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Visualization, Writing -- original draft, Funding acquisition.
 \textbf{Daniel M. Ricciuto:} Conceptualization, Methodology, Writing -- review \& editing.
-\textbf{Xiaoying Shi:} Data curation, Hydrometeorological analysis, Resources, Writing -- review \& editing.
-\textbf{Deeksha Rastogi:} Data curation, Hydrometeorological analysis, Writing -- review \& editing.
+\textbf{Xiaoying Shi:} Data curation, Formal analysis, Resources, Writing -- review \& editing.
+\textbf{Deeksha Rastogi:} Data curation, Formal analysis, Writing -- review \& editing.
 
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
@@ -490,10 +502,10 @@ The authors declare that they have no known competing financial interests or per
 All scientific conception, experimental design, data processing, statistical modeling, verification, and interpretation were performed and verified by the authors. During the preparation of this manuscript, the authors used Google Antigravity (Gemini) solely to assist with code debugging, adversarial pre-submission auditing, copy-editing, language clarity, and LaTeX formatting. After using this tool, the authors thoroughly reviewed, edited, and verified all text, equations, figures, tables, and references, and take full responsibility for the content of the publication.
 
 \section*{Data and code availability}
-All datasets analyzed in this study are publicly available: ERA5 reanalysis from the Copernicus Climate Data Store, Daymet~V4 from the ORNL DAAC, gauge-forced soil moisture and Climate Division water-balance records from the NOAA Climate Prediction Center, unregulated and minimally regulated streamflow records from the U.S.\ Geological Survey National Water Information System (sites 03528000, 03455000, 03497300, 03531500, 03540500, 03571000, 03574500, and 03604000), climate teleconnection indices from NOAA CPC and PSL, and the 7-model operational NOAA NMME archive from the IRI Data Library / NOAA CPC. The staged Tennessee Valley monthly observational tables, exact HUC-06 ERA5 extracts, NOAA CPC and NMME extracts, and complete verification and plotting scripts are maintained in the project repository and will be archived with a persistent DOI upon publication (ORNL Constellation archive DOI: \url{https://doi.org/10.13139/ORNLNCCS/3409936}).
+All datasets analyzed in this study are publicly available: ERA5 reanalysis from the Copernicus Climate Data Store, Daymet~V4 from the ORNL DAAC, gauge-forced soil moisture and Climate Division water-balance records from the NOAA Climate Prediction Center, unregulated and minimally regulated streamflow records from the U.S.\ Geological Survey National Water Information System (sites 03528000, 03455000, 03497300, 03531500, 03540500, 03571000, 03574500, and 03604000), climate teleconnection indices from NOAA CPC and PSL, and the 7-model operational NOAA NMME archive from the IRI Data Library / NOAA CPC. The companion foundational Water4Energy Tier-1 Tennessee Valley observation collection is archived at the ORNL Constellation repository (\url{https://doi.org/10.13139/ORNLNCCS/3398576}). The complete standalone reproducibility archive for this study---containing all staged monthly observational tables, exact HUC-06 ERA5 extracts, NOAA CPC and 7-model NMME extracts, Python verification engines, and figure-generation scripts---is publicly archived on Zenodo (\url{https://doi.org/10.5281/zenodo.25589822}).
 
 \section*{Acknowledgments}
-This research was supported by the U.S. Department of Energy Genesis Mission / Water4Energy project under award DE-SCL0000253 (DE-FOA-0003612) and used resources of the Oak Ridge Leadership Computing Facility (OLCF), a DOE Office of Science User Facility. We acknowledge the NOAA Climate Prediction Center, the North American Multi-Model Ensemble (NMME) project and IRI Data Library, the Copernicus Climate Change Service (ERA5), the ORNL DAAC (Daymet~V4), and the U.S.\ Geological Survey (NWIS) for maintaining open operational archives. This manuscript has been authored by UT-Battelle, LLC, under contract DE-AC05-00OR22725 with the U.S. Department of Energy.
+This research was supported by the U.S. Department of Energy Genesis Mission / Water4Energy project under award DE-SCL0000253 (DE-FOA-0003612) and used resources of the Oak Ridge Leadership Computing Facility (OLCF), a DOE Office of Science User Facility. We acknowledge the NOAA Climate Prediction Center, the North American Multi-Model Ensemble (NMME) project and IRI Data Library, the Copernicus Climate Change Service (ERA5), the ORNL DAAC (Daymet~V4), and the U.S.\ Geological Survey (NWIS) for maintaining open operational archives. This manuscript has been authored by UT-Battelle, LLC, under contract DE-AC05-00OR22725 with the U.S. Department of Energy (DOE). The U.S. government retains and the publisher, by accepting the article for publication, acknowledges that the U.S. government retains a nonexclusive, paid-up, irrevocable, worldwide license to publish or reproduce the published form of this manuscript, or allow others to do so, for U.S. government purposes. DOE will provide public access to these results of federally sponsored research in accordance with the DOE Public Access Plan (\url{https://www.energy.gov/doe-public-access-plan}).
 
 \bibliographystyle{elsarticle-harv}
 \bibliography{references_v3}

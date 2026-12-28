@@ -1,0 +1,5 @@
+Evaluates 1-4 season water-energy probabilistic outlooks across public archives.
+Only coupled ERA5 dried via assimilation sink; CPC soil and ONI+Q stay skillful.
+CPC spring soil verifies on French Broad summer flow; unimpaired HCDN-6 is null.
+Calibrated NMME adds spring rain, SPEAR summer heat, and 3-mo East winter flow.
+Ordinal models and linear-trend normals remove 13-yr lag bias of 25-yr windows.

@@ -1,0 +1,5 @@
+- Evaluates 1-4 season water-energy probabilistic outlooks across public archives.
+- Three-way LSM audit proves only ERA5 dried; CPC soil and ONI+Q hold live skill.
+- Gauge-forced CPC soil unlocks summer gauge skill; ERA5-on-ERA5 inflates HCDN-6.
+- 7-model NMME yields 3-6 mo coupled runoff skill, spring rain, and SPEAR JJA T.
+- Ordinal models fix Lead-0 NAO drift; causal linear normals cure 25-yr lag bias.

@@ -1,0 +1,5 @@
+- Evaluates 1-4 season water-energy probabilistic outlooks across public archives.
+- Three-way hydrology audit shows only ERA5 dried; CPC soil and ONI+Q stay skillful.
+- Gauge-forced CPC soil yields summer flow skill where ERA5-only scores inflate.
+- 7-model NMME gives 3-6 mo coupled runoff, spring rain, and SPEAR summer heat.
+- Ordinal models and causal linear-trend normals remove 25-year warming lag bias.

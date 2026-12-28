@@ -1,0 +1,45 @@
+{
+  "generated_utc": "2026-12-24T04:32:07Z",
+  "polygon_source": "USGS HUC-06 Tennessee River Basin (0601-0604) watershed polygon mask",
+  "east_west_lon_split": -84.5,
+  "accumulated_day_shift": -1,
+  "era5_grid_areas_km2": {
+    "box": 400102.0,
+    "huc06": 93178.3,
+    "east": 45459.1,
+    "cw": 47719.2
+  },
+  "era5_grid_areas_mi2": {
+    "box": 154480.2,
+    "huc06": 35976.3,
+    "east": 17551.9,
+    "cw": 18424.5
+  },
+  "era5_box_to_huc06_area_ratio": 4.294,
+  "era5_sources": {
+    "daily_1deg_fluxes_and_t2m": "Copernicus C3S / NCAR RDA ERA5 (ds633.0) aggregated to exact daily 1-deg UTC calendars (1980-2025)",
+    "soil_water_layers": "Copernicus C3S ERA5 1-deg 00 UTC volumetric soil water layers swvl2-swvl4 (1980-2025)"
+  },
+  "era5_2022_2023_seam_diffs": {
+    "2022-12_sw23_abs_diff": 0.0,
+    "2022-12_sw4_abs_diff": 0.0,
+    "2022-12_t2m_00utc_abs_diff": 1e-06
+  },
+  "c3_parity_t2m_daily_mean_vs_ref": {
+    "n_months": 516,
+    "r": 0.999909,
+    "mean_bias_C": -0.4283,
+    "rmse_C": 0.4619,
+    "t2m_00utc_minus_daily_mean_C": 1.8447,
+    "t2m_00utc_minus_ref_C": 1.4164
+  },
+  "c3_parity_tp_vs_ref": {
+    "n_months": 540,
+    "shifted_D_minus_1_r": 0.988849,
+    "shifted_D_minus_1_bias_mm_day": -0.02771,
+    "shifted_D_minus_1_rmse_mm_day": 0.19173,
+    "unshifted_D_r": 0.965264,
+    "unshifted_D_rmse_mm_day": 0.33363
+  },
+  "era5_months_written": 552
+}

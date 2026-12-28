@@ -1,0 +1,578 @@
+{
+  "slug": "climate_services",
+  "name": "Climate Services",
+  "short_name": "Clim. Serv.",
+  "publisher": "Elsevier BV",
+  "issn": [
+    "2405-8807"
+  ],
+  "issn_l": "2405-8807",
+  "openalex_source_id": "S2898315726",
+  "homepage_url": "https://www.sciencedirect.com/journal/climate-services",
+  "is_open_access": true,
+  "founded_year": 2016,
+  "editorial_leadership_notes": "Co-founded in 2016 by Elsevier in cooperation with the Climate Service Center Germany (GERICS; founding Editor-in-Chief Prof. Dr. Daniela Jacob through 2024). International interdisciplinary editorial board spanning climate science, hydrology, agriculture, energy, economics, governance, and co-production practice.",
+  "bibliometrics": {
+    "works_count": 719,
+    "cited_by_count": 18848,
+    "two_year_mean_citedness": 8.18,
+    "h_index": 69,
+    "i10_index": 424,
+    "top_topics": [
+      {
+        "name": "Climate change impacts on agriculture",
+        "count": 274
+      },
+      {
+        "name": "Climate variability and models",
+        "count": 237
+      },
+      {
+        "name": "Sustainability and Climate Change Governance",
+        "count": 175
+      },
+      {
+        "name": "Climate Change Communication and Perception",
+        "count": 140
+      },
+      {
+        "name": "Climate Change Policy and Economics",
+        "count": 110
+      },
+      {
+        "name": "Agricultural risk and resilience",
+        "count": 86
+      },
+      {
+        "name": "Agricultural Innovations and Practices",
+        "count": 79
+      },
+      {
+        "name": "Meteorological Phenomena and Simulations",
+        "count": 66
+      },
+      {
+        "name": "Hydrology and Drought Analysis",
+        "count": 64
+      },
+      {
+        "name": "Climate Change and Sustainable Development",
+        "count": 59
+      },
+      {
+        "name": "Disaster Management and Resilience",
+        "count": 51
+      },
+      {
+        "name": "Hydrology and Watershed Management Studies",
+        "count": 44
+      },
+      {
+        "name": "Climate Change and Health Impacts",
+        "count": 35
+      },
+      {
+        "name": "Flood Risk Assessment and Management",
+        "count": 33
+      }
+    ],
+    "retrieved_utc": "2026-12-25T14:21:00Z"
+  },
+  "aims_and_scope": {
+    "mission": "Climate Services is an international, peer-reviewed, fully open-access Elsevier journal dedicated to bridging climate science and real-world decision-making. It serves as a communication, dialogue, and exchange forum between climate scientists, service providers, policymakers, businesses, and sectoral practitioners, advancing climate information that is genuinely useful, usable, and used (the 'Triple-U' standard).",
+    "core_objectives": [
+      "Advance the production, translation, tailoring, transfer, verification, and operational use of past, present, and future climate information (sub-seasonal to multi-decadal) for real decision contexts.",
+      "Evaluate and improve co-production, co-design, and stakeholder engagement frameworks linking climate providers and users.",
+      "Quantify decision utility, economic value, institutional readiness, equity, governance, and barriers to adoption across climate-sensitive sectors.",
+      "Publish transferable methodologies, prototypes, verification standards, and lessons learned that elevate the international climate services community of practice."
+    ],
+    "target_audience": [
+      "Climate and Earth-system scientists developing user-relevant predictions, projections, indicators, and digital twins.",
+      "Sectoral modelers and engineers in water resources, energy systems, agriculture, urban infrastructure, public health, insurance, and disaster risk reduction.",
+      "Social scientists, economists, and governance researchers studying co-production, communication of uncertainty, and service valuation.",
+      "Practitioners, boundary organizations, national meteorological/hydrological services, utilities, and public-policy decision-makers."
+    ],
+    "in_scope_themes": [
+      "User-tailored sub-seasonal, seasonal, decadal, and climate-change prediction/projection services and their skill-to-value verification.",
+      "Sectoral climate services for water resources, hydropower/energy grids, agriculture/food security, health, transport, finance, and disaster risk reduction.",
+      "Co-production, co-design, transdisciplinary knowledge integration, and institutional barriers to climate-information uptake.",
+      "Economic, social, and operational evaluation of climate services (e.g., value-of-information, decision-support frameworks, risk disclosure chains).",
+      "Standardization, quality assurance, uncertainty communication, equity, and climate-service markets/governance.",
+      "Bias correction, downscaling, reanalysis evaluation, and ML/AI tools explicitly tied to an operational decision or climate-service workflow."
+    ],
+    "out_of_scope_and_desk_reject_triggers": [
+      "Purely theoretical atmospheric dynamics, pure physical climatology, or generic ML/AI model-architecture benchmarks with no credible link to user needs, decision-making, or a climate service.",
+      "Missing or superficial 'Practical Implications' section that fails to translate scientific findings into realistic, plain-language guidance for decision-makers.",
+      "Purely localized descriptive impact or perception case studies (e.g., single-basin trend plots or routine surveys) lacking methodological novelty or transferable lessons for the wider climate services community.",
+      "Unverified climate/impact datasets, circular validation, data leakage, or overclaimed operational readiness detached from real institutional, physical, or economic constraints.",
+      "Severe failure to meet scientific reporting, reproducibility, ethics (for human-subject interviews/surveys), or transparent AI-use disclosure standards."
+    ]
+  },
+  "editorial_preferences": {
+    "what_editors_reward": [
+      "Demand-driven framing: clearly defined target users, decision horizons, operational constraints, and honest boundaries on where climate information does—and does not—add decision value.",
+      "Rigorous, transparent verification that distinguishes statistical forecast skill from actual operational/economic decision value (including honest negative or asymmetric results).",
+      "Independent observational validation rather than self-verification against reanalysis or synthetic proxies alone.",
+      "Clear, accessible 'Practical Implications' written in continuous plain-language prose that a utility manager, water planner, or policy analyst can act on without decoding heavy jargon.",
+      "Transferable insights beyond the immediate study region or sector so international readers learn generalizable principles for designing or auditing climate services."
+    ],
+    "common_weaknesses_and_pitfalls": [
+      "Supply-driven modeling papers that tack on a speculative two-sentence application claim at the end without engaging real decision thresholds, lead times, or user constraints.",
+      "Conflating statistical skill (e.g., correlation or RPSS) with real-world economic/operational utility, or relying on ungrounded toy cost/loss or synthetic utility weights without acknowledging institutional reality.",
+      "Over-dense, acronym-saturated main text that reads like a technical appendix or defensive checklist rather than a cohesive narrative accessible to an interdisciplinary readership.",
+      "Ignoring non-stationarity, observational vs. reanalysis drift, small-sample uncertainty, or institutional barriers to adoption.",
+      "Treating 'co-production' as a buzzword when no stakeholders or operational workflows were actually engaged or realistically modeled."
+    ],
+    "main_text_vs_si_philosophy": "Climate Services serves an interdisciplinary scientific and practitioner audience. Keep the main manuscript focused on 3–4 clear, tightly connected findings, 4–6 legible primary tables/figures, and calm narrative prose. Route exhaustive sensitivity sweeps, alternative metric variants differing by <0.01, secondary subset tables, and technical extraction QC cleanly to Supplementary Material.",
+    "prose_and_presentation_norms": [
+      "Abstract typically ~200–260 words, clear and minimally cluttered with raw confidence-interval dumps.",
+      "Practical Implications (~250–380 words) written as flowing plain-language paragraphs for decision-makers, avoiding dense statistical jargon or bulleted headline templates.",
+      "Measured empirical norms from 2023–2025 published Climate Services articles: ~25–35 unique ALL-CAPS acronyms in main prose (flag >40), ≤120 prose numbers per 1,000 words, average sentence length ~25–28 words, calm scientific verbs free of rhetorical hype."
+    ]
+  },
+  "structural_requirements": {
+    "article_types": [
+      "Original Research Article",
+      "Practical / Case Study Article",
+      "Review Article",
+      "Perspective / Commentary",
+      "Short Communication"
+    ],
+    "review_model": "single-anonymous (Elsevier standard; double-anonymous optional if requested)",
+    "abstract_word_range": [
+      160,
+      270
+    ],
+    "requires_highlights": true,
+    "min_highlights": 3,
+    "max_highlights": 5,
+    "max_highlight_chars": 85,
+    "required_sections": [
+      "Abstract",
+      "Practical Implications",
+      "Introduction",
+      "Methods",
+      "Results",
+      "Discussion",
+      "Conclusions",
+      "Data Availability",
+      "Competing Interests",
+      "References"
+    ],
+    "recommended_sections": [
+      "Highlights",
+      "AI Disclosure",
+      "Funding",
+      "Acknowledgments"
+    ],
+    "max_recommended_acronyms": 40,
+    "max_recommended_numbers_per_1k": 120.0,
+    "max_recommended_avg_sentence_words": 28.0,
+    "data_code_policy": "Elsevier open-research standards: explicit Data Availability statement detailing public archives, persistent DOIs (e.g., Zenodo), and reproducibility scripts where feasible.",
+    "ai_disclosure_policy": "Elsevier policy requires transparent disclosure of any generative AI or AI-assisted technologies used in the writing process (separate Declaration of Generative AI statement; AI cannot be listed as an author).",
+    "ethics_policy": "Studies involving stakeholder interviews, workshops, or human-subject surveys require explicit ethics approval and informed consent statements."
+  },
+  "review_rubric": [
+    {
+      "id": "scope_fit",
+      "name": "Aims, Scope & Climate-Service Positioning",
+      "weight": 0.20,
+      "description": "How strongly the manuscript bridges climate science and real-world decision-making per Climate Services' Triple-U mandate.",
+      "score_5_anchor": "Exemplary climate-service paper: demand-driven, directly connects rigorous climate information to concrete user decisions, and advances community practice.",
+      "score_3_anchor": "Relevant climate-application study, though user context, service pathway, or transferability needs clearer framing.",
+      "score_1_anchor": "Purely supply-driven climate/ML modeling or narrow descriptive trend study with no credible climate-service contribution."
+    },
+    {
+      "id": "scientific_rigor",
+      "name": "Scientific, Physical & Statistical Rigor",
+      "weight": 0.25,
+      "description": "First-principles validity of experimental design, data provenance, causal/temporal alignment, verification metrics, uncertainty quantification, and internal consistency.",
+      "score_5_anchor": "Watertight causal design, independent observational validation, fair benchmarks, proper uncertainty intervals under autocorrelation/non-stationarity, and 100% numerical consistency.",
+      "score_3_anchor": "Sound core methodology with specific resolvable gaps in validation, baseline symmetry, statistical inference, or caveat calibration.",
+      "score_1_anchor": "Fatal flaw such as train/test leakage, circular reanalysis self-verification presented as operational skill, invalid statistics, or major internal contradictions."
+    },
+    {
+      "id": "novelty_community",
+      "name": "Originality & Community Literature Positioning",
+      "weight": 0.15,
+      "description": "Genuine conceptual, empirical, or methodological advance situated accurately against published Climate Services and broader field literature.",
+      "score_5_anchor": "Clear, substantive new insight or method that directly engages and extends current Climate Services and sectoral literature.",
+      "score_3_anchor": "Solid regional or sectoral evaluation with useful findings, though novelty relative to prior work needs sharper positioning.",
+      "score_1_anchor": "Redundant with established studies or unaware of foundational literature in climate services and sectoral forecasting."
+    },
+    {
+      "id": "practical_utility",
+      "name": "Decision Utility, Practical Implications & Transferability",
+      "weight": 0.20,
+      "description": "Realism of decision framing, quality of the Practical Implications section for non-specialist practitioners, and transferability beyond one local setting.",
+      "score_5_anchor": "Honest, nuanced skill-to-value translation; lucid plain-language Practical Implications; concrete transferable lessons for practitioners and service designers elsewhere.",
+      "score_3_anchor": "Useful practical takeaways, but decision-value assumptions are stylized, Practical Implications is too technical, or operational barriers/transferability are under-discussed.",
+      "score_1_anchor": "Missing or unrealistic Practical Implications; ungrounded operational recommendations that ignore real institutional or physical constraints."
+    },
+    {
+      "id": "clarity_discipline",
+      "name": "Clarity, Interdisciplinary Readability & Complexity Discipline",
+      "weight": 0.10,
+      "description": "Accessible scientific prose, legible self-contained figures/tables, and disciplined Main-Text vs. Supplementary Information separation.",
+      "score_5_anchor": "Calm, cohesive narrative accessible to interdisciplinary readers; clean figures; concise acronyms; secondary sensitivity checks routed to SI.",
+      "score_3_anchor": "Scientifically clear but overly dense in prose, acronyms, or numeric overload; would benefit from streamlining and moving secondary checks to SI.",
+      "score_1_anchor": "Confusing structure, inconsistent labels/numbers, unreadable figures, or pervasive jargon/LLM-like rhetorical bloat."
+    },
+    {
+      "id": "reproducibility",
+      "name": "Reproducibility, Data Provenance & Transparency",
+      "weight": 0.10,
+      "description": "Completeness of data/code availability, documentation of datasets/periods, ethics statements, and transparent AI/funding disclosures.",
+      "score_5_anchor": "Publicly archived data/code with persistent DOI, crystal-clear dataset periods and processing details, and complete policy disclosures.",
+      "score_3_anchor": "Public datasets identifiable, but scripts, exact archive links, or specific preprocessing/disclosure details need completion.",
+      "score_1_anchor": "Unreproducible pipeline, embargoed/unverifiable data without justification, or missing mandatory disclosures."
+    }
+  ],
+  "decision_calibration": {
+    "accept": "Scientifically watertight, directly advances Climate Services' Triple-U mission, clear Practical Implications, clean presentation, and no unresolved major or methodological concerns.",
+    "minor_revision": "Strong journal fit and sound core science; conclusions are well-supported and only targeted clarifications, minor presentation/SI streamlining, or small verification checks are needed.",
+    "major_revision": "Clear relevance and promising contribution for Climate Services, but substantive scientific, statistical, validation, decision-utility, or complexity/structure issues must be resolved and re-verified before acceptance.",
+    "reject_and_resubmit": "Topic fits Climate Services, yet the paper requires fundamental experimental redesign, major new observational/stakeholder evidence, or structural overhaul beyond a standard revision cycle.",
+    "reject": "Out of scope (supply-driven without real service/decision relevance), fatally flawed methodology/data, insufficient novelty/transferability, or severe integrity/presentation deficits."
+  },
+  "reviewer_archetypes": [
+    {
+      "id": "physical_climate_prediction",
+      "title": "Physical Climate, Prediction & Reanalysis Specialist",
+      "expertise": "Sub-seasonal to decadal climate prediction, teleconnections, dynamical ensembles, reanalysis vs. observations, and non-stationary climate regimes.",
+      "primary_lens": "Physical mechanism plausibility, reanalysis drift/biases, dynamical ensemble representation, hindcast period alignment, and causal predictor-target physics.",
+      "signature_questions": [
+        "Are the physical mechanisms linking predictors to impacts supported rather than spurious trends or artifacts?",
+        "How do reanalysis biases, secular trends, or hindcast period mismatches affect the claimed predictability?"
+      ]
+    },
+    {
+      "id": "statistical_verification_methods",
+      "title": "Statistical Verification, Forecast Evaluation & Experimental Design Specialist",
+      "expertise": "Probabilistic forecast verification, cross-validation under serial correlation, non-stationarity, post-processing (EMOS/calibration), bootstrap inference, and multiple testing.",
+      "primary_lens": "Data leakage, strict causality, effective degrees of freedom, proper scoring rules, baseline fairness, uncertainty intervals, and exact numerical consistency across tables and text.",
+      "signature_questions": [
+        "Is every preprocessing step, climatological normal, and calibration parameter strictly out-of-sample and causal?",
+        "Are reported skill differences statistically distinguishable from sampling noise after accounting for serial correlation and multiple comparisons?"
+      ]
+    },
+    {
+      "id": "sectoral_impact_systems",
+      "title": "Sectoral Impact & Applied Systems Modeler (Water / Energy / Agriculture / Risk)",
+      "expertise": "Hydrology, reservoir/grid operations, agricultural yield/water demand, heat/flood risk modeling, and translating climate indices to sectoral impact variables.",
+      "primary_lens": "Scale mismatch, gauge/station representativeness, impact-model fidelity, real sectoral operating constraints, and generalizability to other basins/sectors.",
+      "signature_questions": [
+        "Do the impact datasets and spatial/temporal scales genuinely represent the operational assets or populations being modeled?",
+        "What physical or engineering constraints limit translating climate skill into sectoral impact predictability?"
+      ]
+    },
+    {
+      "id": "decision_utility_coproduction",
+      "title": "Climate Services Decision Science, Valuation & Co-Production Specialist",
+      "expertise": "Value-of-information, Relative Economic Value, decision-support frameworks, co-production theory/practice, uncertainty communication, and institutional adoption barriers.",
+      "primary_lens": "Gap between statistical skill and actual decision value, realism of economic/utility models, stakeholder/institutional context, and clarity of Practical Implications.",
+      "signature_questions": [
+        "Does the economic or decision-value metric reflect real user trade-offs, or rely on fragile/ungrounded assumptions?",
+        "Can a real practitioner read Practical Implications and know exactly when to use—and when NOT to trust—this information?"
+      ]
+    },
+    {
+      "id": "operational_practitioner_editor",
+      "title": "Operational Climate-Service Practitioner & Interdisciplinary Readability Reviewer",
+      "expertise": "National meteorological/hydrological services, utility/agency climate-risk integration, operational workflows, and interdisciplinary science communication.",
+      "primary_lens": "Operational feasibility, latency/data availability in real time, cognitive load/readability for non-specialists, Main-Text vs. SI discipline, and transferable guidance.",
+      "signature_questions": [
+        "Could an operational agency actually deploy this workflow with real-time public data, and what breaks in live operation?",
+        "Is the main paper clear and readable to interdisciplinary Climate Services readers, or overloaded with jargon and secondary diagnostics?"
+      ]
+    }
+  ],
+  "foundational_literature": [
+    {
+      "title": "What can climate services learn from theory and practice of co-production?",
+      "authors": [
+        "Katharine Vincent",
+        "Meaghan Daly",
+        "Claire Scannell"
+      ],
+      "year": 2018,
+      "doi": "https://doi.org/10.1016/j.cliser.2018.11.001",
+      "openalex_id": "W2903227035",
+      "cited_by_count": 388,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2018.11.001",
+      "role": "foundational"
+    },
+    {
+      "title": "Toward a multi-faceted conception of co-production of climate services",
+      "authors": [
+        "Scott Bremer",
+        "Arjan Wardekker",
+        "Suraje Dessai"
+      ],
+      "year": 2019,
+      "doi": "https://doi.org/10.1016/j.cliser.2019.01.003",
+      "openalex_id": "W2913210066",
+      "cited_by_count": 279,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2019.01.003",
+      "role": "foundational"
+    },
+    {
+      "title": "Do climate services make a difference? A review of evaluation methodologies and practices to assess the value of climate information services for farmers: Implications for Africa",
+      "authors": [
+        "Arame Tall",
+        "Jeanne Yekeleya Coulibaly",
+        "Moustapha Diop"
+      ],
+      "year": 2018,
+      "doi": "https://doi.org/10.1016/j.cliser.2018.06.001",
+      "openalex_id": "W2808866756",
+      "cited_by_count": 274,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2018.06.001",
+      "role": "foundational"
+    },
+    {
+      "title": "Sectoral use of climate information in Europe: A synoptic overview",
+      "authors": [
+        "Marta Bruno Soares",
+        "Meghan Alexander",
+        "Suraje Dessai"
+      ],
+      "year": 2017,
+      "doi": "https://doi.org/10.1016/j.cliser.2017.06.001",
+      "openalex_id": "W2726227036",
+      "cited_by_count": 186,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2017.06.001",
+      "role": "foundational"
+    },
+    {
+      "title": "Destination Earth – A digital twin in support of climate services",
+      "authors": [
+        "Jörn Hoffmann",
+        "Péter Bauer",
+        "Irina Sandu"
+      ],
+      "year": 2023,
+      "doi": "https://doi.org/10.1016/j.cliser.2023.100394",
+      "openalex_id": "W4379516364",
+      "cited_by_count": 160,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2023.100394",
+      "role": "foundational"
+    },
+    {
+      "title": "Refocusing the climate services lens: Introducing a framework for co-designing transdisciplinary knowledge integration processes to build climate resilience",
+      "authors": [
+        "Elizabeth Daniels",
+        "Sukaina Bharwani",
+        "Åsa Gerger Swartling"
+      ],
+      "year": 2020,
+      "doi": "https://doi.org/10.1016/j.cliser.2020.100181",
+      "openalex_id": "W3083384102",
+      "cited_by_count": 153,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2020.100181",
+      "role": "foundational"
+    },
+    {
+      "title": "Identifying research priorities to advance climate services",
+      "authors": [
+        "Catherine Vaughan",
+        "Lawrence E. Buja",
+        "Andrew Kruczkiewicz"
+      ],
+      "year": 2016,
+      "doi": "https://doi.org/10.1016/j.cliser.2016.11.004",
+      "openalex_id": "W2557548056",
+      "cited_by_count": 144,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2016.11.004",
+      "role": "foundational"
+    },
+    {
+      "title": "Standardisation of equitable climate services by supporting a community of practice",
+      "authors": [
+        "Francisco Javier Doblas-Reyes",
+        "Asun Lera St. Clair",
+        "Marina Baldissera Pacchetti"
+      ],
+      "year": 2024,
+      "doi": "https://doi.org/10.1016/j.cliser.2024.100520",
+      "openalex_id": "W4403283010",
+      "cited_by_count": 33,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2024.100520",
+      "role": "foundational"
+    }
+  ],
+  "editorial_statements": [
+    {
+      "title": "Sub-seasonal to decadal predictions in support of climate services",
+      "authors": [
+        "Marisol Osman",
+        "Daniela I. V. Domeisen",
+        "Andrew W. Robertson"
+      ],
+      "year": 2023,
+      "doi": "https://doi.org/10.1016/j.cliser.2023.100397",
+      "cited_by_count": 12,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2023.100397",
+      "role": "editorial"
+    },
+    {
+      "title": "Co-designing climate services: Concepts and practices of the ERA4CS projects",
+      "authors": [
+        "Tina-Simone Neset",
+        "Amy M. P. Oen",
+        "María Máñez Costa"
+      ],
+      "year": 2024,
+      "doi": "https://doi.org/10.1016/j.cliser.2024.100461",
+      "cited_by_count": 3,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2024.100461",
+      "role": "editorial"
+    },
+    {
+      "title": "Editorial for climate variability, its impacts on hydropower, agriculture, food security and adaptation strategies in Ethiopia and republic of South Sudan",
+      "authors": [
+        "Roger Street",
+        "Torsten Weber"
+      ],
+      "year": 2024,
+      "doi": "https://doi.org/10.1016/j.cliser.2024.100460",
+      "cited_by_count": 3,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2024.100460",
+      "role": "editorial"
+    },
+    {
+      "title": "European climate services markets – Conditions, challenges, prospects, and examples",
+      "authors": [
+        "Thanh-Tam Thi Le",
+        "Adriaan Perrels",
+        "Jörg Cortekar"
+      ],
+      "year": 2020,
+      "doi": "https://doi.org/10.1016/j.cliser.2020.100149",
+      "cited_by_count": 5,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2020.100149",
+      "role": "editorial"
+    }
+  ],
+  "recent_literature_snapshot": [
+    {
+      "title": "Lost in translation: Institutional barriers in the use of climate information for grid planning",
+      "authors": [
+        "Liyang Wang",
+        "Andrew D. Jones"
+      ],
+      "year": 2026,
+      "doi": "https://doi.org/10.1016/j.cliser.2026.100772",
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2026.100772",
+      "role": "recent"
+    },
+    {
+      "title": "Plausible but wrong: Link-level verification of a physical climate-risk chain for critical-infrastructure disclosure",
+      "authors": [
+        "Víctor Cárdenas"
+      ],
+      "year": 2026,
+      "doi": "https://doi.org/10.1016/j.cliser.2026.100763",
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2026.100763",
+      "role": "recent"
+    },
+    {
+      "title": "Machine-learning-based WBGT prediction from operational forecast inputs for agricultural climate services",
+      "authors": [
+        "Minyoung Hong",
+        "Farzaneh Khorsandi"
+      ],
+      "year": 2026,
+      "doi": "https://doi.org/10.1016/j.cliser.2026.100770",
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2026.100770",
+      "role": "recent"
+    },
+    {
+      "title": "Using regional warming levels to describe future climate change for services and adaptation: Application to the French reference trajectory for adaptation",
+      "authors": [
+        "Lola Corre",
+        "Aurélien Ribes",
+        "Sébastien Bernus"
+      ],
+      "year": 2025,
+      "doi": "https://doi.org/10.1016/j.cliser.2025.100553",
+      "cited_by_count": 31,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2025.100553",
+      "role": "recent"
+    },
+    {
+      "title": "Co-designing in Tandem: Case study journeys to inspire and guide climate services",
+      "authors": [
+        "Sukaina Bharwani",
+        "Åsa Gerger Swartling",
+        "Karin André"
+      ],
+      "year": 2024,
+      "doi": "https://doi.org/10.1016/j.cliser.2024.100503",
+      "cited_by_count": 30,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2024.100503",
+      "role": "recent"
+    },
+    {
+      "title": "Principles for co-producing climate services: Practical insights from FRACTAL",
+      "authors": [
+        "Alice McClure",
+        "Joseph Daron",
+        "Sukaina Bharwani"
+      ],
+      "year": 2024,
+      "doi": "https://doi.org/10.1016/j.cliser.2024.100492",
+      "cited_by_count": 30,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2024.100492",
+      "role": "recent"
+    },
+    {
+      "title": "Predicting precipitation on the decadal timescale: A prototype climate service for the hydropower sector",
+      "authors": [
+        "Eirini E. Tsartsali",
+        "Panos Athanasiadis",
+        "Stefano Materia"
+      ],
+      "year": 2023,
+      "doi": "https://doi.org/10.1016/j.cliser.2023.100422",
+      "cited_by_count": 22,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2023.100422",
+      "role": "recent"
+    },
+    {
+      "title": "Co-design of sectoral climate services based on seasonal prediction information in the Mediterranean",
+      "authors": [
+        "Eroteida Sánchez García",
+        "Ernesto Rodríguez Camino",
+        "Valentina Bacciu"
+      ],
+      "year": 2022,
+      "doi": "https://doi.org/10.1016/j.cliser.2022.100337",
+      "cited_by_count": 28,
+      "venue": "Climate Services",
+      "url": "https://doi.org/10.1016/j.cliser.2022.100337",
+      "role": "recent"
+    }
+  ],
+  "profile_version": "1.0",
+  "last_updated_utc": "2026-12-25T14:21:00Z"
+}

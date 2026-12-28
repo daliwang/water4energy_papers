@@ -1,0 +1,590 @@
+\begin{thebibliography}{58}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Anghileri et~al.(2016)Anghileri, Voisin, Castelletti, Pianosi,
+  Nijssen and Lettenmaier}]{anghileri2016}
+\bibinfo{author}{Anghileri, D.}, \bibinfo{author}{Voisin, N.},
+  \bibinfo{author}{Castelletti, A.}, \bibinfo{author}{Pianosi, F.},
+  \bibinfo{author}{Nijssen, B.}, \bibinfo{author}{Lettenmaier, D.P.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Value of long-term streamflow forecasts to reservoir
+  operations for water supply in snow-dominated river catchments}.
+\newblock \bibinfo{journal}{Water Resour. Res.} \bibinfo{volume}{52},
+  \bibinfo{pages}{4209--4225}.
+\newblock \DOIprefix\doi{10.1002/2015WR017864}.
+%Type = Article
+\bibitem[{Arguez and Vose(2011)}]{arguez2011normals}
+\bibinfo{author}{Arguez, A.}, \bibinfo{author}{Vose, R.S.},
+  \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{The definition of the standard {WMO} climate normal:
+  The key to deriving alternative climate normals}.
+\newblock \bibinfo{journal}{Bull. Amer. Meteor. Soc.} \bibinfo{volume}{92},
+  \bibinfo{pages}{699--704}.
+\newblock \DOIprefix\doi{10.1175/2010BAMS2955.1}.
+%Type = Article
+\bibitem[{Balsamo et~al.(2009)Balsamo, Beljaars, Scipal, Viterbo, van~den Hurk,
+  Hirschi et~al.}]{balsamo2009htessel}
+\bibinfo{author}{Balsamo, G.}, \bibinfo{author}{Beljaars, A.},
+  \bibinfo{author}{Scipal, K.}, \bibinfo{author}{Viterbo, P.},
+  \bibinfo{author}{van~den Hurk, B.}, \bibinfo{author}{Hirschi, M.}, et~al.,
+  \bibinfo{year}{2009}.
+\newblock \bibinfo{title}{A revised hydrology for the {ECMWF} model:
+  Verification from field site to terrestrial water storage and impact in the
+  {I}ntegrated {F}orecast {S}ystem}.
+\newblock \bibinfo{journal}{J. Hydrometeorol.} \bibinfo{volume}{10},
+  \bibinfo{pages}{623--643}.
+\newblock \DOIprefix\doi{10.1175/2008JHM1068.1}.
+%Type = Article
+\bibitem[{Barnston et~al.(1997)Barnston, Chelliah and
+  Goldenberg}]{barnston1997nino34}
+\bibinfo{author}{Barnston, A.G.}, \bibinfo{author}{Chelliah, M.},
+  \bibinfo{author}{Goldenberg, S.B.}, \bibinfo{year}{1997}.
+\newblock \bibinfo{title}{Documentation of a highly {ENSO}-related {SST} region
+  in the equatorial {P}acific}.
+\newblock \bibinfo{journal}{Atmosphere-Ocean} \bibinfo{volume}{35},
+  \bibinfo{pages}{367--383}.
+\newblock \DOIprefix\doi{10.1080/07055900.1997.9649597}.
+%Type = Article
+\bibitem[{Barnston et~al.(2012)Barnston, Tippett, L'Heureux, Li and
+  DeWitt}]{barnston2012cfsv2}
+\bibinfo{author}{Barnston, A.G.}, \bibinfo{author}{Tippett, M.K.},
+  \bibinfo{author}{L'Heureux, M.L.}, \bibinfo{author}{Li, S.},
+  \bibinfo{author}{DeWitt, D.G.}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Skill of real-time seasonal {ENSO} model predictions
+  during 2002--11: Is our capability increasing?}
+\newblock \bibinfo{journal}{Bull. Amer. Meteor. Soc.} \bibinfo{volume}{93},
+  \bibinfo{pages}{631--651}.
+\newblock \DOIprefix\doi{10.1175/BAMS-D-11-00111.1}.
+%Type = Article
+\bibitem[{Becker et~al.(2014)Becker, van~den Dool and Zhang}]{becker2014nmme}
+\bibinfo{author}{Becker, E.}, \bibinfo{author}{van~den Dool, H.},
+  \bibinfo{author}{Zhang, Q.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Predictability and forecast skill in {NMME}}.
+\newblock \bibinfo{journal}{J. Climate} \bibinfo{volume}{27},
+  \bibinfo{pages}{5891--5906}.
+\newblock \DOIprefix\doi{10.1175/JCLI-D-13-00597.1}.
+%Type = Article
+\bibitem[{Becker et~al.(2020)Becker, Kirtman and Pegion}]{becker2020nmme}
+\bibinfo{author}{Becker, E.}, \bibinfo{author}{Kirtman, B.P.},
+  \bibinfo{author}{Pegion, K.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Evolution of the {North American Multi-Model
+  Ensemble}}.
+\newblock \bibinfo{journal}{Geophysical Research Letters} \bibinfo{volume}{47},
+  \bibinfo{pages}{e2020GL087408}.
+\newblock \DOIprefix\doi{10.1029/2020GL087408}.
+%Type = Article
+\bibitem[{Benjamini and Hochberg(1995)}]{benjamini1995fdr}
+\bibinfo{author}{Benjamini, Y.}, \bibinfo{author}{Hochberg, Y.},
+  \bibinfo{year}{1995}.
+\newblock \bibinfo{title}{Controlling the false discovery rate: A practical and
+  powerful approach to multiple testing}.
+\newblock \bibinfo{journal}{J. Roy. Stat. Soc. B} \bibinfo{volume}{57},
+  \bibinfo{pages}{289--300}.
+\newblock \DOIprefix\doi{10.1111/j.2517-6161.1995.tb02031.x}.
+%Type = Article
+\bibitem[{Bogner et~al.(2012)Bogner, Pappenberger and Cloke}]{bogner2012nqt}
+\bibinfo{author}{Bogner, K.}, \bibinfo{author}{Pappenberger, F.},
+  \bibinfo{author}{Cloke, H.L.}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Technical {N}ote: The normal quantile transformation
+  and its application in a flood forecasting system}.
+\newblock \bibinfo{journal}{Hydrol. Earth Syst. Sci.} \bibinfo{volume}{16},
+  \bibinfo{pages}{1085--1094}.
+\newblock \DOIprefix\doi{10.5194/hess-16-1085-2012}.
+%Type = Article
+\bibitem[{Brier(1950)}]{brier1950}
+\bibinfo{author}{Brier, G.W.}, \bibinfo{year}{1950}.
+\newblock \bibinfo{title}{Verification of forecasts expressed in terms of
+  probability}.
+\newblock \bibinfo{journal}{Mon. Wea. Rev.} \bibinfo{volume}{78},
+  \bibinfo{pages}{1--3}.
+\newblock \DOIprefix\doi{10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2}.
+%Type = Article
+\bibitem[{Day(1985)}]{day1985esp}
+\bibinfo{author}{Day, G.N.}, \bibinfo{year}{1985}.
+\newblock \bibinfo{title}{Extended streamflow forecasting using {NWSRFS}}.
+\newblock \bibinfo{journal}{J. Water Resour. Plann. Manage.}
+  \bibinfo{volume}{111}, \bibinfo{pages}{157--170}.
+\newblock \DOIprefix\doi{10.1061/(ASCE)0733-9496(1985)111:2(157)}.
+%Type = Article
+\bibitem[{Delworth et~al.(2020)Delworth, Cooke, Adcroft, Bushuk, Chen, Dunne,
+  Ginoux, Gudgel, Hallberg, Harris, Harrison, Johnson, Kapnick, Lin, Lu,
+  Malyshev, Milly, Murakami, Naik, Pascale, Paynter, Rosati, Schwarzkopf,
+  Shevliakova, Underwood, Wittenberg, Xiang, Yang, Zeng, Zhang, Zhang and
+  Zhao}]{delworth2020spear}
+\bibinfo{author}{Delworth, T.L.}, \bibinfo{author}{Cooke, W.F.},
+  \bibinfo{author}{Adcroft, A.}, \bibinfo{author}{Bushuk, M.},
+  \bibinfo{author}{Chen, J.H.}, \bibinfo{author}{Dunne, K.A.},
+  \bibinfo{author}{Ginoux, P.}, \bibinfo{author}{Gudgel, R.},
+  \bibinfo{author}{Hallberg, R.W.}, \bibinfo{author}{Harris, L.},
+  \bibinfo{author}{Harrison, M.J.}, \bibinfo{author}{Johnson, N.},
+  \bibinfo{author}{Kapnick, S.B.}, \bibinfo{author}{Lin, S.J.},
+  \bibinfo{author}{Lu, F.}, \bibinfo{author}{Malyshev, S.},
+  \bibinfo{author}{Milly, P.C.}, \bibinfo{author}{Murakami, H.},
+  \bibinfo{author}{Naik, V.}, \bibinfo{author}{Pascale, S.},
+  \bibinfo{author}{Paynter, D.}, \bibinfo{author}{Rosati, A.},
+  \bibinfo{author}{Schwarzkopf, M.D.}, \bibinfo{author}{Shevliakova, E.},
+  \bibinfo{author}{Underwood, S.}, \bibinfo{author}{Wittenberg, A.T.},
+  \bibinfo{author}{Xiang, B.}, \bibinfo{author}{Yang, X.},
+  \bibinfo{author}{Zeng, F.}, \bibinfo{author}{Zhang, H.},
+  \bibinfo{author}{Zhang, L.}, \bibinfo{author}{Zhao, M.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{SPEAR}: The next generation {GFDL} modeling system
+  for seasonal to multidecadal prediction and projection}.
+\newblock \bibinfo{journal}{Journal of Advances in Modeling Earth Systems}
+  \bibinfo{volume}{12}, \bibinfo{pages}{e2019MS001895}.
+\newblock \DOIprefix\doi{10.1029/2019MS001895}.
+%Type = Article
+\bibitem[{Epstein(1969)}]{epstein1969rps}
+\bibinfo{author}{Epstein, E.S.}, \bibinfo{year}{1969}.
+\newblock \bibinfo{title}{A scoring system for probability forecasts of ranked
+  categories}.
+\newblock \bibinfo{journal}{J. Appl. Meteor.} \bibinfo{volume}{8},
+  \bibinfo{pages}{985--987}.
+\newblock \DOIprefix\doi{10.1175/1520-0450(1969)008<0985:ASSFPF>2.0.CO;2}.
+%Type = Article
+\bibitem[{Fan and van~den Dool(2004)}]{fan2004cpcsoil}
+\bibinfo{author}{Fan, Y.}, \bibinfo{author}{van~den Dool, H.},
+  \bibinfo{year}{2004}.
+\newblock \bibinfo{title}{Climate {Prediction} {Center} global monthly soil
+  moisture data set at $0.5^\circ$ resolution for 1948 to present}.
+\newblock \bibinfo{journal}{Journal of Geophysical Research: Atmospheres}
+  \bibinfo{volume}{109}, \bibinfo{pages}{D10102}.
+\newblock \DOIprefix\doi{10.1029/2003JD004345}.
+%Type = Article
+\bibitem[{Ferro(2014)}]{ferro2014fair}
+\bibinfo{author}{Ferro, C.A.T.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Fair scores for ensemble forecasts}.
+\newblock \bibinfo{journal}{Quart. J. Roy. Meteor. Soc.} \bibinfo{volume}{140},
+  \bibinfo{pages}{1917--1923}.
+\newblock \DOIprefix\doi{10.1002/qj.2270}.
+%Type = Article
+\bibitem[{Gneiting et~al.(2005)Gneiting, Raftery, Westveld and
+  Goldman}]{gneiting2005emos}
+\bibinfo{author}{Gneiting, T.}, \bibinfo{author}{Raftery, A.E.},
+  \bibinfo{author}{Westveld, A.H.}, \bibinfo{author}{Goldman, T.},
+  \bibinfo{year}{2005}.
+\newblock \bibinfo{title}{Calibrated probabilistic forecasting using ensemble
+  model output statistics and minimum {CRPS} estimation}.
+\newblock \bibinfo{journal}{Mon. Wea. Rev.} \bibinfo{volume}{133},
+  \bibinfo{pages}{1098--1118}.
+\newblock \DOIprefix\doi{10.1175/MWR2904.1}.
+%Type = Article
+\bibitem[{Goodess et~al.(2019)Goodess, Troccoli, Acton, A{\~n}el, Bett,
+  Brayshaw et~al.}]{goodess2019}
+\bibinfo{author}{Goodess, C.M.}, \bibinfo{author}{Troccoli, A.},
+  \bibinfo{author}{Acton, C.}, \bibinfo{author}{A{\~n}el, J.A.},
+  \bibinfo{author}{Bett, P.E.}, \bibinfo{author}{Brayshaw, D.J.}, et~al.,
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Advancing climate services for the {E}uropean
+  renewable energy sector through capacity building and user engagement}.
+\newblock \bibinfo{journal}{Climate Services} \bibinfo{volume}{16},
+  \bibinfo{pages}{100139}.
+\newblock \DOIprefix\doi{10.1016/j.cliser.2019.100139}.
+%Type = Article
+\bibitem[{Heidke(1926)}]{heidke1926}
+\bibinfo{author}{Heidke, P.}, \bibinfo{year}{1926}.
+\newblock \bibinfo{title}{Berechnung des {E}rfolges und der {G}{\"u}te der
+  {W}indst{\"a}rkevorhersagen im {S}turmwarnungsdienst}.
+\newblock \bibinfo{journal}{Geogr. Ann.} \bibinfo{volume}{8},
+  \bibinfo{pages}{301--349}.
+\newblock \DOIprefix\doi{10.1080/20014422.1926.11881138}.
+%Type = Article
+\bibitem[{Hersbach et~al.(2020)}]{hersbach2020era5}
+\bibinfo{author}{Hersbach, H.}, et~al., \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{The {ERA5} global reanalysis}.
+\newblock \bibinfo{journal}{Quart. J. Roy. Meteor. Soc.} \bibinfo{volume}{146},
+  \bibinfo{pages}{1999--2049}.
+\newblock \DOIprefix\doi{10.1002/qj.3803}.
+%Type = Article
+\bibitem[{Hong et~al.(2025)Hong, Kim, Lopez, Lee, Mercer and
+  Johnson}]{hong2025enso}
+\bibinfo{author}{Hong, J.S.}, \bibinfo{author}{Kim, D.},
+  \bibinfo{author}{Lopez, H.}, \bibinfo{author}{Lee, S.K.},
+  \bibinfo{author}{Mercer, A.}, \bibinfo{author}{Johnson, N.C.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Projected increase in {ENSO}-induced {US} winter
+  extreme hydroclimate events in {SPEAR} large ensemble simulation}.
+\newblock \bibinfo{journal}{npj Climate Atmos. Sci.} \bibinfo{volume}{8},
+  \bibinfo{pages}{84}.
+\newblock \DOIprefix\doi{10.1038/s41612-025-00972-7}.
+%Type = Article
+\bibitem[{Huang et~al.(1996a)Huang, van~den Dool and Barnston}]{huang1996ocn}
+\bibinfo{author}{Huang, J.}, \bibinfo{author}{van~den Dool, H.M.},
+  \bibinfo{author}{Barnston, A.G.}, \bibinfo{year}{1996}a.
+\newblock \bibinfo{title}{Long-lead seasonal temperature prediction using
+  {O}ptimal {C}limate {N}ormals}.
+\newblock \bibinfo{journal}{J. Climate} \bibinfo{volume}{9},
+  \bibinfo{pages}{809--817}.
+\newblock \DOIprefix\doi{10.1175/1520-0442(1996)009<0809:LLSTPU>2.0.CO;2}.
+%Type = Article
+\bibitem[{Huang et~al.(1996b)Huang, van~den Dool and
+  Georgarakos}]{huang1996leaky}
+\bibinfo{author}{Huang, J.}, \bibinfo{author}{van~den Dool, H.M.},
+  \bibinfo{author}{Georgarakos, K.P.}, \bibinfo{year}{1996}b.
+\newblock \bibinfo{title}{Analysis of model-calculated soil moisture over the
+  {United States} (1931--1993) and applications to long-range temperature
+  forecasts}.
+\newblock \bibinfo{journal}{Journal of Climate} \bibinfo{volume}{9},
+  \bibinfo{pages}{1350--1362}.
+\newblock \DOIprefix\doi{10.1175/1520-0442(1996)009<1350:AOMCSM>2.0.CO;2}.
+%Type = Article
+\bibitem[{Hurrell(1995)}]{hurrell1995nao}
+\bibinfo{author}{Hurrell, J.W.}, \bibinfo{year}{1995}.
+\newblock \bibinfo{title}{Decadal trends in the {N}orth {A}tlantic
+  {O}scillation: Regional temperatures and precipitation}.
+\newblock \bibinfo{journal}{Science} \bibinfo{volume}{269},
+  \bibinfo{pages}{676--679}.
+\newblock \DOIprefix\doi{10.1126/science.269.5224.676}.
+%Type = Article
+\bibitem[{Infanti and Kirtman(2016)}]{infanti2016ccsm4}
+\bibinfo{author}{Infanti, J.M.}, \bibinfo{author}{Kirtman, B.P.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Prediction and predictability of land and atmosphere
+  initialized {CCSM4} climate forecasts over {North America}}.
+\newblock \bibinfo{journal}{Journal of Geophysical Research: Atmospheres}
+  \bibinfo{volume}{121}, \bibinfo{pages}{12690--12701}.
+\newblock \DOIprefix\doi{10.1002/2016JD024932}.
+%Type = Article
+\bibitem[{Johnson et~al.(2019)}]{johnson2019seas5}
+\bibinfo{author}{Johnson, S.J.}, et~al., \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{{SEAS5}: The new {ECMWF} seasonal forecast system}.
+\newblock \bibinfo{journal}{Geosci. Model Dev.} \bibinfo{volume}{12},
+  \bibinfo{pages}{1087--1117}.
+\newblock \DOIprefix\doi{10.5194/gmd-12-1087-2019}.
+%Type = Article
+\bibitem[{Kelly and Krzysztofowicz(1997)}]{kelly1997nqt}
+\bibinfo{author}{Kelly, K.S.}, \bibinfo{author}{Krzysztofowicz, R.},
+  \bibinfo{year}{1997}.
+\newblock \bibinfo{title}{A bivariate meta-{G}aussian density for use in
+  hydrology}.
+\newblock \bibinfo{journal}{Stoch. Hydrol. Hydraul.} \bibinfo{volume}{11},
+  \bibinfo{pages}{17--31}.
+\newblock \DOIprefix\doi{10.1007/BF02428423}.
+%Type = Article
+\bibitem[{Kirtman et~al.(2014)}]{kirtman2014nmme}
+\bibinfo{author}{Kirtman, B.P.}, et~al., \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{The {N}orth {A}merican {M}ultimodel {E}nsemble:
+  Phase-1 seasonal-to-interannual prediction; {P}hase-2 toward developing
+  intraseasonal prediction}.
+\newblock \bibinfo{journal}{Bull. Amer. Meteor. Soc.} \bibinfo{volume}{95},
+  \bibinfo{pages}{585--601}.
+\newblock \DOIprefix\doi{10.1175/BAMS-D-12-00050.1}.
+%Type = Article
+\bibitem[{Koster et~al.(2010)Koster, Mahanama, Livneh, Lettenmaier and
+  Reichle}]{koster2010streamflow}
+\bibinfo{author}{Koster, R.D.}, \bibinfo{author}{Mahanama, S.P.P.},
+  \bibinfo{author}{Livneh, B.}, \bibinfo{author}{Lettenmaier, D.P.},
+  \bibinfo{author}{Reichle, R.H.}, \bibinfo{year}{2010}.
+\newblock \bibinfo{title}{Skill in streamflow forecasts derived from
+  large-scale estimates of soil moisture and snow}.
+\newblock \bibinfo{journal}{Nature Geoscience} \bibinfo{volume}{3},
+  \bibinfo{pages}{613--616}.
+\newblock \DOIprefix\doi{10.1038/ngeo944}.
+%Type = Article
+\bibitem[{K{\"u}nsch(1989)}]{kunsch1989mbb}
+\bibinfo{author}{K{\"u}nsch, H.R.}, \bibinfo{year}{1989}.
+\newblock \bibinfo{title}{The jackknife and the bootstrap for general
+  stationary observations}.
+\newblock \bibinfo{journal}{Ann. Statist.} \bibinfo{volume}{17},
+  \bibinfo{pages}{1217--1241}.
+\newblock \DOIprefix\doi{10.1214/aos/1176347265}.
+%Type = Article
+\bibitem[{Lin et~al.(2020)Lin, Merryfield, Muncaster, Smith, Markovic, Dupont,
+  Roy, Lemieux, Dirkson, Kharin, Lee, Charron and Erfani}]{lin2020cansips}
+\bibinfo{author}{Lin, H.}, \bibinfo{author}{Merryfield, W.J.},
+  \bibinfo{author}{Muncaster, R.}, \bibinfo{author}{Smith, G.C.},
+  \bibinfo{author}{Markovic, M.}, \bibinfo{author}{Dupont, F.},
+  \bibinfo{author}{Roy, F.}, \bibinfo{author}{Lemieux, J.F.},
+  \bibinfo{author}{Dirkson, A.}, \bibinfo{author}{Kharin, V.V.},
+  \bibinfo{author}{Lee, W.S.}, \bibinfo{author}{Charron, M.},
+  \bibinfo{author}{Erfani, A.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{The {Canadian Seasonal to Interannual Prediction
+  System} version 2 ({CanSIPSv2})}.
+\newblock \bibinfo{journal}{Weather and Forecasting} \bibinfo{volume}{35},
+  \bibinfo{pages}{1317--1343}.
+\newblock \DOIprefix\doi{10.1175/WAF-D-19-0259.1}.
+%Type = Techreport
+\bibitem[{Lins(2012)}]{lins2012hcdn}
+\bibinfo{author}{Lins, H.F.}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{{USGS} {H}ydro-{C}limatic {D}ata {N}etwork 2009
+  ({HCDN-2009})}.
+\newblock \bibinfo{type}{Fact Sheet} \bibinfo{number}{2012-3047}. U.S.
+  Geological Survey.
+\newblock \DOIprefix\doi{10.3133/fs20123047}.
+%Type = Article
+\bibitem[{Livezey et~al.(2007)Livezey, Vinnikov, Timofeyeva, Tinker and van~den
+  Dool}]{livezey2007normals}
+\bibinfo{author}{Livezey, R.E.}, \bibinfo{author}{Vinnikov, K.Y.},
+  \bibinfo{author}{Timofeyeva, M.M.}, \bibinfo{author}{Tinker, R.},
+  \bibinfo{author}{van~den Dool, H.M.}, \bibinfo{year}{2007}.
+\newblock \bibinfo{title}{Estimation and extrapolation of climate normals and
+  climatic trends}.
+\newblock \bibinfo{journal}{J. Appl. Meteor. Climatol.} \bibinfo{volume}{46},
+  \bibinfo{pages}{1759--1776}.
+\newblock \DOIprefix\doi{10.1175/2007JAMC1666.1}.
+%Type = Article
+\bibitem[{McCullagh(1980)}]{mccullagh1980ordinal}
+\bibinfo{author}{McCullagh, P.}, \bibinfo{year}{1980}.
+\newblock \bibinfo{title}{Regression models for ordinal data}.
+\newblock \bibinfo{journal}{J. Roy. Stat. Soc. B} \bibinfo{volume}{42},
+  \bibinfo{pages}{109--127}.
+\newblock \DOIprefix\doi{10.1111/j.2517-6161.1980.tb01109.x}.
+%Type = Article
+\bibitem[{Molod et~al.(2020)Molod, Hackert, Vikhliaev, Zhao, Barahona,
+  Vernieres, Borovikov, Kovach, Marshak, Schubert, Li, Lim, Andrews, Cullather,
+  Koster, Achuthavarier, Carton, Coy, Friere, Longo, Nakada and
+  Pawson}]{molod2020geos}
+\bibinfo{author}{Molod, A.}, \bibinfo{author}{Hackert, E.},
+  \bibinfo{author}{Vikhliaev, Y.}, \bibinfo{author}{Zhao, B.},
+  \bibinfo{author}{Barahona, D.}, \bibinfo{author}{Vernieres, G.},
+  \bibinfo{author}{Borovikov, A.}, \bibinfo{author}{Kovach, R.M.},
+  \bibinfo{author}{Marshak, J.}, \bibinfo{author}{Schubert, S.},
+  \bibinfo{author}{Li, Z.}, \bibinfo{author}{Lim, Y.K.},
+  \bibinfo{author}{Andrews, L.C.}, \bibinfo{author}{Cullather, R.},
+  \bibinfo{author}{Koster, R.}, \bibinfo{author}{Achuthavarier, D.},
+  \bibinfo{author}{Carton, J.}, \bibinfo{author}{Coy, L.},
+  \bibinfo{author}{Friere, J.L.M.}, \bibinfo{author}{Longo, K.M.},
+  \bibinfo{author}{Nakada, K.}, \bibinfo{author}{Pawson, S.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{GEOS-S2S} version 2: The {GMAO} high-resolution
+  coupled model and assimilation system for seasonal prediction}.
+\newblock \bibinfo{journal}{Journal of Geophysical Research: Atmospheres}
+  \bibinfo{volume}{125}, \bibinfo{pages}{e2019JD031767}.
+\newblock \DOIprefix\doi{10.1029/2019JD031767}.
+%Type = Article
+\bibitem[{Murphy(1973)}]{murphy1973}
+\bibinfo{author}{Murphy, A.H.}, \bibinfo{year}{1973}.
+\newblock \bibinfo{title}{A new vector partition of the probability score}.
+\newblock \bibinfo{journal}{J. Appl. Meteor.} \bibinfo{volume}{12},
+  \bibinfo{pages}{595--600}.
+\newblock \DOIprefix\doi{10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2}.
+%Type = Misc
+\bibitem[{{NOAA Climate Prediction Center}(2026)}]{cpc-oni}
+\bibinfo{author}{{NOAA Climate Prediction Center}}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Oceanic {N}i{\~n}o {I}ndex ({ONI})}.
+\newblock
+  \bibinfo{howpublished}{\url{https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt}}.
+\newblock \bibinfo{note}{Accessed August 2026}.
+%Type = Misc
+\bibitem[{{NOAA Physical Sciences Laboratory}(2026)}]{psl-nao}
+\bibinfo{author}{{NOAA Physical Sciences Laboratory}}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Monthly {N}orth {A}tlantic {O}scillation ({NAO})
+  index time series (from {NOAA CPC})}.
+\newblock
+  \bibinfo{howpublished}{\url{https://psl.noaa.gov/data/timeseries/month/}}.
+\newblock \bibinfo{note}{Accessed August 2026}.
+%Type = Article
+\bibitem[{O'Lenic et~al.(2008)O'Lenic, Unger, Halpert and
+  Pelman}]{olenic2008cpc}
+\bibinfo{author}{O'Lenic, E.A.}, \bibinfo{author}{Unger, D.A.},
+  \bibinfo{author}{Halpert, M.S.}, \bibinfo{author}{Pelman, K.S.},
+  \bibinfo{year}{2008}.
+\newblock \bibinfo{title}{Developments in operational long-range climate
+  prediction at {CPC}}.
+\newblock \bibinfo{journal}{Wea. Forecasting} \bibinfo{volume}{23},
+  \bibinfo{pages}{496--515}.
+\newblock \DOIprefix\doi{10.1175/2007WAF2007042.1}.
+%Type = Article
+\bibitem[{Richardson(2000)}]{richardson2000rev}
+\bibinfo{author}{Richardson, D.S.}, \bibinfo{year}{2000}.
+\newblock \bibinfo{title}{Skill and relative economic value of the {ECMWF}
+  ensemble prediction system}.
+\newblock \bibinfo{journal}{Quart. J. Roy. Meteor. Soc.} \bibinfo{volume}{126},
+  \bibinfo{pages}{649--667}.
+\newblock \DOIprefix\doi{10.1002/qj.49712656313}.
+%Type = Article
+\bibitem[{Risbey et~al.(2021)Risbey, Squire, Black, DelSole, Lepore, Matear
+  et~al.}]{risbey2021skill}
+\bibinfo{author}{Risbey, J.S.}, \bibinfo{author}{Squire, D.T.},
+  \bibinfo{author}{Black, A.S.}, \bibinfo{author}{DelSole, T.},
+  \bibinfo{author}{Lepore, C.}, \bibinfo{author}{Matear, R.J.}, et~al.,
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Standard assessments of climate forecast skill can be
+  misleading}.
+\newblock \bibinfo{journal}{Nature Commun.} \bibinfo{volume}{12},
+  \bibinfo{pages}{4346}.
+\newblock \DOIprefix\doi{10.1038/s41467-021-23771-z}.
+%Type = Article
+\bibitem[{Ropelewski and Halpert(1986)}]{ropelewski1986enso}
+\bibinfo{author}{Ropelewski, C.F.}, \bibinfo{author}{Halpert, M.S.},
+  \bibinfo{year}{1986}.
+\newblock \bibinfo{title}{North {A}merican precipitation and temperature
+  patterns associated with the {E}l {N}i{\~n}o/{S}outhern {O}scillation
+  ({ENSO})}.
+\newblock \bibinfo{journal}{Mon. Wea. Rev.} \bibinfo{volume}{114},
+  \bibinfo{pages}{2352--2362}.
+\newblock \DOIprefix\doi{10.1175/1520-0493(1986)114<2352:NAPATP>2.0.CO;2}.
+%Type = Article
+\bibitem[{Saha et~al.(2014)}]{saha2014cfsv2}
+\bibinfo{author}{Saha, S.}, et~al., \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{The {NCEP} climate forecast system version 2}.
+\newblock \bibinfo{journal}{J. Climate} \bibinfo{volume}{27},
+  \bibinfo{pages}{2185--2208}.
+\newblock \DOIprefix\doi{10.1175/JCLI-D-12-00823.1}.
+%Type = Article
+\bibitem[{Scaife and Smith(2018)}]{scaife2018snr}
+\bibinfo{author}{Scaife, A.A.}, \bibinfo{author}{Smith, D.},
+  \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{A signal-to-noise paradox in climate science}.
+\newblock \bibinfo{journal}{npj Climate Atmos. Sci.} \bibinfo{volume}{1},
+  \bibinfo{pages}{28}.
+\newblock \DOIprefix\doi{10.1038/s41612-018-0038-4}.
+%Type = Article
+\bibitem[{Shukla and Lettenmaier(2011)}]{shukla2011hydro}
+\bibinfo{author}{Shukla, S.}, \bibinfo{author}{Lettenmaier, D.P.},
+  \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{Seasonal hydrologic prediction in the {U}nited
+  {S}tates: understanding the role of initial hydrologic conditions and
+  seasonal climate forecast skill}.
+\newblock \bibinfo{journal}{Hydrol. Earth Syst. Sci.} \bibinfo{volume}{15},
+  \bibinfo{pages}{3529--3538}.
+\newblock \DOIprefix\doi{10.5194/hess-15-3529-2011}.
+%Type = Article
+\bibitem[{Soares et~al.(2018)Soares, Alexander and Dessai}]{bruno_soares2018}
+\bibinfo{author}{Soares, M.B.}, \bibinfo{author}{Alexander, M.},
+  \bibinfo{author}{Dessai, S.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Sectoral use of climate information in {E}urope: A
+  synoptic overview}.
+\newblock \bibinfo{journal}{Climate Services} \bibinfo{volume}{9},
+  \bibinfo{pages}{5--20}.
+\newblock \DOIprefix\doi{10.1016/j.cliser.2017.06.001}.
+%Type = Article
+\bibitem[{Tarek et~al.(2020)Tarek, Brissette and Arsenault}]{tarek2020era5}
+\bibinfo{author}{Tarek, M.}, \bibinfo{author}{Brissette, F.P.},
+  \bibinfo{author}{Arsenault, R.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Evaluation of the {ERA5} reanalysis as a potential
+  reference dataset for hydrological modelling over {N}orth {A}merica}.
+\newblock \bibinfo{journal}{Hydrol. Earth Syst. Sci.} \bibinfo{volume}{24},
+  \bibinfo{pages}{2527--2544}.
+\newblock \DOIprefix\doi{10.5194/hess-24-2527-2020}.
+%Type = Article
+\bibitem[{Thompson and Wallace(1998)}]{thompson1998ao}
+\bibinfo{author}{Thompson, D.W.J.}, \bibinfo{author}{Wallace, J.M.},
+  \bibinfo{year}{1998}.
+\newblock \bibinfo{title}{The {A}rctic {O}scillation signature in the
+  wintertime geopotential height and temperature fields}.
+\newblock \bibinfo{journal}{Geophys. Res. Lett.} \bibinfo{volume}{25},
+  \bibinfo{pages}{1297--1300}.
+\newblock \DOIprefix\doi{10.1029/98GL00950}.
+%Type = Article
+\bibitem[{Thornton et~al.(2021)Thornton, Shrestha, Thornton, Kao, Wei and
+  Wilson}]{thornton2021daymet}
+\bibinfo{author}{Thornton, P.E.}, \bibinfo{author}{Shrestha, R.},
+  \bibinfo{author}{Thornton, M.}, \bibinfo{author}{Kao, S.C.},
+  \bibinfo{author}{Wei, Y.}, \bibinfo{author}{Wilson, B.E.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Gridded daily weather data for {N}orth {A}merica with
+  comprehensive uncertainty quantification}.
+\newblock \bibinfo{journal}{Scientific Data} \bibinfo{volume}{8},
+  \bibinfo{pages}{190}.
+\newblock \DOIprefix\doi{10.1038/s41597-021-00973-0}.
+%Type = Article
+\bibitem[{Turner et~al.(2017)Turner, Bennett, Robertson and
+  Galelli}]{turner2017}
+\bibinfo{author}{Turner, S.W.D.}, \bibinfo{author}{Bennett, J.C.},
+  \bibinfo{author}{Robertson, D.E.}, \bibinfo{author}{Galelli, S.},
+  \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Complex relationship between seasonal streamflow
+  forecast skill and value in reservoir operations}.
+\newblock \bibinfo{journal}{Hydrol. Earth Syst. Sci.} \bibinfo{volume}{21},
+  \bibinfo{pages}{4841--4859}.
+\newblock \DOIprefix\doi{10.5194/hess-21-4841-2017}.
+%Type = Misc
+\bibitem[{{U.S. Geological Survey}(2026)}]{usgs-nwis}
+\bibinfo{author}{{U.S. Geological Survey}}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{National {W}ater {I}nformation {S}ystem ({NWIS})
+  monthly streamflow statistics (parameter 00060)}.
+\newblock
+  \bibinfo{howpublished}{\url{https://waterservices.usgs.gov/nwis/stat/}}.
+\newblock \DOIprefix\doi{10.5066/F7P55KJN}. \bibinfo{note}{sites 03528000,
+  03455000, 03497300, 03531500, 03540500, 03571000, 03574500, and 03604000;
+  accessed December 2026}.
+%Type = Article
+\bibitem[{Vecchi et~al.(2014)Vecchi, Delworth, Gudgel, Kapnick, Rosati,
+  Wittenberg, Zeng, Anderson, Balaji, Dixon, Jia, Kim, Krishnamurthy, Msadek,
+  Stern, Underwood, Villarini, Yang and Zhang}]{vecchi2014flor}
+\bibinfo{author}{Vecchi, G.A.}, \bibinfo{author}{Delworth, T.},
+  \bibinfo{author}{Gudgel, R.}, \bibinfo{author}{Kapnick, S.},
+  \bibinfo{author}{Rosati, A.}, \bibinfo{author}{Wittenberg, A.T.},
+  \bibinfo{author}{Zeng, F.}, \bibinfo{author}{Anderson, W.},
+  \bibinfo{author}{Balaji, V.}, \bibinfo{author}{Dixon, K.},
+  \bibinfo{author}{Jia, L.}, \bibinfo{author}{Kim, H.S.},
+  \bibinfo{author}{Krishnamurthy, L.}, \bibinfo{author}{Msadek, R.},
+  \bibinfo{author}{Stern, W.F.}, \bibinfo{author}{Underwood, S.D.},
+  \bibinfo{author}{Villarini, G.}, \bibinfo{author}{Yang, X.},
+  \bibinfo{author}{Zhang, S.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{On the seasonal forecasting of regional tropical
+  cyclone activity}.
+\newblock \bibinfo{journal}{Journal of Climate} \bibinfo{volume}{27},
+  \bibinfo{pages}{7994--8016}.
+\newblock \DOIprefix\doi{10.1175/JCLI-D-14-00158.1}.
+%Type = Article
+\bibitem[{van Vliet et~al.(2016)van Vliet, Wiberg, Leduc and
+  Riahi}]{vanvliet2016}
+\bibinfo{author}{van Vliet, M.T.H.}, \bibinfo{author}{Wiberg, D.},
+  \bibinfo{author}{Leduc, S.}, \bibinfo{author}{Riahi, K.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Power-generation system vulnerability and adaptation
+  to changes in climate and water resources}.
+\newblock \bibinfo{journal}{Nature Climate Change} \bibinfo{volume}{6},
+  \bibinfo{pages}{375--380}.
+\newblock \DOIprefix\doi{10.1038/nclimate2903}.
+%Type = Article
+\bibitem[{Weigel et~al.(2007)Weigel, Liniger and Appenzeller}]{weigel2007rpss}
+\bibinfo{author}{Weigel, A.P.}, \bibinfo{author}{Liniger, M.A.},
+  \bibinfo{author}{Appenzeller, C.}, \bibinfo{year}{2007}.
+\newblock \bibinfo{title}{The discrete {B}rier and ranked probability skill
+  scores}.
+\newblock \bibinfo{journal}{Mon. Wea. Rev.} \bibinfo{volume}{135},
+  \bibinfo{pages}{118--124}.
+\newblock \DOIprefix\doi{10.1175/MWR3280.1}.
+%Type = Book
+\bibitem[{Wilks(2011)}]{wilks2011}
+\bibinfo{author}{Wilks, D.S.}, \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{Statistical Methods in the Atmospheric Sciences}.
+\newblock \bibinfo{edition}{3} ed., \bibinfo{publisher}{Academic Press}.
+%Type = Article
+\bibitem[{Wilks(2013)}]{wilks2013normals}
+\bibinfo{author}{Wilks, D.S.}, \bibinfo{year}{2013}.
+\newblock \bibinfo{title}{Projecting ``normals'' in a nonstationary climate}.
+\newblock \bibinfo{journal}{J. Appl. Meteor. Climatol.} \bibinfo{volume}{52},
+  \bibinfo{pages}{289--302}.
+\newblock \DOIprefix\doi{10.1175/JAMC-D-11-0267.1}.
+%Type = Article
+\bibitem[{Wood and Lettenmaier(2008)}]{wood2008attribution}
+\bibinfo{author}{Wood, A.W.}, \bibinfo{author}{Lettenmaier, D.P.},
+  \bibinfo{year}{2008}.
+\newblock \bibinfo{title}{An ensemble approach for attribution of hydrologic
+  prediction uncertainty}.
+\newblock \bibinfo{journal}{Geophys. Res. Lett.} \bibinfo{volume}{35},
+  \bibinfo{pages}{L14401}.
+\newblock \DOIprefix\doi{10.1029/2008GL034648}.
+%Type = Techreport
+\bibitem[{{World Meteorological Organization}(2017)}]{wmo2017normals}
+\bibinfo{author}{{World Meteorological Organization}}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{WMO} Guidelines on the Calculation of Climate
+  Normals}.
+\newblock \bibinfo{type}{Technical Report} \bibinfo{number}{WMO-No. 1203}.
+  World Meteorological Organization. \bibinfo{address}{Geneva}.
+%Type = Article
+\bibitem[{Yeager et~al.(2022)}]{yeager2022smyle}
+\bibinfo{author}{Yeager, S.G.}, et~al., \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{The {S}easonal-to-{M}ultiyear {L}arge {E}nsemble
+  ({SMYLE}) prediction system using the {C}ommunity {E}arth {S}ystem {M}odel
+  version 2}.
+\newblock \bibinfo{journal}{Geosci. Model Dev.} \bibinfo{volume}{15},
+  \bibinfo{pages}{6451--6493}.
+\newblock \DOIprefix\doi{10.5194/gmd-15-6451-2022}.
+
+\end{thebibliography}

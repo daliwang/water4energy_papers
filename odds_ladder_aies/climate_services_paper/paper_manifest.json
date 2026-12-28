@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "paper_id": "climate_services_tva_2026",
+  "paper_title": "Seasonal-to-Annual Probabilistic Outlooks for Water–Energy Planning: A Multi-Source Evaluation in the Tennessee Valley",
+  "short_title": "Seasonal Water–Energy Outlooks in the Tennessee Valley",
+  "target_journal": "climate_services",
+  "journal_display_name": "Climate Services",
+  "git_branch": "feat/dali/climate-services-s2s2d-extract",
+  "active_version": "v8",
+  "current_phase": 7,
+  "max_blind_review_rounds": 2,
+  "blind_review_rounds_completed": 2,
+  "authors": [
+    {
+      "name": "Dali Wang",
+      "email": "wangd@ornl.gov",
+      "orcid": "0000-0001-6806-5108",
+      "affiliation": "Environmental Sciences Division, Oak Ridge National Laboratory, Oak Ridge, TN 37831, USA",
+      "corresponding": true
+    },
+    {
+      "name": "Daniel M. Ricciuto",
+      "email": "ricciutodm@ornl.gov",
+      "orcid": "0000-0002-3668-3021",
+      "affiliation": "Environmental Sciences Division, Oak Ridge National Laboratory, Oak Ridge, TN 37831, USA",
+      "corresponding": false
+    },
+    {
+      "name": "Xiaoying Shi",
+      "email": "shix@ornl.gov",
+      "orcid": "0000-0001-8994-5032",
+      "affiliation": "Environmental Sciences Division, Oak Ridge National Laboratory, Oak Ridge, TN 37831, USA",
+      "corresponding": false
+    },
+    {
+      "name": "Deeksha Rastogi",
+      "email": "rastogid@ornl.gov",
+      "orcid": "0000-0002-0462-4027",
+      "affiliation": "Computational Sciences and Engineering Division, Oak Ridge National Laboratory, Oak Ridge, TN 37831, USA",
+      "corresponding": false
+    }
+  ],
+  "sibling_contracts": [
+    {
+      "paper_id": "headwater_fm_ncs",
+      "target_journal": "Nature Computational Science",
+      "scope_boundary": "Days 1-90 spatial deep-learning hydroclimatic foundation model; zero overlap with 3-12 month public-archive statistical & dynamical verification.",
+      "data_separation": "No embargoed E3SMv3 S2S2D, no proprietary 52-dam TVA routing, no internal HEADWATER project codes."
+    }
+  ],
+  "paths": {
+    "manuscript_tex": "manuscript_v8/climate_services_main_v8.tex",
+    "manuscript_pdf": "manuscript_v8/climate_services_main_v8.pdf",
+    "bib_file": "manuscript_v8/references_v8.bib",
+    "figures_dir": "figures_v8",
+    "supplement_tex": "manuscript_v8/climate_services_supplement_v8.tex",
+    "supplement_pdf": "manuscript_v8/Supplementary_Material.pdf",
+    "highlights_txt": "submission_package_v8/02_Highlights.txt",
+    "cover_letter_md": "submission_package_v8/03_Cover_Letter.md",
+    "cover_letter_pdf": "submission_package_v8/03_Cover_Letter.pdf",
+    "competing_interests_md": "submission_package_v8/04_Declaration_of_Competing_Interests.md",
+    "title_page_md": "submission_package_v8/05_Title_Page_and_Metadata.md",
+    "response_letter_md": "manuscript_v8/Response_to_Reviewers.md",
+    "diff_pdf": "manuscript_v8/climate_services_v7_to_v8_diff.pdf",
+    "submission_package_dir": "submission_package_v8",
+    "coscientist_config": "co_scientist_review/review_config.json",
+    "prior_blind_review_dir": "journal_blind_review_v7",
+    "active_scripts": [
+      "scripts/verify_v8_r2_fixes.py",
+      "scripts/plot_v8_figures.py"
+    ],
+    "active_results_json": [
+      "results_v8/v8_r2_addendum.json"
+    ]
+  },
+  "embargo_policy": {
+    "case_insensitive_terms": [
+      "E3SM",
+      "S2S2D",
+      "embargo",
+      "Lustre",
+      "elf52",
+      "52-dam",
+      "3409936"
+    ],
+    "case_sensitive_terms": [
+      "\\bHEADWATER\\b"
+    ],
+    "forbidden_filename_substrings": [
+      "e3sm",
+      "s2s2d",
+      "elf52"
+    ]
+  },
+  "prose_policy": {
+    "max_abstract_words": 260,
+    "max_pi_words": 400,
+    "max_acronyms": 40,
+    "max_numbers_per_1k": 120.0,
+    "max_avg_sentence": 27.0,
+    "max_long_sentence_pct": 25.0,
+    "max_em_dashes": 0,
+    "max_scar_hits": 0,
+    "highlight_count": 5,
+    "max_highlight_chars": 85
+  },
+  "cover_letter_policy": {
+    "required_salutation_substring": "Editor-in-Chief and Editorial Board",
+    "forbidden_substrings": [
+      "Daniela Jacob"
+    ],
+    "required_dois": [
+      "10.5281/zenodo.25589822"
+    ],
+    "forbidden_dois": [
+      "10.13139/ORNLNCCS/3398576"
+    ],
+    "max_pages": 1
+  },
+  "non_destructive_protected_dirs": [
+    "manuscript",
+    "manuscript_v2",
+    "manuscript_v3",
+    "manuscript_v4",
+    "manuscript_v5",
+    "manuscript_v6",
+    "figures_v3",
+    "figures_v6",
+    "submission_package_v3",
+    "submission_package_v4",
+    "submission_package_v5",
+    "submission_package_v6",
+    "manuscript_v7",
+    "figures_v7",
+    "submission_package_v7"
+  ],
+  "version_history": [
+    {
+      "version": "v1",
+      "date": "2026-12-20",
+      "summary": "Rescoped AIES rejection into Climate Services 1-4 season water-energy verification draft",
+      "pages": null,
+      "prose_words": null,
+      "unique_acronyms": null,
+      "numbers_per_1k": null,
+      "blind_decision": null,
+      "blind_score": null,
+      "human_gate_approved": true
+    },
+    {
+      "version": "v2",
+      "date": "2026-12-22",
+      "summary": "Co-Scientist Pass 1-2 statistical & hydrological hardening (ordinal models, EMOS, 8 USGS gauges)",
+      "pages": null,
+      "prose_words": null,
+      "unique_acronyms": null,
+      "numbers_per_1k": null,
+      "blind_decision": null,
+      "blind_score": null,
+      "human_gate_approved": true
+    },
+    {
+      "version": "v3",
+      "date": "2026-12-24",
+      "summary": "Zero-embargo public-archive edition (replaced E3SMv3 with 7-model NOAA NMME + NOAA CPC + exact HUC-06 ERA5)",
+      "pages": null,
+      "prose_words": null,
+      "unique_acronyms": null,
+      "numbers_per_1k": null,
+      "blind_decision": null,
+      "blind_score": null,
+      "human_gate_approved": true
+    },
+    {
+      "version": "v4",
+      "date": "2026-12-24",
+      "summary": "Climate Services journal-style structural and Abstract/Highlights alignment",
+      "pages": null,
+      "prose_words": null,
+      "unique_acronyms": null,
+      "numbers_per_1k": null,
+      "blind_decision": null,
+      "blind_score": null,
+      "human_gate_approved": true
+    },
+    {
+      "version": "v5",
+      "date": "2026-12-25",
+      "summary": "Natural-prose rewrite pass (eliminated em-dashes, hype verbs, bold/monospace clutter)",
+      "pages": null,
+      "prose_words": null,
+      "unique_acronyms": null,
+      "numbers_per_1k": null,
+      "blind_decision": null,
+      "blind_score": null,
+      "human_gate_approved": true
+    },
+    {
+      "version": "v6",
+      "date": "2026-12-25",
+      "summary": "Fresh-reader de-scar pruning + Supplementary Material split + Pass 3 audit + blind v6 review",
+      "pages": 23,
+      "prose_words": 5074,
+      "unique_acronyms": 28,
+      "numbers_per_1k": 109.0,
+      "blind_decision": "Major Revision",
+      "blind_score": 3.2,
+      "human_gate_approved": true
+    },
+    {
+      "version": "v7",
+      "date": "2026-12-27",
+      "summary": "R1 major revision addressing blind-review P1-P6 via lightweight local-CPU diagnostics + expanded Discussion",
+      "pages": 27,
+      "prose_words": 6744,
+      "unique_acronyms": 29,
+      "numbers_per_1k": 114.2,
+      "blind_decision": "Major Revision",
+      "blind_score": 3.6,
+      "human_gate_approved": true
+    },
+    {
+      "version": "v8",
+      "date": "2026-12-28",
+      "summary": "R2 focused verification polish addressing blind v7 review P1-P5",
+      "pages": 29,
+      "prose_words": 7128,
+      "unique_acronyms": 34,
+      "numbers_per_1k": 114.9,
+      "blind_decision": null,
+      "blind_score": null,
+      "human_gate_approved": true
+    }
+  ],
+  "gate_status": {
+    "human_gate_1_triage": "passed",
+    "human_gate_2_revision_scope": "passed"
+  }
+}
