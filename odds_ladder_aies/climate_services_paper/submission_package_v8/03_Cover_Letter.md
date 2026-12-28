@@ -10,7 +10,7 @@ Elsevier
 
 Dear Editor-in-Chief and Editors of *Climate Services*,
 
-We are pleased to submit our manuscript entitled **"Seasonal-to-Annual Probabilistic Outlooks for Water–Energy Planning: A Multi-Source Evaluation in the Tennessee Valley"** by Dali Wang, Daniel M. Ricciuto, Xiaoying Shi, and Deeksha Rastogi for consideration in *Climate Services*.
+We are pleased to submit our manuscript entitled **"Seasonal-to-Annual Probabilistic Outlooks for Water–Energy Planning: A Multi-Source Evaluation in the Tennessee Valley"** for consideration in *Climate Services*.
 
 Water–energy utilities plan hydropower budgeting, spring reservoir refill, fuel procurement, and summer cooling-water compliance 3 to 12 months ahead. Operational uptake of seasonal outlooks often stalls when evaluations omit local stream gauges, multi-model screening, non-stationarity checks, and tail-specific decision-value testing.
 
@@ -29,6 +29,6 @@ Sincerely,
 **Dali Wang, Ph.D.** (Corresponding Author)  
 Distinguished R&D Staff  
 Environmental Sciences Division, Oak Ridge National Laboratory  
-P.O. Box 2008, Oak Ridge, TN 37831, USA  
+P.O. Box 2008, MS 6301, Oak Ridge, TN 37831, USA  
 Email: `wangd@ornl.gov` | ORCID: `0000-0001-6806-5108`  
 *On behalf of Daniel M. Ricciuto, Xiaoying Shi, and Deeksha Rastogi*
