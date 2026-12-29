@@ -58,7 +58,7 @@
 - **Funder:** U.S. Department of Energy (Office of Science / Genesis Mission — Water4Energy)
 - **Award / FOA Number:** `DE-SCL0000253` (`DE-FOA-0003612`)
 - **Facility / M&O Contract:** Oak Ridge Leadership Computing Facility (OLCF); UT-Battelle, LLC under Contract `DE-AC05-00OR22725`
-- **Standalone Study Reproducibility Archive (Zenodo):** `https://doi.org/10.5281/zenodo.25589822`
+- **Standalone Study Reproducibility Archive (Zenodo):** `https://doi.org/10.5281/zenodo.25722470`
 - **Companion Foundational Observation Collection (ORNL Constellation):** `https://doi.org/10.13139/ORNLNCCS/3398576`
 
 ---
